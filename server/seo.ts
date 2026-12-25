@@ -494,8 +494,9 @@ export function resolveRouteSeo(
             url: `${base}/`,
             description: authorDescription,
             sameAs: [
+              'https://saudesemcomplicar.blogspot.com/',
               'https://www.instagram.com/glauciafreitas120/',
-              'https://glauciafreitas.taplink.bio',
+              'https://glauciafreitas.taplink.bio/',
             ],
           },
         },

@@ -39,8 +39,9 @@ export function AboutPage({ settings, onNavigate }: AboutPageProps) {
           url: `${base}/`,
           description: AUTHOR_PROFILE_DESCRIPTION,
           sameAs: [
+            'https://saudesemcomplicar.blogspot.com/',
             'https://www.instagram.com/glauciafreitas120/',
-            'https://glauciafreitas.taplink.bio',
+            'https://glauciafreitas.taplink.bio/',
           ],
         },
       },
@@ -330,6 +331,17 @@ export function AboutPage({ settings, onNavigate }: AboutPageProps) {
                     </a>
                   </p>
                   <p>
+                    Blog:{' '}
+                    <a
+                      href="https://saudesemcomplicar.blogspot.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`text-[#54205F] break-all ${BOOK_LINK_CLASS}`}
+                    >
+                      https://saudesemcomplicar.blogspot.com/
+                    </a>
+                  </p>
+                  <p>
                     Instagram:{' '}
                     <a
                       href="https://www.instagram.com/glauciafreitas120/"
@@ -343,12 +355,12 @@ export function AboutPage({ settings, onNavigate }: AboutPageProps) {
                   <p>
                     Mais informações:{' '}
                     <a
-                      href="https://glauciafreitas.taplink.bio"
+                      href="https://glauciafreitas.taplink.bio/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`text-[#54205F] break-all ${BOOK_LINK_CLASS}`}
                     >
-                      https://glauciafreitas.taplink.bio
+                      https://glauciafreitas.taplink.bio/
                     </a>
                   </p>
                 </div>
