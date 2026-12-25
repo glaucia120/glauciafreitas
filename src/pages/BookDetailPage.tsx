@@ -16,6 +16,19 @@ interface BookDetailPageProps {
   onNavigate: (path: string) => void;
 }
 
+function renderInlineBold(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={i}>{part.slice(1, -1)}</em>;
+    }
+    return part;
+  });
+}
+
 export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPageProps) {
   const [book, setBook] = useState<Book | null>(null);
   const [otherBooks, setOtherBooks] = useState<Book[]>([]);
@@ -188,9 +201,11 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
               Por Glaucia Freitas
             </p>
 
-            <p className="mt-7 font-sans text-base sm:text-[17px] leading-[1.82] text-[#303033] max-w-[68ch]">
-              {book.commercial_description}
-            </p>
+            {(!book.editorial_sections || book.editorial_sections.length === 0) && (
+              <p className="mt-7 font-sans text-base sm:text-[17px] leading-[1.82] text-[#303033] max-w-[68ch]">
+                {book.commercial_description}
+              </p>
+            )}
 
             <div className="mt-8 pt-6 border-t border-[#E0CCE3]">
               <a
@@ -206,70 +221,92 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
         </div>
       </section>
 
-      {/* Content Presentation + Themes + Audience + Benefits */}
-      <section className="py-16 lg:py-24 bg-[#FFF9EF]">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-7 space-y-12">
-            <div>
-              <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-[#54205F]">
-                Sobre o conteúdo
-              </h2>
-              <p className="mt-4 font-sans text-base leading-[1.85] text-[#303033]">
-                {book.content_presentation}
-              </p>
+      {/* Editorial Body — full semantic sections when provided, otherwise classic presentation */}
+      {book.editorial_sections && book.editorial_sections.length > 0 ? (
+        <section className="py-16 lg:py-24 bg-[#FFF9EF]">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+            <article className="editorial-prose max-w-[74ch]">
+              {book.editorial_sections.map((section, sIdx) => (
+                <div key={sIdx}>
+                  {section.heading &&
+                    (section.level === 3 ? (
+                      <h3>{section.heading}</h3>
+                    ) : (
+                      <h2>{section.heading}</h2>
+                    ))}
+                  {section.paragraphs.map((paragraph, pIdx) => (
+                    <p key={pIdx}>{renderInlineBold(paragraph)}</p>
+                  ))}
+                </div>
+              ))}
+            </article>
+          </div>
+        </section>
+      ) : (
+        <section className="py-16 lg:py-24 bg-[#FFF9EF]">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="lg:col-span-7 space-y-12">
+              <div>
+                <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-[#54205F]">
+                  Sobre o conteúdo
+                </h2>
+                <p className="mt-4 font-sans text-base leading-[1.85] text-[#303033]">
+                  {book.content_presentation}
+                </p>
+              </div>
+
+              {book.reading_benefits.length > 0 && (
+                <div className="pt-8 border-t border-[#E0CCE3]">
+                  <h2 className="font-serif text-2xl font-medium text-[#54205F]">
+                    O que a leitura pode proporcionar
+                  </h2>
+                  <ul className="mt-5 space-y-3.5 font-sans text-base leading-[1.7] text-[#303033]">
+                    {book.reading_benefits.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#78A928] shrink-0"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
-            {book.reading_benefits.length > 0 && (
-              <div className="pt-8 border-t border-[#E0CCE3]">
-                <h2 className="font-serif text-2xl font-medium text-[#54205F]">
-                  O que a leitura pode proporcionar
-                </h2>
-                <ul className="mt-5 space-y-3.5 font-sans text-base leading-[1.7] text-[#303033]">
-                  {book.reading_benefits.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#78A928] shrink-0"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <aside className="lg:col-span-5 space-y-10">
+              {book.themes.length > 0 && (
+                <div className="bg-[#FFFFFF] border border-[#E0CCE3] rounded-[6px] p-7">
+                  <h2 className="font-serif text-xl font-medium text-[#54205F]">
+                    Principais temas
+                  </h2>
+                  <ul className="mt-4 divide-y divide-[#F0E2F1] text-sm text-[#303033]">
+                    {book.themes.map((theme, idx) => (
+                      <li key={idx} className="py-2.5">
+                        {theme}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {book.target_audience.length > 0 && (
+                <div className="bg-[#F0E2F1] border border-[#E0CCE3] rounded-[6px] p-7">
+                  <h2 className="font-serif text-xl font-medium text-[#54205F]">
+                    Para quem este livro pode ser interessante
+                  </h2>
+                  <ul className="mt-4 space-y-3 text-sm leading-[1.7] text-[#303033]">
+                    {book.target_audience.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </aside>
           </div>
-
-          <aside className="lg:col-span-5 space-y-10">
-            {book.themes.length > 0 && (
-              <div className="bg-[#FFFFFF] border border-[#E0CCE3] rounded-[6px] p-7">
-                <h2 className="font-serif text-xl font-medium text-[#54205F]">
-                  Principais temas
-                </h2>
-                <ul className="mt-4 divide-y divide-[#F0E2F1] text-sm text-[#303033]">
-                  {book.themes.map((theme, idx) => (
-                    <li key={idx} className="py-2.5">
-                      {theme}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {book.target_audience.length > 0 && (
-              <div className="bg-[#F0E2F1] border border-[#E0CCE3] rounded-[6px] p-7">
-                <h2 className="font-serif text-xl font-medium text-[#54205F]">
-                  Para quem este livro pode ser interessante
-                </h2>
-                <ul className="mt-4 space-y-3 text-sm leading-[1.7] text-[#303033]">
-                  {book.target_audience.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </aside>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Other Books */}
       {otherBooks.length > 0 && (

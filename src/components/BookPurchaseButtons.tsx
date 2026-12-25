@@ -101,7 +101,7 @@ export function BookPurchaseButtons({ book }: BookPurchaseButtonsProps) {
                     key={link.id}
                     href={link.url}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     aria-label={`${link.platform_label} — ${link.format} (abre em nova aba)`}
                     className="group flex items-center gap-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#E0CCE3] p-3 hover:border-[#54205F] hover:shadow-[0_6px_20px_rgba(84,32,95,0.08)] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#54205F]"
                   >

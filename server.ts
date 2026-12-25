@@ -858,6 +858,7 @@ app.put('/api/admin/books/:id', requireAdmin, (req: AuthedRequest, res: Response
       typeof req.body?.content_presentation === 'string'
         ? cleanText(req.body.content_presentation, 2500)
         : current.content_presentation,
+    editorial_sections: current.editorial_sections,
     themes: Array.isArray(req.body?.themes)
       ? cleanStringList(req.body.themes, 15, 100)
       : current.themes,

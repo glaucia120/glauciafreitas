@@ -270,14 +270,6 @@ export function Layout({
               >
                 Termos de uso
               </a>
-              <span aria-hidden="true">·</span>
-              <a
-                href="/admin"
-                onClick={(e) => handleNav(e, '/admin')}
-                className="hover:text-white transition-colors"
-              >
-                Painel editorial
-              </a>
             </div>
           </div>
         </div>

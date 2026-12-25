@@ -13,6 +13,12 @@ export interface BookPurchaseLink {
   group?: string;
 }
 
+export interface BookEditorialSection {
+  heading?: string;
+  level?: 2 | 3;
+  paragraphs: string[];
+}
+
 export interface Book {
   id: string;
   title: string;
@@ -22,6 +28,7 @@ export interface Book {
   short_description: string;
   commercial_description: string;
   content_presentation: string;
+  editorial_sections?: BookEditorialSection[];
   themes: string[];
   target_audience: string[];
   reading_benefits: string[];

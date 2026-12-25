@@ -27,6 +27,100 @@ export const INITIAL_BOOKS: Book[] = [
       'Emagrecer não precisa ser uma jornada marcada por culpa, sofrimento ou cobranças constantes. Este livro apresenta uma abordagem realista para compreender o processo de emagrecimento e desenvolver hábitos mais saudáveis, respeitando seu ritmo e sua realidade.',
     content_presentation:
       'Ao longo das páginas, a leitura convida a observar a relação com a alimentação, a rotina e as escolhas diárias de forma gentil e consistente. Em vez de propostas extremas ou soluções imediatas, o livro oferece reflexões e orientações práticas que ajudam a transformar pequenas decisões em mudanças duradouras.',
+    editorial_sections: [
+      {
+        paragraphs: [
+          'Emagrecer não deveria significar passar os dias com fome, recusar convites, sentir culpa depois de uma refeição ou transformar cada escolha alimentar em motivo de preocupação. Ainda assim, é assim que muitas pessoas acabam vivendo quando tentam perder peso: começam com regras difíceis de cumprir, fazem grandes mudanças de uma só vez e, depois de algum tempo, percebem que não conseguem manter aquele ritmo.',
+          'O problema nem sempre está na falta de disciplina. Muitas estratégias de emagrecimento exigem uma rotina que não combina com a realidade de quem precisa trabalhar, cuidar da família, administrar compromissos e lidar com o próprio cansaço. Um plano alimentar pode parecer perfeito no papel, mas se torna pouco viável quando depende de ingredientes caros, preparações demoradas ou restrições que deixam a pessoa constantemente insatisfeita.',
+          '**Emagreça de uma Vez por Todas: Estratégias realistas para emagrecer sem sofrimento e sem culpa** propõe uma maneira mais consciente de lidar com a alimentação, o peso e os hábitos cotidianos. Em vez de apresentar o emagrecimento como uma disputa contra o próprio corpo, a obra convida o leitor a compreender os fatores que influenciam suas escolhas e a construir uma rotina que possa ser mantida fora das condições ideais.',
+        ],
+      },
+      {
+        heading: 'Por que perder peso é diferente de conseguir manter o peso',
+        level: 2,
+        paragraphs: [
+          'Uma das maiores dificuldades de quem deseja emagrecer não é começar, mas continuar. Durante algumas semanas, a motivação pode ser suficiente para organizar as refeições, reduzir determinados alimentos e incluir exercícios na rotina. Com o passar do tempo, porém, surgem imprevistos, compromissos sociais, períodos de estresse e dias em que a disposição simplesmente não aparece.',
+          'Quando o plano depende de uma execução perfeita, qualquer interrupção pode parecer um fracasso. A pessoa abandona o que estava fazendo, sente que voltou ao ponto de partida e procura outra dieta para recomeçar.',
+          'Esse ciclo merece atenção porque a manutenção do peso envolve muito mais do que uma sequência de escolhas alimentares isoladas. Ela depende da relação entre alimentação, atividade física, sono, ambiente, emoções, condições de vida e consistência dos hábitos. Uma mudança que funciona apenas enquanto existe motivação intensa dificilmente se transforma em parte estável da rotina.',
+          'Por isso, uma estratégia de emagrecimento sustentável precisa ser possível também nos dias comuns: quando falta tempo para cozinhar, quando há um almoço fora de casa ou quando a semana não acontece como planejado.',
+        ],
+      },
+      {
+        heading: 'Alimentação equilibrada sem transformar a comida em uma fonte de ansiedade',
+        level: 2,
+        paragraphs: [
+          'Comer melhor não significa eliminar todos os alimentos de que se gosta. Uma alimentação equilibrada pode incluir variedade, prazer e flexibilidade. O que faz diferença é o conjunto dos hábitos ao longo do tempo, e não a tentativa de controlar cada refeição como se ela determinasse sozinha o resultado.',
+          'Aprender a organizar um prato, reconhecer diferentes grupos alimentares e observar a composição das refeições são habilidades mais úteis do que depender de listas intermináveis de alimentos proibidos. Também é importante considerar a realidade financeira e a disponibilidade de ingredientes. Uma alimentação adequada não precisa ser sofisticada nem baseada em produtos especiais.',
+          'O planejamento ajuda a reduzir decisões impulsivas e facilita a organização das compras. Ter opções simples disponíveis em casa, pensar antecipadamente nas refeições mais corridas e aproveitar preparações que possam ser utilizadas em outros momentos são medidas práticas para diminuir a dependência de soluções improvisadas.',
+          'Outro ponto importante é abandonar a ideia de que uma refeição fora do planejamento compromete todo o esforço. Comer algo diferente em uma ocasião não exige compensações extremas no dia seguinte. Retomar os hábitos habituais costuma ser mais sensato do que responder a um episódio isolado com restrições ainda maiores.',
+        ],
+      },
+      {
+        heading: 'Fome física, vontade de comer e alimentação emocional',
+        level: 2,
+        paragraphs: [
+          'Nem toda vontade de comer aparece porque o organismo precisa de energia. Em determinadas situações, a comida também pode estar associada ao conforto, à distração, à recompensa ou à tentativa de aliviar sentimentos desagradáveis.',
+          'Uma pessoa pode procurar algo para comer depois de um dia difícil, durante um período de preocupação ou simplesmente por estar entediada. Isso não significa que exista algo errado com ela. A alimentação está presente em diferentes experiências da vida, e suas funções não se limitam à nutrição.',
+          'A dificuldade começa quando comer se torna uma das poucas maneiras disponíveis para lidar com emoções ou quando a pessoa passa a alternar episódios de exagero com culpa e restrições. Nesse contexto, apenas tentar controlar a quantidade ingerida pode não resolver o problema.',
+          'Desenvolver consciência alimentar envolve observar o que acontece antes, durante e depois das refeições. É possível perceber, por exemplo, se a vontade de comer aparece após longos períodos sem alimentação, se aumenta em momentos de ansiedade ou se está relacionada a hábitos automáticos, como beliscar enquanto se assiste à televisão.',
+          'Essas observações ajudam a identificar necessidades diferentes. Às vezes, a solução é organizar melhor os horários das refeições. Em outras situações, pode ser necessário encontrar maneiras de descansar, reduzir o estresse ou buscar apoio para lidar com questões emocionais.',
+          'Quando existem episódios frequentes de perda de controle alimentar, sofrimento intenso ou comportamentos compensatórios, o acompanhamento de profissionais qualificados é especialmente importante. Não é necessário enfrentar essas dificuldades sozinho.',
+        ],
+      },
+      {
+        heading: 'O peso na balança não conta toda a história',
+        level: 2,
+        paragraphs: [
+          'A balança é um instrumento de acompanhamento, mas não oferece uma avaliação completa da saúde. O peso corporal pode variar por diferentes motivos, incluindo alterações na retenção de líquidos, digestão, rotina alimentar e outros fatores fisiológicos.',
+          'Por isso, uma mudança pontual no número exibido não deve ser interpretada automaticamente como ganho ou perda de gordura. Observar tendências ao longo do tempo é mais informativo do que atribuir grande significado a uma medição isolada.',
+          'Outros indicadores também podem contribuir para uma avaliação mais ampla, como a circunferência abdominal, a relação entre cintura e quadril e determinados parâmetros clínicos. O índice de massa corporal (IMC), por sua vez, pode servir como referência inicial em algumas situações, mas tem limitações e não deve ser utilizado isoladamente para determinar a condição de saúde de uma pessoa.',
+          'O acompanhamento do progresso também pode considerar aspectos que nem sempre aparecem em números: disposição para as atividades diárias, qualidade do sono, regularidade alimentar, mobilidade e capacidade de manter hábitos saudáveis.',
+          'Essa perspectiva ajuda a diminuir a pressão por resultados imediatos e evita que toda a experiência de emagrecimento seja reduzida a uma medida.',
+        ],
+      },
+      {
+        heading: 'Sono, estresse e movimento: hábitos que fazem diferença',
+        level: 2,
+        paragraphs: [
+          'A alimentação não acontece separadamente do restante da vida. Noites mal dormidas, períodos prolongados de estresse e uma rotina muito sedentária podem dificultar a organização dos hábitos e influenciar a disposição para fazer escolhas conscientes.',
+          'O sono, por exemplo, participa da regulação de processos relacionados ao apetite, ao metabolismo e ao funcionamento do organismo. Dormir pouco com frequência pode afetar a percepção de fome e saciedade, além de tornar mais difícil manter uma rotina equilibrada.',
+          'O movimento também merece uma abordagem realista. Nem todo mundo precisa começar com treinos intensos ou passar horas na academia. Caminhar, dançar, pedalar, realizar atividades domésticas e incluir pequenos períodos de movimento ao longo do dia são maneiras de reduzir o sedentarismo. A escolha deve considerar a condição física, as limitações individuais e as orientações profissionais quando necessárias.',
+          'A regularidade costuma ser mais importante para a construção do hábito do que a intensidade de uma mudança que não pode ser sustentada. Começar com uma atividade compatível com a própria realidade permite desenvolver confiança e ampliar gradualmente a rotina.',
+        ],
+      },
+      {
+        heading: 'O que fazer quando o emagrecimento desacelera',
+        level: 2,
+        paragraphs: [
+          'É comum que a perda de peso não aconteça em uma linha contínua. Depois de um período de mudanças, os resultados podem diminuir de ritmo ou permanecer relativamente estáveis durante algum tempo. Essa situação costuma ser chamada de platô.',
+          'Diante disso, muitas pessoas concluem que precisam comer cada vez menos ou aumentar drasticamente os exercícios. Entretanto, mudanças bruscas nem sempre são adequadas e podem tornar o processo mais difícil de manter.',
+          'A desaceleração pode estar relacionada a diferentes fatores, como adaptações do organismo, alterações na rotina, mudanças no nível de atividade e variações naturais do peso. Também é possível que alguns hábitos tenham se modificado sem que a pessoa perceba.',
+          'Em vez de reagir com punição ou desespero, vale observar o conjunto da rotina e avaliar se as estratégias continuam adequadas. Quando necessário, um nutricionista ou outro profissional de saúde pode ajudar a identificar ajustes seguros e compatíveis com as necessidades individuais.',
+          'O mesmo cuidado se aplica ao chamado efeito sanfona, caracterizado por ciclos de perda e recuperação de peso. Estratégias muito restritivas podem ser difíceis de sustentar e favorecer o retorno a padrões anteriores. Construir hábitos flexíveis e consistentes é uma maneira mais sensata de buscar estabilidade.',
+        ],
+      },
+      {
+        heading: 'Como transformar boas intenções em uma rotina possível',
+        level: 2,
+        paragraphs: [
+          'Uma mudança duradoura não precisa começar com dez metas ao mesmo tempo. Tentar modificar alimentação, sono, exercícios e todos os horários de uma só vez pode gerar uma sobrecarga desnecessária.',
+          'Uma alternativa é escolher prioridades concretas. Organizar o café da manhã, planejar algumas refeições da semana, estabelecer um horário mais regular para dormir ou reservar momentos para caminhar são exemplos de ações que podem ser incorporadas progressivamente.',
+          'O planejamento também precisa prever obstáculos. Se determinados dias são mais corridos, é útil pensar em refeições práticas. Se a atividade física costuma ser interrompida por falta de tempo, talvez seja melhor começar com períodos menores. Se a ansiedade interfere na alimentação, é importante considerar estratégias específicas para lidar com ela, em vez de depender apenas de força de vontade.',
+          'A motivação pode variar, mas uma rotina bem organizada reduz a necessidade de tomar decisões difíceis a todo momento. Pequenas ações repetidas criam uma base mais consistente do que mudanças radicais feitas por poucos dias.',
+        ],
+      },
+      {
+        heading: 'Um caminho para emagrecer com mais equilíbrio',
+        level: 2,
+        paragraphs: [
+          'A proposta de **Emagreça de uma Vez por Todas** é reunir orientações e ferramentas que ajudem o leitor a olhar para o emagrecimento de maneira mais ampla. A obra inclui sugestões para organizar a alimentação, melhorar a hidratação e o sono, incorporar movimento, compreender a relação entre emoções e comida e lidar com dificuldades que podem surgir durante o processo.',
+          'O conteúdo também oferece recursos de planejamento, como um exemplo de menu para sete dias, lista de compras, proposta de atividade física organizada em oito semanas e um plano de 30 dias para colocar hábitos em prática. Esses materiais funcionam como pontos de partida que podem ser adaptados à rotina, às preferências e às necessidades de cada pessoa.',
+          'Não se trata de uma fórmula universal, de um protocolo clínico ou de uma promessa de emagrecimento em determinado prazo. Pessoas diferentes têm condições de saúde, históricos, necessidades nutricionais e realidades distintas. Por isso, as orientações gerais não substituem a avaliação individual de médicos, nutricionistas ou outros profissionais habilitados.',
+          'O valor de uma estratégia não está apenas na rapidez com que produz uma mudança, mas também na possibilidade de continuar fazendo sentido depois que a empolgação inicial passa. Comer de maneira mais equilibrada, movimentar o corpo, respeitar o descanso e desenvolver uma relação menos conflituosa com a comida são objetivos que merecem atenção independentemente do número indicado pela balança.',
+          'Para quem procura **como emagrecer de forma saudável e sustentável**, reduzir a dependência de dietas restritivas e construir hábitos que possam acompanhar a vida real, este livro oferece uma abordagem prática e acolhedora. Um convite para substituir a lógica do tudo ou nada por escolhas mais conscientes, sem transformar o cuidado com o corpo em uma rotina de cobranças e culpa.',
+        ],
+      },
+    ],
     themes: [
       'Emagrecimento consciente',
       'Hábitos saudáveis',
@@ -121,6 +215,135 @@ export const INITIAL_BOOKS: Book[] = [
       'Quando a mente não desacelera, até os momentos mais simples podem se tornar difíceis. Este livro apresenta reflexões e orientações práticas para compreender melhor as emoções, desenvolver o autoconhecimento e cultivar uma relação mais equilibrada com os pensamentos e sentimentos.',
     content_presentation:
       'Com linguagem acolhedora e direta, a obra aborda situações comuns da rotina em que a inquietação mental se faz presente. Cada capítulo propõe pausas conscientes e caminhos acessíveis para organizar os pensamentos, reconhecer sinais de desgaste emocional e fortalecer o equilíbrio interior.',
+    editorial_sections: [
+      {
+        paragraphs: [
+          'A mente nem sempre acompanha o ritmo da vida que levamos. Uma tarefa simples pode despertar uma sequência de preocupações, uma conversa ainda não realizada pode ocupar horas de pensamento e uma decisão cotidiana pode parecer tão difícil quanto um grande desafio. Mesmo quando tudo parece estar bem ao redor, existe quem continue esperando que alguma coisa dê errado.',
+          'Esse estado de alerta constante pode tornar o descanso difícil, prejudicar a concentração e transformar situações comuns em fontes de tensão. Com o tempo, a pessoa pode começar a organizar a própria vida em função do que teme: evita determinadas conversas, adia decisões, recusa convites ou procura garantias antes de realizar qualquer atividade.',
+          '**Acalme a Ansiedade: Um guia prático para encontrar paz interior e retomar o controle da sua vida** apresenta uma abordagem acessível para compreender esses mecanismos e desenvolver recursos para lidar com as preocupações de maneira mais consciente. A obra percorre diferentes aspectos da experiência ansiosa, desde os pensamentos automáticos e a autocrítica até a atenção plena, a respiração, os relacionamentos e a construção de uma rotina de autocuidado.',
+          'A proposta não é ensinar alguém a nunca mais sentir medo ou preocupação. É ajudar o leitor a reconhecer o que acontece em sua mente, compreender suas reações e ampliar suas possibilidades de resposta, sem transformar cada momento de desconforto em uma batalha contra si mesmo.',
+        ],
+      },
+      {
+        heading: 'Quando a preocupação deixa de ajudar e começa a limitar a vida',
+        level: 2,
+        paragraphs: [
+          'A ansiedade tem uma função natural: preparar o organismo para responder a situações que exigem atenção. Antes de uma entrevista, uma prova ou uma decisão importante, certo nível de apreensão pode estimular a preparação e aumentar a concentração. A dificuldade aparece quando esse mecanismo permanece ativo mesmo diante de situações que não representam uma ameaça imediata.',
+          'Uma pessoa pode passar horas imaginando que cometerá um erro em uma reunião, mesmo estando preparada para ela. Outra pode reler várias vezes uma mensagem antes de enviá-la, procurando eliminar qualquer possibilidade de interpretação negativa. Há também quem tenha dificuldade para dormir porque continua tentando resolver mentalmente problemas que só poderão ser enfrentados no dia seguinte.',
+          'Nessas circunstâncias, a preocupação deixa de ser apenas uma reação passageira e começa a ocupar um espaço excessivo na rotina. A mente procura certezas em situações que naturalmente envolvem alguma incerteza. Como essas garantias nem sempre existem, o pensamento continua girando em torno do mesmo assunto.',
+          'O corpo pode acompanhar esse processo com tensão muscular, inquietação, alterações no sono, aceleração dos batimentos cardíacos e dificuldade de concentração. Nem todas as pessoas apresentam os mesmos sinais, e a intensidade pode variar conforme o contexto e as características individuais.',
+          'Compreender essa relação entre mente e corpo ajuda a reconhecer que a ansiedade não se resume a pensar demais. Ela envolve respostas físicas, emocionais e comportamentais que podem se influenciar mutuamente.',
+        ],
+      },
+      {
+        heading: 'O ciclo da ansiedade: preocupação, alívio e repetição',
+        level: 2,
+        paragraphs: [
+          'Um dos mecanismos que merece atenção é o ciclo formado pelo medo e pela evitação. Quando determinada situação provoca ansiedade, afastar-se dela pode proporcionar alívio imediato. Esse alívio, porém, pode reforçar a ideia de que evitar era a única maneira segura de agir.',
+          'Imagine alguém que sente muito desconforto ao falar em uma reunião. Na primeira oportunidade, decide permanecer em silêncio. A tensão diminui, e a pessoa sente que conseguiu escapar de uma situação difícil. Na reunião seguinte, a possibilidade de falar parece ainda mais ameaçadora. Ela volta a evitar a participação e, pouco a pouco, passa a acreditar que não consegue se expressar diante dos outros.',
+          'O mesmo mecanismo pode aparecer em situações sociais, decisões profissionais, deslocamentos e conversas importantes. A evitação não é sempre um problema: afastar-se de perigos reais é uma atitude de proteção. A dificuldade surge quando o medo começa a determinar escolhas e restringir atividades que poderiam fazer parte de uma vida satisfatória.',
+          'Reconhecer esse padrão permite compreender por que algumas preocupações permanecem mesmo quando a pessoa tenta escapar delas. A sensação de alívio não significa necessariamente que o medo foi resolvido; em certas situações, apenas interrompe temporariamente o desconforto.',
+          'O livro aborda os diferentes rostos da ansiedade, incluindo a preocupação constante, manifestações de pânico e dificuldades relacionadas à convivência social. Também chama a atenção para a influência das experiências difíceis e para a maneira como determinados comportamentos podem manter o ciclo de ansiedade.',
+          'Essa compreensão é importante porque não existe uma única experiência ansiosa. O que provoca medo em uma pessoa pode não ter o mesmo efeito em outra, e as estratégias de cuidado precisam considerar essas diferenças.',
+        ],
+      },
+      {
+        heading: 'Como reconhecer pensamentos que aumentam o medo',
+        level: 2,
+        paragraphs: [
+          'A ansiedade pode fazer com que possibilidades sejam interpretadas como certezas. Uma resposta que demora a chegar parece indicar rejeição. Um pequeno erro passa a ser visto como prova de incompetência. Uma situação desconhecida é imaginada como um cenário de fracasso.',
+          'Essas interpretações automáticas podem acontecer tão rapidamente que a pessoa nem percebe que está tratando uma hipótese como se fosse um fato.',
+          'Uma maneira de trabalhar essa tendência é separar três elementos: o que realmente aconteceu, o que você está imaginando e quais outras explicações podem existir.',
+          'Considere alguém que envia uma mensagem e não recebe resposta durante várias horas. O fato é simples: ainda não houve retorno. A interpretação ansiosa pode ser: “A pessoa ficou chateada comigo e não quer mais conversar”. Entretanto, existem outras possibilidades: ela pode estar ocupada, não ter visto a mensagem ou preferir responder em outro momento.',
+          'Questionar o primeiro pensamento não significa substituí-lo por uma certeza positiva. Significa reconhecer que a interpretação inicial não é a única explicação possível.',
+          'Essa habilidade está relacionada à reestruturação cognitiva, uma técnica utilizada em abordagens psicológicas para examinar pensamentos automáticos e desenvolver interpretações mais equilibradas. O processo envolve observar o pensamento, identificar possíveis distorções e avaliar quais informações realmente sustentam aquela conclusão.',
+          'A obra apresenta essa relação entre pensamentos e emoções e propõe uma reflexão sobre a influência do crítico interior. A intenção é ajudar o leitor a reconhecer padrões mentais que aumentam a insegurança e desenvolver uma postura mais consciente diante deles.',
+        ],
+      },
+      {
+        heading: 'Autocompaixão: uma maneira diferente de lidar consigo mesmo',
+        level: 2,
+        paragraphs: [
+          'Quem enfrenta ansiedade pode acabar se cobrando por não conseguir controlar as próprias reações. Além do medo, surgem pensamentos como “não deveria estar assim”, “estou exagerando” ou “outras pessoas conseguem lidar com isso, por que eu não consigo?”.',
+          'Esse tipo de autocrítica pode transformar uma dificuldade emocional em uma experiência de julgamento constante. A pessoa não apenas enfrenta o desconforto, mas também passa a acreditar que há algo errado com ela por senti-lo.',
+          'A autocompaixão propõe uma relação mais respeitosa consigo mesmo. Em vez de tratar cada dificuldade como uma falha pessoal, permite reconhecer que momentos de insegurança e sofrimento fazem parte da experiência humana.',
+          'Isso pode começar pela maneira de interpretar os próprios erros. Alguém que se sente ansioso antes de uma apresentação, por exemplo, pode reconhecer o nervosismo sem se chamar de incapaz. Também pode identificar o que está ao seu alcance: preparar o conteúdo, organizar as ideias e aceitar que não precisa realizar tudo perfeitamente.',
+          'Ser gentil consigo mesmo não significa abandonar responsabilidades ou evitar mudanças necessárias. Significa deixar de acrescentar punição emocional a situações que já exigem esforço.',
+          'O livro explora a autocompaixão como uma habilidade que pode ser desenvolvida no cotidiano, especialmente para quem está habituado a manter um diálogo interno excessivamente crítico.',
+        ],
+      },
+      {
+        heading: 'Atenção plena: recuperar a atenção que a preocupação consome',
+        level: 2,
+        paragraphs: [
+          'Quando a mente permanece presa ao que pode acontecer amanhã, atividades simples podem perder espaço. Uma refeição acontece enquanto os pensamentos estão em outro lugar. Uma conversa é acompanhada por preocupações sobre o que dizer em seguida. O momento de descanso acaba preenchido por listas de problemas.',
+          'A atenção plena, ou *mindfulness*, consiste em exercitar a percepção do momento presente, observando pensamentos, sensações e experiências sem reagir automaticamente a tudo o que surge.',
+          'Essa prática não exige esvaziar a mente. Pensamentos continuarão aparecendo, inclusive preocupações. A diferença está em perceber que eles estão presentes sem precisar acompanhar cada um deles até suas últimas consequências.',
+          'Um exercício simples pode começar durante uma atividade cotidiana. Ao caminhar, por exemplo, observe o contato dos pés com o chão, os sons ao redor e o movimento da respiração. Quando perceber que a atenção se desviou para uma preocupação, retorne gentilmente à experiência que está acontecendo.',
+          'A respiração consciente também pode servir como ponto de referência. Reservar alguns instantes para perceber o ar entrando e saindo ajuda a interromper o automatismo e a observar o próprio estado antes de responder a uma situação.',
+          'Esses exercícios não garantem o desaparecimento imediato da ansiedade. Seu valor está na prática de direcionar a atenção, reconhecer as próprias reações e criar pequenos intervalos de consciência durante o dia.',
+        ],
+      },
+      {
+        heading: 'Medo e exposição gradual: avançar sem exigir coragem perfeita',
+        level: 2,
+        paragraphs: [
+          'Evitar tudo aquilo que provoca desconforto pode parecer uma maneira de preservar a tranquilidade. Entretanto, quando a evitação se torna frequente, algumas experiências passam a parecer cada vez mais difíceis.',
+          'A exposição gradual é uma abordagem utilizada em determinados tratamentos psicológicos para trabalhar situações temidas. Em vez de enfrentar tudo de uma vez, a pessoa organiza etapas progressivas, respeitando suas condições e desenvolvendo familiaridade com aquilo que costuma provocar ansiedade.',
+          'Imagine alguém que evita falar em público. Uma sequência planejada poderia começar pela organização de uma pequena apresentação em casa, seguida de uma conversa com uma pessoa de confiança e, posteriormente, de uma participação breve em um grupo. O objetivo não é obrigar a pessoa a suportar qualquer nível de sofrimento, mas construir experiências progressivas que permitam rever expectativas e desenvolver confiança.',
+          'A chamada escadinha do medo representa justamente essa divisão de uma situação difícil em passos menores. Cada etapa deve ser planejada com cuidado, considerando o nível de desconforto e os recursos disponíveis.',
+          'É importante distinguir esse exercício de uma tentativa de enfrentar sozinho qualquer situação traumática ou manifestação intensa de ansiedade. A exposição precisa ser adequada ao caso e, em determinadas circunstâncias, deve ser conduzida por um profissional de saúde mental.',
+          'O livro apresenta essa ferramenta como parte de uma reflexão sobre a evitação, o enfrentamento dos medos e a possibilidade de ampliar gradualmente a própria liberdade de ação.',
+        ],
+      },
+      {
+        heading: 'O corpo também participa do equilíbrio emocional',
+        level: 2,
+        paragraphs: [
+          'A maneira como vivemos influencia nossa experiência emocional. Sono irregular, excesso de compromissos, alimentação desorganizada e longos períodos sem movimento podem contribuir para uma rotina mais desgastante.',
+          'O descanso merece atenção especial. Dormir pouco ou ter sono frequentemente interrompido pode prejudicar a concentração, a disposição e a capacidade de lidar com situações exigentes. Organizar horários, reduzir estímulos antes de dormir e estabelecer um ambiente adequado ao repouso são medidas que podem favorecer a higiene do sono.',
+          'A atividade física também pode contribuir para o bem-estar. Caminhadas, dança, bicicleta e outras formas de movimento permitem incluir momentos de atividade no cotidiano sem exigir necessariamente uma rotina de exercícios intensos.',
+          'A alimentação completa esse cuidado. Manter refeições regulares e variadas, observar as próprias necessidades e evitar que a alimentação se transforme em mais uma fonte de cobrança são atitudes que ajudam a construir uma relação mais equilibrada com o corpo.',
+          'Esses hábitos não substituem tratamento psicológico ou médico quando ele é necessário. São dimensões complementares do autocuidado, que podem ser adaptadas às condições e possibilidades de cada pessoa.',
+        ],
+      },
+      {
+        heading: 'Relacionamentos, limites e apoio emocional',
+        level: 2,
+        paragraphs: [
+          'A ansiedade não acontece isoladamente. Ela pode influenciar conversas, decisões e vínculos afetivos. O medo de desagradar pode dificultar a expressão de opiniões, enquanto a necessidade constante de aprovação pode levar alguém a aceitar situações que não deseja.',
+          'Aprender a comunicar necessidades e estabelecer limites é parte importante do cuidado emocional. Uma comunicação assertiva permite expressar o que se pensa e sente com clareza, respeitando também os direitos e as necessidades das outras pessoas.',
+          'Isso não significa evitar todos os conflitos. Significa reconhecer que discordar, dizer não e pedir esclarecimentos são possibilidades legítimas em qualquer relacionamento saudável.',
+          'Também é importante identificar vínculos que produzem sofrimento recorrente, desrespeitam limites ou dificultam a autonomia. Em períodos de ansiedade, contar com pessoas de confiança pode oferecer acolhimento e ajudar a reduzir a sensação de isolamento.',
+          'Pedir ajuda é especialmente importante quando as preocupações começam a comprometer o trabalho, os estudos, o sono ou a convivência. O apoio de amigos e familiares pode ser valioso, mas não substitui a assistência especializada quando há sofrimento persistente.',
+        ],
+      },
+      {
+        heading: 'Escrita e criatividade como formas de autoconhecimento',
+        level: 2,
+        paragraphs: [
+          'Pensamentos repetitivos nem sempre são fáceis de organizar. Às vezes, uma preocupação parece ocupar toda a mente, mas fica difícil identificar exatamente o que está causando desconforto.',
+          'A escrita pode ajudar a dar forma a essas experiências. Registrar uma situação, descrever o que foi sentido e identificar os pensamentos que surgiram permite observar os acontecimentos com um pouco mais de distância.',
+          'Um diário não precisa ter regras rígidas. Pode conter algumas linhas ao final do dia, uma lista de preocupações ou uma carta que não será enviada. O objetivo é criar um espaço de expressão, sem transformar o registro em uma obrigação ou em mais uma cobrança.',
+          'Outras atividades criativas também podem oferecer oportunidades de concentração e expressão pessoal. Desenhar, tocar um instrumento, escrever poesia ou explorar atividades manuais são possibilidades para quem encontra nesses recursos uma maneira significativa de se expressar.',
+          'A criatividade não depende de talento profissional. Ela pode ser simplesmente uma forma de experimentar, organizar sentimentos e reservar um momento para algo que tenha significado pessoal.',
+        ],
+      },
+      {
+        heading: 'Construir uma rotina de cuidado que possa continuar',
+        level: 2,
+        paragraphs: [
+          'Nenhuma prática isolada resolve todas as dificuldades emocionais. Uma rotina mais equilibrada costuma ser construída a partir de diferentes atitudes, ajustadas às necessidades de cada pessoa.',
+          'Isso pode envolver identificar os momentos em que a ansiedade costuma aumentar, observar os primeiros sinais de tensão, estabelecer pausas durante o dia e manter atividades que contribuam para o descanso e a convivência.',
+          'Também é importante reconhecer que existem períodos mais difíceis. Uma semana de maior pressão pode trazer de volta preocupações que pareciam controladas. Isso não significa necessariamente que todo o progresso foi perdido.',
+          'Perceber os sinais de alerta permite avaliar quando é preciso rever compromissos, recuperar hábitos de cuidado ou procurar orientação profissional. O acompanhamento psicológico pode ajudar a compreender padrões persistentes e desenvolver estratégias adequadas à história e às necessidades individuais.',
+          'A proposta de **Acalme a Ansiedade** é reunir essas diferentes dimensões em um percurso de compreensão e autocuidado. O leitor encontra reflexões sobre as manifestações da ansiedade, os padrões de pensamento, a autocompaixão, a atenção plena, a respiração consciente, os relacionamentos, a expressão criativa e o enfrentamento gradual dos medos.',
+          'A obra também chama a atenção para a importância de reconhecer os próprios limites e compreender quando a ajuda profissional é necessária. Seu conteúdo tem caráter educativo e não substitui diagnóstico, acompanhamento psicológico ou tratamento médico.',
+          'Para quem procura **como lidar com a ansiedade**, compreender pensamentos que alimentam a preocupação e desenvolver ferramentas para encontrar mais equilíbrio na rotina, este livro oferece uma abordagem prática e acolhedora.',
+          'Encontrar mais tranquilidade não significa controlar tudo o que acontece dentro ou fora de você. Significa desenvolver recursos para reconhecer o que sente, compreender suas reações e construir respostas mais conscientes. Esse aprendizado pode começar com uma pausa, uma respiração observada com atenção e a disposição de tratar a si mesmo com um pouco mais de compreensão.',
+        ],
+      },
+    ],
     themes: [
       'Ansiedade',
       'Autoconhecimento',
