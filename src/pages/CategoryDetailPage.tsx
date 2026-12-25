@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { CATEGORY_EDITORIAL_CONTENT } from '../../shared/categoryEditorial.ts';
 import type { Article, Book, Category, SiteSettings } from '../../shared/types.ts';
 import { estimateReadingMinutes, formatDatePtBr } from '../../shared/types.ts';
 import { BookCover } from '../components/BookCover.tsx';
@@ -54,21 +55,36 @@ export function CategoryDetailPage({
     [allCategories, slug]
   );
 
+  const editorial = useMemo(
+    () => (category ? CATEGORY_EDITORIAL_CONTENT[category.slug] || null : null),
+    [category]
+  );
+
   const otherCategories = useMemo(
     () => allCategories.filter((c) => c.slug !== slug),
     [allCategories, slug]
   );
 
+  const displayImageUrl = editorial?.exclusive_image_url || category?.image_url || '';
+  const displayImageAlt = editorial?.exclusive_image_alt || category?.name || '';
+
   const jsonLd = useMemo(() => {
     if (!category) return undefined;
     const base = settings.canonical_url.replace(/\/+$/, '');
+    const seoDesc = editorial?.seo_description || category.description;
+    const absImage = displayImageUrl.startsWith('http')
+      ? displayImageUrl
+      : displayImageUrl
+        ? `${base}${displayImageUrl.startsWith('/') ? '' : '/'}${displayImageUrl}`
+        : undefined;
     return [
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: category.name,
-        description: category.description,
+        description: seoDesc,
         url: `${base}/categorias/${category.slug}`,
+        image: absImage,
         inLanguage: 'pt-BR',
       },
       {
@@ -86,16 +102,29 @@ export function CategoryDetailPage({
         ],
       },
     ];
-  }, [category, settings.canonical_url]);
+  }, [category, editorial, displayImageUrl, settings.canonical_url]);
 
   usePageSeo({
-    title: category
-      ? `${category.name} | Categorias | Glaucia Freitas`
-      : 'Categoria | Glaucia Freitas',
-    description: category?.description || settings.seo_default_description,
+    title: editorial?.seo_title
+      ? editorial.seo_title
+      : category
+        ? `${category.name} | Categorias | Glaucia Freitas`
+        : 'Categoria | Glaucia Freitas',
+    description:
+      editorial?.seo_description || category?.description || settings.seo_default_description,
     path: `/categorias/${slug}`,
     canonicalBase: settings.canonical_url,
-    ogImage: category?.image_url,
+    ogType: 'website',
+    ogTitle: editorial?.seo_title
+      ? editorial.seo_title
+      : category
+        ? `${category.name} | Categorias | Glaucia Freitas`
+        : undefined,
+    ogDescription: editorial?.seo_description || category?.description,
+    ogSiteName: 'Glaucia Freitas',
+    ogLocale: 'pt_BR',
+    keywords: editorial ? editorial.keywords.join(', ') : undefined,
+    ogImage: displayImageUrl || undefined,
     noindex: !loading && !category,
     jsonLd,
   });
@@ -104,6 +133,17 @@ export function CategoryDetailPage({
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     onNavigate(path);
+  };
+
+  // Delegate internal links inside editorial HTML to SPA navigation cleanly
+  const handleProseClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = (e.target as HTMLElement | null)?.closest('a');
+    if (!target) return;
+    const href = target.getAttribute('href');
+    if (!href || !href.startsWith('/')) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(href);
   };
 
   if (!loading && !category) {
@@ -127,10 +167,10 @@ export function CategoryDetailPage({
   }
 
   return (
-    <div className="bg-[#FFF9EF] min-h-[70vh]">
+    <div className="bg-[#FFF9EF] min-h-[70vh] text-left">
       <section className="bg-[#FFFFFF] border-b border-[#E0CCE3] py-14 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <nav aria-label="Caminho de navegação" className="text-xs text-[#5E5C63] mb-8">
+          <nav aria-label="Caminho de navegação" className="text-xs text-[#5E5C63] mb-8 text-left">
             <a href="/" onClick={(e) => handleLink(e, '/')} className="hover:text-[#54205F]">
               Início
             </a>
@@ -152,7 +192,7 @@ export function CategoryDetailPage({
 
           {category && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-7 text-left">
                 <p className="text-xs text-[#557A19] font-medium tracking-[0.03em]">
                   Categoria
                 </p>
@@ -160,7 +200,7 @@ export function CategoryDetailPage({
                   {category.name}
                 </h1>
                 <p className="mt-5 font-sans text-base sm:text-lg leading-[1.78] text-[#303033] max-w-[58ch]">
-                  {category.description}
+                  {editorial?.subtitle || category.description}
                 </p>
                 <div className="mt-7">
                   <a
@@ -177,8 +217,8 @@ export function CategoryDetailPage({
               <div className="lg:col-span-5">
                 <div className="aspect-[4/3] overflow-hidden rounded-[6px] bg-[#F0E2F1] border border-[#E0CCE3]">
                   <SafeImage
-                    src={category.image_url}
-                    alt={category.name}
+                    src={displayImageUrl}
+                    alt={displayImageAlt}
                     fallbackLabel={category.name}
                     loading="eager"
                     className="h-full w-full object-cover"
@@ -190,14 +230,27 @@ export function CategoryDetailPage({
         </div>
       </section>
 
+      {/* Editorial body for optimized category pages (before article listing) */}
+      {editorial && (
+        <section className="py-14 lg:py-20 bg-[#FFF9EF] border-b border-[#E0CCE3]">
+          <div className="mx-auto max-w-[780px] px-5 sm:px-8 text-left">
+            <div
+              className="editorial-prose text-left"
+              onClick={handleProseClick}
+              dangerouslySetInnerHTML={{ __html: editorial.content_html }}
+            />
+          </div>
+        </section>
+      )}
+
       <section className="py-16 lg:py-20 bg-[#FFF9EF]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-[#54205F] mb-10">
+          <h2 className="font-serif text-2xl sm:text-[28px] font-medium text-[#54205F] mb-10 text-left">
             Artigos nesta categoria
           </h2>
 
           {loading ? (
-            <p className="text-sm text-[#5E5C63] py-10">Carregando artigos...</p>
+            <p className="text-sm text-[#5E5C63] py-10 text-left">Carregando artigos...</p>
           ) : articles.length === 0 ? (
             <div className="bg-[#FFFFFF] border border-[#E0CCE3] rounded-[6px] p-10 text-left max-w-xl">
               <p className="font-serif text-xl text-[#54205F]">
@@ -227,7 +280,7 @@ export function CategoryDetailPage({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
               {articles.map((article) => (
-                <article key={article.id} className="group flex flex-col">
+                <article key={article.id} className="group flex flex-col text-left">
                   <a
                     href={`/artigos/${article.slug}`}
                     onClick={(e) => handleLink(e, `/artigos/${article.slug}`)}
@@ -235,7 +288,7 @@ export function CategoryDetailPage({
                   >
                     <SafeImage
                       src={article.featured_image_url}
-                      alt={article.title}
+                      alt={article.featured_image_alt || article.title}
                       fallbackLabel={article.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
@@ -280,10 +333,10 @@ export function CategoryDetailPage({
             </div>
           )}
 
-          {/* Other categories */}
-          {otherCategories.length > 0 && (
+          {/* For non-editorial categories, keep original order: Other categories inside this section */}
+          {!editorial && otherCategories.length > 0 && (
             <div className="mt-20 pt-14 border-t border-[#E0CCE3]">
-              <h2 className="font-serif text-2xl font-medium text-[#54205F] mb-8">
+              <h2 className="font-serif text-2xl font-medium text-[#54205F] mb-8 text-left">
                 Outras categorias
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -292,7 +345,7 @@ export function CategoryDetailPage({
                     key={c.id}
                     href={`/categorias/${c.slug}`}
                     onClick={(e) => handleLink(e, `/categorias/${c.slug}`)}
-                    className="group bg-[#FFFFFF] border border-[#E0CCE3] rounded-[6px] p-5 hover:border-[#78A928] transition-colors"
+                    className="group bg-[#FFFFFF] border border-[#E0CCE3] rounded-[6px] p-5 hover:border-[#78A928] transition-colors text-left"
                   >
                     <h3 className="font-serif text-lg font-medium text-[#54205F] group-hover:text-[#41174A]">
                       {c.name}
@@ -311,10 +364,10 @@ export function CategoryDetailPage({
       {/* Books CTA */}
       {books.length > 0 && (
         <section className="py-16 bg-[#F0E2F1] border-t border-[#E0CCE3]">
-          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8 text-left">
             <BotanicalDivider className="mb-10" />
             <h2 className="font-serif text-2xl font-medium text-[#54205F] text-left mb-10">
-              Livros de Glaucia Freitas
+              {editorial?.books_heading || 'Livros de Glaucia Freitas'}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl">
               {books.slice(0, 3).map((b) => (
@@ -330,6 +383,34 @@ export function CategoryDetailPage({
                   <h3 className="mt-4 font-serif text-base font-medium text-[#54205F] group-hover:text-[#41174A]">
                     {b.title}
                   </h3>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* For editorial category pages, place "Outras categorias" after the Books section (per Section 6 order) */}
+      {editorial && otherCategories.length > 0 && (
+        <section className="py-16 bg-[#FFFFFF] border-t border-[#E0CCE3]">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8 text-left">
+            <h2 className="font-serif text-2xl font-medium text-[#54205F] mb-8 text-left">
+              Outras categorias
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {otherCategories.map((c) => (
+                <a
+                  key={c.id}
+                  href={`/categorias/${c.slug}`}
+                  onClick={(e) => handleLink(e, `/categorias/${c.slug}`)}
+                  className="group bg-[#FFF9EF] border border-[#E0CCE3] rounded-[6px] p-5 hover:border-[#78A928] transition-colors text-left"
+                >
+                  <h3 className="font-serif text-lg font-medium text-[#54205F] group-hover:text-[#41174A]">
+                    {c.name}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#5E5C63]">
+                    {c.description}
+                  </p>
                 </a>
               ))}
             </div>

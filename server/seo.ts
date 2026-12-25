@@ -1,3 +1,4 @@
+import { CATEGORY_EDITORIAL_CONTENT } from '../shared/categoryEditorial.ts';
 import type { HomeArticleCardPayload } from '../shared/homeArticles.ts';
 import {
   selectHomeFeaturedArticles,
@@ -18,6 +19,7 @@ export interface RouteSeoMeta {
   ogDescription?: string;
   ogSiteName?: string;
   ogLocale?: string;
+  keywords?: string;
   robots: string;
   jsonLd: Array<Record<string, unknown>>;
   homeFeaturedPayload?: HomeArticleCardPayload[];
@@ -225,21 +227,33 @@ export function resolveRouteSeo(
     const slug = decodeURIComponent(pathname.slice('/categorias/'.length));
     const category = store.categories.find((c) => c.slug === slug);
     if (category) {
+      const editorial = CATEGORY_EDITORIAL_CONTENT[category.slug];
+      const seoTitle = editorial?.seo_title || `${category.name} | Categorias | Glaucia Freitas`;
+      const seoDescription = editorial?.seo_description || category.description;
+      const ogImage =
+        absUrl(base, editorial?.exclusive_image_url || category.image_url) || defaultOg;
+      const keywords = editorial ? editorial.keywords.join(', ') : undefined;
       return {
         status: 200,
-        title: `${category.name} | Categorias | Glaucia Freitas`,
-        description: category.description,
+        title: seoTitle,
+        description: seoDescription,
         canonicalUrl: `${base}/categorias/${category.slug}`,
         ogType: 'website',
-        ogImage: absUrl(base, category.image_url) || defaultOg,
+        ogImage,
+        ogTitle: seoTitle,
+        ogDescription: seoDescription,
+        ogSiteName: 'Glaucia Freitas',
+        ogLocale: 'pt_BR',
+        keywords,
         robots: 'index, follow',
         jsonLd: [
           {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
             name: category.name,
-            description: category.description,
+            description: seoDescription,
             url: `${base}/categorias/${category.slug}`,
+            image: ogImage || undefined,
             inLanguage: 'pt-BR',
           },
           {
@@ -417,7 +431,17 @@ export function injectSeoIntoHtml(html: string, meta: RouteSeoMeta): string {
       /<meta\s+name="description"[^>]*>/i,
       `<meta name="description" content="${safeDesc}" />`
     )
-    .replace(/<meta\s+name="robots"[^>]*>/i, `<meta name="robots" content="${safeRobots}" />`)
+    .replace(/<meta\s+name="robots"[^>]*>/i, `<meta name="robots" content="${safeRobots}" />`);
+
+  if (meta.keywords) {
+    const safeKeywords = escapeAttr(meta.keywords);
+    output = output.replace(
+      /<meta\s+name="keywords"[^>]*>/i,
+      `<meta name="keywords" content="${safeKeywords}" />`
+    );
+  }
+
+  output = output
     .replace(
       /<link\s+rel="canonical"[^>]*>/i,
       `<link rel="canonical" href="${safeCanonical}" />`
