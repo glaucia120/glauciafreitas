@@ -32,22 +32,22 @@ function isArticleVisible(article: Article, nowMs = Date.now()): boolean {
   return false;
 }
 
-const HOME_ARTICLES_HISTORY_KEY = 'gf_home_articles_last';
+const HOME_ARTICLES_HISTORY_KEY = 'gf_home_articles_last_ids';
 
-function readPreviousHomeSlugs(): string[] {
+function readPreviousHomeIds(): string[] {
   try {
-    const raw = window.localStorage.getItem(HOME_ARTICLES_HISTORY_KEY);
+    const raw = window.sessionStorage.getItem(HOME_ARTICLES_HISTORY_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((s): s is string => typeof s === 'string') : [];
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
   } catch {
     return [];
   }
 }
 
-function savePreviousHomeSlugs(slugs: string[]): void {
+function savePreviousHomeIds(ids: string[]): void {
   try {
-    window.localStorage.setItem(HOME_ARTICLES_HISTORY_KEY, JSON.stringify(slugs));
+    window.sessionStorage.setItem(HOME_ARTICLES_HISTORY_KEY, JSON.stringify(ids));
   } catch {
     // Ignore storage quota or iframe restrictions
   }
@@ -59,19 +59,13 @@ function getLocalSitePayload(): PublicSitePayload {
     .filter((b) => b.status === 'published')
     .sort((a, b) => a.display_order - b.display_order);
   const categories = [...INITIAL_CATEGORIES].sort((a, b) => a.display_order - b.display_order);
-  const previousSlugs = typeof window !== 'undefined' ? readPreviousHomeSlugs() : [];
-  const thirdSlotPreference = resolveThirdSlotPreference(
-    previousSlugs,
-    INITIAL_ARTICLES,
-    categories
-  );
+  const previousIds = typeof window !== 'undefined' ? readPreviousHomeIds() : [];
   const recentArticles = selectHomeFeaturedArticles(INITIAL_ARTICLES, categories, {
     nowMs: now,
-    previousSlugs,
-    thirdSlotPreference,
+    previousIds,
   });
   if (typeof window !== 'undefined' && recentArticles.length > 0) {
-    savePreviousHomeSlugs(recentArticles.map((a) => a.slug));
+    savePreviousHomeIds(recentArticles.map((a) => a.id));
   }
   return {
     settings: INITIAL_SITE_SETTINGS,

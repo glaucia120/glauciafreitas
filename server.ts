@@ -274,23 +274,17 @@ ${urls
   res.type('application/xml').send(xml);
 });
 
-let homeRotationCounter = 0;
+let lastHomeArticleIds: string[] = [];
 let lastHomeArticleSlugs: string[] = [];
 
 function pickNextHomeArticles(store: ReturnType<typeof loadStore>) {
   const now = Date.now();
-  const thirdSlotPreference = resolveThirdSlotPreference(
-    lastHomeArticleSlugs,
-    store.articles,
-    store.categories,
-    homeRotationCounter
-  );
   const selected = selectHomeFeaturedArticles(store.articles, store.categories, {
     nowMs: now,
+    previousIds: lastHomeArticleIds,
     previousSlugs: lastHomeArticleSlugs,
-    thirdSlotPreference,
   });
-  homeRotationCounter += 1;
+  lastHomeArticleIds = selected.map((a) => a.id);
   lastHomeArticleSlugs = selected.map((a) => a.slug);
   return selected;
 }
