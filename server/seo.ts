@@ -132,16 +132,54 @@ export function resolveRouteSeo(
   }
 
   if (pathname === '/livros') {
+    const publishedBooks = [...store.books]
+      .filter((b) => b.status === 'published')
+      .sort((a, b) => a.display_order - b.display_order);
+    const booksTitle = 'Livros de Glaucia Freitas | Bem-Estar e Desenvolvimento Pessoal';
+    const booksDescription =
+      'Livros de Glaucia Freitas sobre emagrecimento consciente, saúde emocional, autoconhecimento e bem-estar. Conheça as obras e descubra novas perspectivas.';
+    const booksKeywords =
+      'livros de desenvolvimento pessoal, livros de Glaucia Freitas, livros sobre bem-estar, livros sobre saúde emocional, livros sobre autoconhecimento, livros sobre emagrecimento consciente, livros de qualidade de vida';
     return {
       status: 200,
-      title: 'Livros de Glaucia Freitas | Catálogo Editorial',
-      description:
-        'Conhecimento, reflexão e ferramentas práticas para diferentes jornadas de desenvolvimento pessoal, saúde emocional e bem-estar integral.',
+      title: booksTitle,
+      description: booksDescription,
+      keywords: booksKeywords,
       canonicalUrl: `${base}/livros`,
       ogType: 'website',
+      ogTitle: booksTitle,
+      ogDescription: booksDescription,
+      ogSiteName: 'Glaucia Freitas',
+      ogLocale: 'pt_BR',
       ogImage: defaultOg,
       robots: 'index, follow',
       jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: booksTitle,
+          description: booksDescription,
+          url: `${base}/livros`,
+          inLanguage: 'pt-BR',
+          author: {
+            '@type': 'Person',
+            name: 'Glaucia Freitas',
+            url: `${base}/sobre-glaucia-freitas`,
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Livros de Glaucia Freitas',
+          url: `${base}/livros`,
+          numberOfItems: publishedBooks.length,
+          itemListElement: publishedBooks.map((book, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: book.title,
+            url: `${base}/livros/${book.slug}`,
+          })),
+        },
         {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
