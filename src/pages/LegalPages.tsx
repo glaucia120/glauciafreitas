@@ -119,7 +119,7 @@ export function NotFoundPage({ settings, onNavigate }: LegalProps) {
 
   return (
     <div className="bg-[#FFF9EF] py-24 lg:py-32">
-      <div className="mx-auto max-w-[600px] px-5 sm:px-8 text-center">
+      <div className="mx-auto max-w-[600px] px-5 sm:px-8 text-left">
         <p className="font-sans text-sm tracking-[0.18em] text-[#557A19] font-medium tabular-nums">
           404
         </p>
@@ -130,7 +130,7 @@ export function NotFoundPage({ settings, onNavigate }: LegalProps) {
         <p className="font-sans text-base leading-[1.75] text-[#303033]">
           O endereço que você tentou acessar pode ter sido movido ou não existe mais.
         </p>
-        <div className="mt-9 flex flex-wrap justify-center gap-4">
+        <div className="mt-9 flex flex-wrap justify-start gap-4">
           <a
             href="/"
             onClick={(e) => {

@@ -412,17 +412,17 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
     return (
       <div className="min-h-screen bg-[#FFF9EF] flex flex-col items-center justify-center px-5 py-16">
         <div className="w-full max-w-md bg-white border border-[#E0CCE3]/70 rounded-[6px] p-8 sm:p-10">
-          <div className="flex justify-center">
+          <div className="flex justify-start">
             <BrandLogo />
           </div>
-          <p className="mt-3 text-center text-xs text-[#5E5C63]">
+          <p className="mt-3 text-left text-xs text-[#5E5C63]">
             {authStatus.needsSetup
               ? 'Configuração inicial do painel editorial'
               : 'Acesso restrito ao painel editorial'}
           </p>
 
           {authStatus.loading ? (
-            <p className="mt-8 text-center text-sm text-[#5E5C63]">Verificando acesso...</p>
+            <p className="mt-8 text-left text-sm text-[#5E5C63]">Verificando acesso...</p>
           ) : (
             <form onSubmit={handleAuthSubmit} className="mt-8 space-y-4">
               {authStatus.needsSetup && (
@@ -501,7 +501,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
             </form>
           )}
 
-          <div className="mt-7 pt-5 border-t border-[#F0E2F1] text-center">
+          <div className="mt-7 pt-5 border-t border-[#F0E2F1] text-left">
             <a
               href="/"
               onClick={(e) => {
@@ -721,7 +721,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                     <th className="py-3.5 px-4 font-medium">Categoria</th>
                     <th className="py-3.5 px-4 font-medium">Status</th>
                     <th className="py-3.5 px-4 font-medium">Data</th>
-                    <th className="py-3.5 px-5 font-medium text-right">Ações</th>
+                    <th className="py-3.5 px-5 font-medium text-left">Ações</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F0E2F1]">
@@ -740,7 +740,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                       <td className="py-4 px-4 text-[#5E5C63] tabular-nums whitespace-nowrap">
                         {formatDatePtBr(art.published_at || art.updated_at)}
                       </td>
-                      <td className="py-4 px-5 text-right whitespace-nowrap">
+                      <td className="py-4 px-5 text-left whitespace-nowrap">
                         {confirmDeleteArticleId === art.id ? (
                           <span className="inline-flex items-center gap-2 text-xs">
                             <button
@@ -782,7 +782,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
                   ))}
                   {articles.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="py-10 text-center text-[#5E5C63]">
+                      <td colSpan={5} className="py-10 text-left px-5 text-[#5E5C63]">
                         Nenhum artigo encontrado.
                       </td>
                     </tr>
@@ -1485,7 +1485,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               Mensagens recebidas
             </h1>
             {messages.length === 0 ? (
-              <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-10 text-center text-sm text-[#5E5C63]">
+              <div className="bg-white border border-[#E0CCE3]/65 rounded-[6px] p-10 text-left text-sm text-[#5E5C63]">
                 Nenhuma mensagem recebida pelo formulário de contato ainda.
               </div>
             ) : (

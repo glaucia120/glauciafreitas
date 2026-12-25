@@ -125,7 +125,7 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-[780px] px-5 sm:px-8 py-24 text-center text-sm text-[#5E5C63]">
+      <div className="mx-auto max-w-[780px] px-5 sm:px-8 py-24 text-left text-sm text-[#5E5C63]">
         Carregando artigo...
       </div>
     );
@@ -133,7 +133,7 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
 
   if (notFound || !article) {
     return (
-      <div className="mx-auto max-w-[700px] px-5 sm:px-8 py-24 text-center">
+      <div className="mx-auto max-w-[700px] px-5 sm:px-8 py-24 text-left">
         <h1 className="font-serif text-3xl font-medium text-[#54205F]">
           Artigo não encontrado
         </h1>
@@ -324,7 +324,7 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
         <section className="bg-[#FFF9EF] py-16 border-t border-[#E0CCE3]">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
             <BotanicalDivider className="mb-10" />
-            <h2 className="font-serif text-2xl font-medium text-[#54205F] mb-10 text-center">
+            <h2 className="font-serif text-2xl font-medium text-[#54205F] mb-10 text-left">
               Outras leituras recomendadas
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-9">

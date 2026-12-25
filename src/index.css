@@ -23,11 +23,17 @@
     background-color: #FFF9EF;
     color: #303033;
     font-family: var(--font-sans);
+    text-align: left;
+  }
+
+  button {
+    text-align: left;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
     text-wrap: balance;
+    text-align: left;
   }
 
   :focus-visible {
@@ -125,7 +131,7 @@
   border-bottom: 1px solid #78A928;
   padding: 1.5rem 1rem;
   margin: 2.25rem 0;
-  text-align: center;
+  text-align: left;
 }
 
 .editorial-prose a {
@@ -156,7 +162,7 @@
   font-size: 0.875rem;
   color: #5E5C63;
   margin-top: 0.6rem;
-  text-align: center;
+  text-align: left;
 }
 
 .editorial-prose hr {

@@ -1,4 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { HomeArticleCardPayload } from '../shared/homeArticles.ts';
+import {
+  resolveThirdSlotPreference,
+  selectHomeFeaturedArticles,
+} from '../shared/homeArticles.ts';
 import type { Article, Book, Category, SiteSettings } from '../shared/types.ts';
 import { Layout } from './components/Layout.tsx';
 import { api } from './lib/api.ts';
@@ -18,6 +23,45 @@ import { ContactPage } from './pages/ContactPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { NotFoundPage, PrivacyPage, TermsPage } from './pages/LegalPages.tsx';
 
+const HOME_ARTICLES_HISTORY_KEY = 'gf_home_articles_last';
+
+function readSsrHomeArticles(): Article[] | null {
+  try {
+    const el = document.getElementById('gf-home-articles');
+    if (!el || !el.textContent) return null;
+    const parsed = JSON.parse(el.textContent) as HomeArticleCardPayload[];
+    if (!Array.isArray(parsed) || parsed.length === 0) return null;
+    return parsed.map((item) => ({
+      ...item,
+      content: '',
+      seo_title: '',
+      seo_description: '',
+      keywords: [],
+    }));
+  } catch {
+    return null;
+  }
+}
+
+function readPreviousHomeSlugs(): string[] {
+  try {
+    const raw = window.localStorage.getItem(HOME_ARTICLES_HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((s): s is string => typeof s === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function savePreviousHomeSlugs(slugs: string[]): void {
+  try {
+    window.localStorage.setItem(HOME_ARTICLES_HISTORY_KEY, JSON.stringify(slugs));
+  } catch {
+    // Ignore storage quota or iframe restrictions
+  }
+}
+
 function normalizeLocation(): { pathname: string; search: string } {
   const pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
   return { pathname, search: window.location.search || '' };
@@ -34,26 +78,45 @@ export default function App() {
   const [categories, setCategories] = useState<Category[]>(() =>
     [...INITIAL_CATEGORIES].sort((a, b) => a.display_order - b.display_order)
   );
-  const [recentArticles, setRecentArticles] = useState<Article[]>(() =>
-    [...INITIAL_ARTICLES]
-      .filter((a) => a.status === 'published')
-      .sort(
-        (a, b) =>
-          new Date(b.published_at || b.created_at).getTime() -
-          new Date(a.published_at || a.created_at).getTime()
-      )
-      .slice(0, 3)
-  );
+  const hasSsrHomeArticlesRef = useRef(false);
+  const [recentArticles, setRecentArticles] = useState<Article[]>(() => {
+    const ssrArticles = readSsrHomeArticles();
+    if (ssrArticles) {
+      hasSsrHomeArticlesRef.current = true;
+      savePreviousHomeSlugs(ssrArticles.map((a) => a.slug));
+      return ssrArticles;
+    }
+    const previousSlugs = readPreviousHomeSlugs();
+    const sortedCats = [...INITIAL_CATEGORIES].sort((a, b) => a.display_order - b.display_order);
+    const thirdSlotPreference = resolveThirdSlotPreference(
+      previousSlugs,
+      INITIAL_ARTICLES,
+      sortedCats
+    );
+    const selected = selectHomeFeaturedArticles(INITIAL_ARTICLES, sortedCats, {
+      previousSlugs,
+      thirdSlotPreference,
+    });
+    if (selected.length > 0) {
+      savePreviousHomeSlugs(selected.map((a) => a.slug));
+    }
+    return selected;
+  });
 
-  const loadSite = useCallback(async () => {
+  const loadSite = useCallback(async (forceRefreshArticles = false) => {
     try {
       const data = await api.getSite();
       setSettings(data.settings);
       setBooks(data.books);
       setCategories(data.categories);
-      setRecentArticles(data.recentArticles);
+      if (forceRefreshArticles || !hasSsrHomeArticlesRef.current) {
+        setRecentArticles(data.recentArticles);
+        if (data.recentArticles.length > 0) {
+          savePreviousHomeSlugs(data.recentArticles.map((a) => a.slug));
+        }
+      }
     } catch {
-      // Initial local seed data remains visible
+      // Initial local/SSR selection remains visible
     }
   }, []);
 
@@ -83,7 +146,7 @@ export default function App() {
 
   // Protected admin shell renders without public header/footer
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-    return <AdminPage onNavigate={navigate} onSiteDataChanged={() => void loadSite()} />;
+    return <AdminPage onNavigate={navigate} onSiteDataChanged={() => void loadSite(true)} />;
   }
 
   let pageContent: React.ReactNode;

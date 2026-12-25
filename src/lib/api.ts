@@ -7,6 +7,10 @@ import type {
   DashboardStats,
   SiteSettings,
 } from '../../shared/types.ts';
+import {
+  resolveThirdSlotPreference,
+  selectHomeFeaturedArticles,
+} from '../../shared/homeArticles.ts';
 import { INITIAL_ARTICLES } from '../data/articles.ts';
 import { INITIAL_BOOKS } from '../data/books.ts';
 import { INITIAL_CATEGORIES } from '../data/categories.ts';
@@ -28,20 +32,47 @@ function isArticleVisible(article: Article, nowMs = Date.now()): boolean {
   return false;
 }
 
+const HOME_ARTICLES_HISTORY_KEY = 'gf_home_articles_last';
+
+function readPreviousHomeSlugs(): string[] {
+  try {
+    const raw = window.localStorage.getItem(HOME_ARTICLES_HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((s): s is string => typeof s === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function savePreviousHomeSlugs(slugs: string[]): void {
+  try {
+    window.localStorage.setItem(HOME_ARTICLES_HISTORY_KEY, JSON.stringify(slugs));
+  } catch {
+    // Ignore storage quota or iframe restrictions
+  }
+}
+
 function getLocalSitePayload(): PublicSitePayload {
   const now = Date.now();
   const books = [...INITIAL_BOOKS]
     .filter((b) => b.status === 'published')
     .sort((a, b) => a.display_order - b.display_order);
   const categories = [...INITIAL_CATEGORIES].sort((a, b) => a.display_order - b.display_order);
-  const recentArticles = [...INITIAL_ARTICLES]
-    .filter((a) => isArticleVisible(a, now))
-    .sort(
-      (a, b) =>
-        new Date(b.published_at || b.created_at).getTime() -
-        new Date(a.published_at || a.created_at).getTime()
-    )
-    .slice(0, 3);
+  const previousSlugs = typeof window !== 'undefined' ? readPreviousHomeSlugs() : [];
+  const thirdSlotPreference = resolveThirdSlotPreference(
+    previousSlugs,
+    INITIAL_ARTICLES,
+    categories
+  );
+  const recentArticles = selectHomeFeaturedArticles(INITIAL_ARTICLES, categories, {
+    nowMs: now,
+    previousSlugs,
+    thirdSlotPreference,
+  });
+  if (typeof window !== 'undefined' && recentArticles.length > 0) {
+    savePreviousHomeSlugs(recentArticles.map((a) => a.slug));
+  }
   return {
     settings: INITIAL_SITE_SETTINGS,
     categories,

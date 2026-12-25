@@ -176,9 +176,9 @@ export function ArticlesPage({
       <section className="py-16 lg:py-20 bg-[#FFF9EF]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           {loading ? (
-            <p className="text-sm text-[#5E5C63] py-12 text-center">Carregando artigos...</p>
+            <p className="text-sm text-[#5E5C63] py-12 text-left">Carregando artigos...</p>
           ) : articles.length === 0 ? (
-            <div className="py-16 text-center max-w-md mx-auto">
+            <div className="py-16 text-left max-w-md">
               <p className="font-serif text-xl text-[#54205F]">
                 Nenhum artigo encontrado.
               </p>

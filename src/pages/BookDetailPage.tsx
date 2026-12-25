@@ -108,7 +108,7 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 py-24 text-center text-sm text-[#5E5C63]">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 py-24 text-left text-sm text-[#5E5C63]">
         Carregando informações do livro...
       </div>
     );
@@ -116,7 +116,7 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
 
   if (notFound || !book) {
     return (
-      <div className="mx-auto max-w-[700px] px-5 sm:px-8 py-24 text-center">
+      <div className="mx-auto max-w-[700px] px-5 sm:px-8 py-24 text-left">
         <h1 className="font-serif text-3xl font-medium text-[#54205F]">
           Livro não encontrado
         </h1>
@@ -369,7 +369,7 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
         <section className="py-16 lg:py-24 bg-[#FFFFFF] border-t border-[#E0CCE3]">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
             <BotanicalDivider className="mb-12" />
-            <h2 className="font-serif text-2xl sm:text-[30px] font-medium text-[#54205F] mb-10 text-center">
+            <h2 className="font-serif text-2xl sm:text-[30px] font-medium text-[#54205F] mb-10 text-left">
               Outros livros da autora
             </h2>
 

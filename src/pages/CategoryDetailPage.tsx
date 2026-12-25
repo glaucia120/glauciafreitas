@@ -108,7 +108,7 @@ export function CategoryDetailPage({
 
   if (!loading && !category) {
     return (
-      <div className="mx-auto max-w-[700px] px-5 sm:px-8 py-24 text-center">
+      <div className="mx-auto max-w-[700px] px-5 sm:px-8 py-24 text-left">
         <h1 className="font-serif text-3xl font-medium text-[#54205F]">
           Categoria não encontrada
         </h1>
@@ -199,7 +199,7 @@ export function CategoryDetailPage({
           {loading ? (
             <p className="text-sm text-[#5E5C63] py-10">Carregando artigos...</p>
           ) : articles.length === 0 ? (
-            <div className="bg-[#FFFFFF] border border-[#E0CCE3] rounded-[6px] p-10 text-center max-w-xl">
+            <div className="bg-[#FFFFFF] border border-[#E0CCE3] rounded-[6px] p-10 text-left max-w-xl">
               <p className="font-serif text-xl text-[#54205F]">
                 Novos artigos estão a caminho.
               </p>
@@ -207,7 +207,7 @@ export function CategoryDetailPage({
                 Ainda não há publicações nesta categoria. Enquanto isso, explore os livros ou
                 outros temas do blog.
               </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <div className="mt-6 flex flex-wrap justify-start gap-3">
                 <a
                   href="/artigos"
                   onClick={(e) => handleLink(e, '/artigos')}
@@ -313,16 +313,16 @@ export function CategoryDetailPage({
         <section className="py-16 bg-[#F0E2F1] border-t border-[#E0CCE3]">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
             <BotanicalDivider className="mb-10" />
-            <h2 className="font-serif text-2xl font-medium text-[#54205F] text-center mb-10">
+            <h2 className="font-serif text-2xl font-medium text-[#54205F] text-left mb-10">
               Livros de Glaucia Freitas
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl">
               {books.slice(0, 3).map((b) => (
                 <a
                   key={b.id}
                   href={`/livros/${b.slug}`}
                   onClick={(e) => handleLink(e, `/livros/${b.slug}`)}
-                  className="group flex flex-col items-center text-center"
+                  className="group flex flex-col items-start text-left"
                 >
                   <div className="w-36 transition-transform duration-300 group-hover:-translate-y-1">
                     <BookCover book={b} size="small" />

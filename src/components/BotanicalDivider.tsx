@@ -2,7 +2,7 @@ export function BotanicalDivider({ className = '' }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`flex items-center justify-center gap-4 text-[#78A928] ${className}`}
+      className={`flex items-center justify-start gap-4 text-[#78A928] ${className}`}
     >
       <span className="h-px w-12 sm:w-20 bg-[#78A928]/45" />
       <svg viewBox="0 0 28 18" className="w-6 h-4 shrink-0" fill="none">

@@ -1,3 +1,9 @@
+import type { HomeArticleCardPayload } from '../shared/homeArticles.ts';
+import {
+  selectHomeFeaturedArticles,
+  toHomeArticleCardPayload,
+} from '../shared/homeArticles.ts';
+import type { Article } from '../shared/types.ts';
 import type { DataStore } from './store.ts';
 import { isArticlePubliclyVisible } from './store.ts';
 
@@ -14,6 +20,12 @@ export interface RouteSeoMeta {
   ogLocale?: string;
   robots: string;
   jsonLd: Array<Record<string, unknown>>;
+  homeFeaturedPayload?: HomeArticleCardPayload[];
+  homeRootHtml?: string;
+}
+
+export interface ResolveRouteSeoOptions {
+  homeFeaturedArticles?: Article[];
 }
 
 function escapeAttr(val: string): string {
@@ -32,7 +44,11 @@ function absUrl(base: string, maybeRelative: string): string {
   return `${base}${maybeRelative.startsWith('/') ? '' : '/'}${maybeRelative}`;
 }
 
-export function resolveRouteSeo(rawPathname: string, store: DataStore): RouteSeoMeta {
+export function resolveRouteSeo(
+  rawPathname: string,
+  store: DataStore,
+  options: ResolveRouteSeoOptions = {}
+): RouteSeoMeta {
   const base = (store.settings.canonical_url || 'https://glauciafreitas.vercel.app').replace(
     /\/+$/,
     ''
@@ -42,6 +58,59 @@ export function resolveRouteSeo(rawPathname: string, store: DataStore): RouteSeo
   const now = Date.now();
 
   if (pathname === '/') {
+    const featuredArticles =
+      options.homeFeaturedArticles ??
+      selectHomeFeaturedArticles(store.articles, store.categories, { nowMs: now });
+    const homeFeaturedPayload = featuredArticles.map(toHomeArticleCardPayload);
+    const categoryById = new Map(store.categories.map((c) => [c.id, c.name]));
+
+    const articlesHtml = featuredArticles
+      .map((article) => {
+        const catName = escapeAttr(categoryById.get(article.category_id) || 'Reflexões');
+        const safeHref = escapeAttr(`/artigos/${article.slug}`);
+        const safeTitle = escapeAttr(article.title);
+        const safeExcerpt = escapeAttr(article.excerpt);
+        const safeAlt = escapeAttr(article.featured_image_alt || article.title);
+        const safeImg = escapeAttr(article.featured_image_url);
+        return `<article><a href="${safeHref}"><img src="${safeImg}" alt="${safeAlt}" /></a><p>${catName}</p><h3><a href="${safeHref}">${safeTitle}</a></h3><p>${safeExcerpt}</p><a href="${safeHref}">Continuar lendo</a></article>`;
+      })
+      .join('');
+
+    const homeRootHtml = `<main><section><h1>Cuidar de si é o começo de uma vida melhor.</h1><p>Livros e reflexões sobre bem-estar, autoconhecimento e desenvolvimento pessoal para inspirar escolhas mais conscientes e uma vida com mais equilíbrio.</p><a href="/livros">Conheça os livros</a> <a href="/sobre-glaucia-freitas">Sobre a autora</a></section><section><h2>Livros e artigos sobre bem-estar, autoconhecimento e desenvolvimento pessoal</h2><p>Conhecimento, reflexão e pequenas mudanças podem abrir novos caminhos para quem deseja compreender melhor suas emoções, desenvolver hábitos saudáveis e fazer escolhas mais conscientes.</p><p>No site de Glaucia Freitas, você encontra livros e conteúdos informativos sobre saúde emocional, emagrecimento consciente, qualidade de vida e desenvolvimento pessoal. São diferentes perspectivas sobre temas que fazem parte da vida cotidiana, com explicações acessíveis e orientações que ajudam a transformar conhecimento em atitudes possíveis.</p></section><section><h2>Ideias e informações para aplicar à vida cotidiana</h2><a href="/artigos">Todos os artigos</a>${articlesHtml}</section></main>`;
+
+    const jsonLd: Array<Record<string, unknown>> = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: store.settings.brand_name,
+        url: `${base}/`,
+        description: store.settings.seo_default_description,
+        inLanguage: 'pt-BR',
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: 'Glaucia Freitas',
+        url: `${base}/sobre-glaucia-freitas`,
+        description: store.settings.institutional_description,
+      },
+    ];
+
+    if (featuredArticles.length > 0) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Artigos recentes',
+        itemListElement: featuredArticles.map((article, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: article.title,
+          description: article.excerpt,
+          url: `${base}/artigos/${article.slug}`,
+        })),
+      });
+    }
+
     return {
       status: 200,
       title: store.settings.seo_default_title,
@@ -49,29 +118,14 @@ export function resolveRouteSeo(rawPathname: string, store: DataStore): RouteSeo
       canonicalUrl: `${base}/`,
       ogType: 'website',
       ogImage: defaultOg,
-      ogTitle: 'Glaucia Freitas | Livros e Conhecimento',
-      ogDescription:
-        'Explore os livros de Glaucia Freitas e descubra conteúdos sobre saúde, bem-estar, desenvolvimento pessoal, criatividade e aprendizagem. Conhecimento e inspiração para diferentes momentos da vida.',
+      ogTitle: store.settings.seo_default_title,
+      ogDescription: store.settings.seo_default_description,
       ogSiteName: 'Glaucia Freitas',
       ogLocale: 'pt_BR',
       robots: 'index, follow',
-      jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: store.settings.brand_name,
-          url: `${base}/`,
-          description: store.settings.seo_default_description,
-          inLanguage: 'pt-BR',
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: 'Glaucia Freitas',
-          url: `${base}/sobre-glaucia-freitas`,
-          description: store.settings.institutional_description,
-        },
-      ],
+      jsonLd,
+      homeFeaturedPayload,
+      homeRootHtml,
     };
   }
 
@@ -425,8 +479,22 @@ export function injectSeoIntoHtml(html: string, meta: RouteSeoMeta): string {
     extraTags.push(`<script type="application/ld+json" data-editorial-jsonld="true">${safeJson}</script>`);
   }
 
+  if (meta.homeFeaturedPayload) {
+    const safeHomeJson = JSON.stringify(meta.homeFeaturedPayload).replace(/</g, '\\u003c');
+    extraTags.push(
+      `<script id="gf-home-articles" type="application/json">${safeHomeJson}</script>`
+    );
+  }
+
   if (extraTags.length > 0) {
     output = output.replace('</head>', `    ${extraTags.join('\n    ')}\n  </head>`);
+  }
+
+  if (meta.homeRootHtml) {
+    output = output.replace(
+      /<div id="root"><\/div>/i,
+      `<div id="root">${meta.homeRootHtml}</div>`
+    );
   }
 
   return output;

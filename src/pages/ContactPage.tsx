@@ -120,15 +120,15 @@ export function ContactPage({ settings, onNavigate }: ContactPageProps) {
           <div className="lg:col-span-7">
             <div className="bg-[#FFFFFF] border border-[#E0CCE3] rounded-[6px] p-7 sm:p-10">
               {sent ? (
-                <div className="py-8 text-center">
+                <div className="py-8 text-left">
                   <CheckCircle2
-                    className="w-10 h-10 text-[#78A928] mx-auto mb-4 stroke-[1.5]"
+                    className="w-10 h-10 text-[#78A928] mb-4 stroke-[1.5]"
                     aria-hidden="true"
                   />
                   <h2 className="font-serif text-2xl font-medium text-[#54205F]">
                     Mensagem enviada
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#303033] max-w-sm mx-auto">
+                  <p className="mt-3 text-sm leading-relaxed text-[#303033] max-w-sm">
                     Obrigada por entrar em contato. Sua mensagem foi recebida e registrada com
                     segurança.
                   </p>

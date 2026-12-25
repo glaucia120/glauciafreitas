@@ -30,6 +30,10 @@ import {
   verifyRequestSession,
   type AuthedRequest,
 } from './server/auth.ts';
+import {
+  resolveThirdSlotPreference,
+  selectHomeFeaturedArticles,
+} from './shared/homeArticles.ts';
 import { injectSeoIntoHtml, resolveRouteSeo } from './server/seo.ts';
 import { isArticlePubliclyVisible, loadStore, saveStore } from './server/store.ts';
 
@@ -270,24 +274,37 @@ ${urls
   res.type('application/xml').send(xml);
 });
 
+let homeRotationCounter = 0;
+let lastHomeArticleSlugs: string[] = [];
+
+function pickNextHomeArticles(store: ReturnType<typeof loadStore>) {
+  const now = Date.now();
+  const thirdSlotPreference = resolveThirdSlotPreference(
+    lastHomeArticleSlugs,
+    store.articles,
+    store.categories,
+    homeRotationCounter
+  );
+  const selected = selectHomeFeaturedArticles(store.articles, store.categories, {
+    nowMs: now,
+    previousSlugs: lastHomeArticleSlugs,
+    thirdSlotPreference,
+  });
+  homeRotationCounter += 1;
+  lastHomeArticleSlugs = selected.map((a) => a.slug);
+  return selected;
+}
+
 // ========================
 // PUBLIC API
 // ========================
 app.get('/api/public/site', (_req: Request, res: Response) => {
   const store = loadStore();
-  const now = Date.now();
   const books = [...store.books]
     .filter((b) => b.status === 'published')
     .sort((a, b) => a.display_order - b.display_order);
   const categories = [...store.categories].sort((a, b) => a.display_order - b.display_order);
-  const recentArticles = [...store.articles]
-    .filter((a) => isArticlePubliclyVisible(a, now))
-    .sort(
-      (a, b) =>
-        new Date(b.published_at || b.created_at).getTime() -
-        new Date(a.published_at || a.created_at).getTime()
-    )
-    .slice(0, 3);
+  const recentArticles = pickNextHomeArticles(store);
 
   res.json({
     settings: store.settings,
@@ -1077,7 +1094,13 @@ async function startServer() {
         const indexPath = path.resolve(process.cwd(), 'index.html');
         const template = fs.readFileSync(indexPath, 'utf8');
         const transformed = await vite.transformIndexHtml(req.originalUrl, template);
-        const seo = resolveRouteSeo(req.path, loadStore());
+        const store = loadStore();
+        const isHome = (req.path.replace(/\/+$/, '') || '/') === '/';
+        const seo = resolveRouteSeo(
+          req.path,
+          store,
+          isHome ? { homeFeaturedArticles: pickNextHomeArticles(store) } : undefined
+        );
         const html = injectSeoIntoHtml(transformed, seo);
         res.status(seo.status).type('text/html').send(html);
       } catch (err) {
@@ -1094,7 +1117,13 @@ async function startServer() {
         return;
       }
       const template = fs.readFileSync(templatePath, 'utf8');
-      const seo = resolveRouteSeo(req.path, loadStore());
+      const store = loadStore();
+      const isHome = (req.path.replace(/\/+$/, '') || '/') === '/';
+      const seo = resolveRouteSeo(
+        req.path,
+        store,
+        isHome ? { homeFeaturedArticles: pickNextHomeArticles(store) } : undefined
+      );
       const html = injectSeoIntoHtml(template, seo);
       res.status(seo.status).type('text/html').send(html);
     });
