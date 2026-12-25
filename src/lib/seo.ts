@@ -64,7 +64,7 @@ export function usePageSeo(config: SeoConfig): void {
 
     setMeta('property', 'og:type', config.ogType || 'website');
     setMeta('property', 'og:site_name', config.ogSiteName || 'Glaucia Freitas');
-    setMeta('property', 'og:locale', config.ogLocale || 'es_ES');
+    setMeta('property', 'og:locale', config.ogLocale || 'pt_BR');
     setMeta('property', 'og:title', ogTitle);
     setMeta('property', 'og:description', ogDescription);
     setMeta('property', 'og:url', canonicalUrl);

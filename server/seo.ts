@@ -49,11 +49,11 @@ export function resolveRouteSeo(rawPathname: string, store: DataStore): RouteSeo
       canonicalUrl: `${base}/`,
       ogType: 'website',
       ogImage: defaultOg,
-      ogTitle: 'Glaucia Freitas | Libros y Guías Prácticas',
+      ogTitle: 'Glaucia Freitas | Livros e Conhecimento',
       ogDescription:
-        'Explora una biblioteca de contenidos sobre salud, creatividad, aprendizaje y otros ámbitos de interés. Cada publicación ofrece perspectivas y herramientas para ampliar tus horizontes.',
+        'Explore os livros de Glaucia Freitas e descubra conteúdos sobre saúde, bem-estar, desenvolvimento pessoal, criatividade e aprendizagem. Conhecimento e inspiração para diferentes momentos da vida.',
       ogSiteName: 'Glaucia Freitas',
-      ogLocale: 'es_ES',
+      ogLocale: 'pt_BR',
       robots: 'index, follow',
       jsonLd: [
         {
@@ -351,7 +351,7 @@ export function injectSeoIntoHtml(html: string, meta: RouteSeoMeta): string {
   const safeOgTitle = escapeAttr(meta.ogTitle || meta.title);
   const safeOgDesc = escapeAttr(meta.ogDescription || meta.description);
   const safeOgSiteName = escapeAttr(meta.ogSiteName || 'Glaucia Freitas');
-  const safeOgLocale = escapeAttr(meta.ogLocale || 'es_ES');
+  const safeOgLocale = escapeAttr(meta.ogLocale || 'pt_BR');
   const safeCanonical = escapeAttr(meta.canonicalUrl);
   const safeOgImage = escapeAttr(meta.ogImage);
   const safeOgType = escapeAttr(meta.ogType);

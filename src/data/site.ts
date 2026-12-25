@@ -12,9 +12,9 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
   social_facebook: '',
   social_youtube: '',
   social_linkedin: '',
-  seo_default_title: 'Glaucia Freitas | Libros para Descubrir Nuevas Ideas',
+  seo_default_title: 'Glaucia Freitas | Livros e Conhecimento para Transformar Ideias',
   seo_default_description:
-    'Encuentra inspiración, información y recursos útiles en una selección de obras creadas para explorar diferentes temas y enriquecer tus conocimientos. Explora las publicaciones de Glaucia Freitas.',
+    'Conheça os livros de Glaucia Freitas e explore conteúdos sobre saúde, bem-estar, desenvolvimento pessoal, criatividade e aprendizagem. Descubra novas ideias e encontre inspiração para transformar sua vida.',
   default_og_image_url: 'https://ik.imagekit.io/l1iymticx/Glaucia/marca2_glaucia_freitas.jpg',
   updated_at: '2026-03-10T12:00:00.000Z',
 };
