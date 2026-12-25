@@ -464,6 +464,15 @@
           "format": "Ebook",
           "url": "https://play.google.com/store/books/details?id=O2tFEgAAQBAJ",
           "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/google_play_ebook.png"
+        },
+        {
+          "id": "bem-estar-google-play-audiobook",
+          "platform": "google_play",
+          "platform_label": "Google Play Books",
+          "group": "Google Play Books",
+          "format": "Audiolivro",
+          "url": "https://play.google.com/store/audiobooks/details?id=AQAAAECmiwPLtM",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/google_play_audiolibro.png"
         }
       ],
       "display_order": 3,
