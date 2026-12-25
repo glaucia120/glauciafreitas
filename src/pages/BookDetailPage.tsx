@@ -1,8 +1,11 @@
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { Book, SiteSettings } from '../../shared/types.ts';
-import { isSafeExternalUrl } from '../../shared/types.ts';
 import { BookCover } from '../components/BookCover.tsx';
+import {
+  BookPurchaseButtons,
+  resolveBookPurchaseLinks,
+} from '../components/BookPurchaseButtons.tsx';
 import { BotanicalDivider } from '../components/BotanicalDivider.tsx';
 import { api } from '../lib/api.ts';
 import { usePageSeo } from '../lib/seo.ts';
@@ -118,12 +121,11 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
     );
   }
 
-  const hasAmazon = isSafeExternalUrl(book.amazon_url);
-  const hasGooglePlay = isSafeExternalUrl(book.google_play_url);
+  const hasPurchaseLinks = resolveBookPurchaseLinks(book).length > 0;
 
   return (
     <div className="bg-[#FFF9EF]">
-      {/* Breadcrumb + Book Hero */}
+      {/* Breadcrumb + Cover & Purchase Buttons + Book Title/Subtitle/Summary */}
       <section className="py-12 lg:py-20 bg-[#FFFFFF] border-b border-[#E0CCE3]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           <nav aria-label="Caminho de navegação" className="text-xs text-[#5E5C63] mb-10">
@@ -150,69 +152,55 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
             <span className="text-[#54205F] font-medium">{book.title}</span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-5">
+          {/* Top row: Left column = book cover, Right column = purchase buttons (when available) */}
+          <div
+            className={
+              hasPurchaseLinks
+                ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start'
+                : 'flex justify-center lg:justify-start'
+            }
+          >
+            <div className={hasPurchaseLinks ? 'lg:col-span-5' : ''}>
               <div className="max-w-[360px] mx-auto lg:mx-0">
                 <BookCover book={book} size="detail" />
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <p className="font-sans text-xs text-[#557A19] font-medium tracking-[0.04em]">
-                {book.category}
-              </p>
-              <h1 className="mt-3 font-serif text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.14] text-[#54205F]">
-                {book.title}
-              </h1>
-              <p className="mt-3 font-serif italic text-xl leading-[1.45] text-[#5E5C63]">
-                {book.subtitle}
-              </p>
-              <p className="mt-2 font-sans text-sm text-[#5E5C63]">
-                Por Glaucia Freitas
-              </p>
-
-              <p className="mt-7 font-sans text-base sm:text-[17px] leading-[1.82] text-[#303033] max-w-[60ch]">
-                {book.commercial_description}
-              </p>
-
-              {/* Purchase buttons — strictly hidden when URL is empty */}
-              {(hasAmazon || hasGooglePlay) && (
-                <div className="mt-9 flex flex-wrap items-center gap-4">
-                  {hasAmazon && (
-                    <a
-                      href={book.amazon_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-6 py-3.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors"
-                    >
-                      Comprar na Amazon
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    </a>
-                  )}
-                  {hasGooglePlay && (
-                    <a
-                      href={book.google_play_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-[4px] border border-[#78A928] px-6 py-3.5 text-sm font-medium text-[#557A19] hover:bg-[#78A928] hover:text-[#FFFFFF] transition-colors"
-                    >
-                      Comprar no Google Play Livros
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              )}
-
-              <div className="mt-8 pt-6 border-t border-[#E0CCE3]">
-                <a
-                  href="/livros"
-                  onClick={(e) => handleLink(e, '/livros')}
-                  className="inline-flex items-center gap-2 text-sm text-[#303033] hover:text-[#54205F] transition-colors"
-                >
-                  <ArrowLeft className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
-                  Voltar ao catálogo de livros
-                </a>
+            {hasPurchaseLinks && (
+              <div className="lg:col-span-7">
+                <BookPurchaseButtons book={book} />
               </div>
+            )}
+          </div>
+
+          {/* Below cover and buttons: Title, Subtitle, and rest of book info */}
+          <div className="mt-12 lg:mt-14 pt-10 border-t border-[#E0CCE3] max-w-[78ch]">
+            <h1 className="font-serif text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.14] text-[#54205F]">
+              {book.title}
+            </h1>
+            <p className="mt-3 font-serif italic text-xl leading-[1.45] text-[#5E5C63]">
+              {book.subtitle}
+            </p>
+            <p className="mt-3 font-sans text-xs text-[#557A19] font-medium tracking-[0.04em]">
+              {book.category}
+            </p>
+            <p className="mt-1.5 font-sans text-sm text-[#5E5C63]">
+              Por Glaucia Freitas
+            </p>
+
+            <p className="mt-7 font-sans text-base sm:text-[17px] leading-[1.82] text-[#303033] max-w-[68ch]">
+              {book.commercial_description}
+            </p>
+
+            <div className="mt-8 pt-6 border-t border-[#E0CCE3]">
+              <a
+                href="/livros"
+                onClick={(e) => handleLink(e, '/livros')}
+                className="inline-flex items-center gap-2 text-sm text-[#303033] hover:text-[#54205F] transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
+                Voltar ao catálogo de livros
+              </a>
             </div>
           </div>
         </div>

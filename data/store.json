@@ -28,8 +28,64 @@
       ],
       "cover_url": "https://ik.imagekit.io/l1iymticx/Glaucia/1-emagrecer-livro-600.jpg",
       "cover_theme": "forest",
-      "amazon_url": "",
-      "google_play_url": "",
+      "amazon_url": "https://www.amazon.com/dp/B0HLY44P97",
+      "google_play_url": "https://play.google.com/store/books/details?id=m3n8EQAAQBAJ",
+      "purchase_links": [
+        {
+          "id": "emagreca-amazon-kindle",
+          "platform": "amazon",
+          "platform_label": "Amazon",
+          "group": "Amazon",
+          "format": "Ebook Kindle",
+          "url": "https://www.amazon.com/dp/B0HLY44P97",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/amazon-kindle-ebook.png"
+        },
+        {
+          "id": "emagreca-amazon-paperback",
+          "platform": "amazon",
+          "platform_label": "Amazon",
+          "group": "Amazon",
+          "format": "Tapa blanda",
+          "url": "https://www.amazon.com/dp/B0HLYCJ54L",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/amazon-tapa-dura.png"
+        },
+        {
+          "id": "emagreca-amazon-hardcover",
+          "platform": "amazon",
+          "platform_label": "Amazon",
+          "group": "Amazon",
+          "format": "Tapa dura",
+          "url": "https://www.amazon.com/dp/B0HLYBJBKR",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/amazon-tapa-dura.png"
+        },
+        {
+          "id": "emagreca-google-play-ebook",
+          "platform": "google_play",
+          "platform_label": "Google Play Books",
+          "group": "Google Play Books",
+          "format": "Ebook",
+          "url": "https://play.google.com/store/books/details?id=m3n8EQAAQBAJ",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/google_play_ebook.png"
+        },
+        {
+          "id": "emagreca-google-play-audiobook",
+          "platform": "google_play",
+          "platform_label": "Google Play Books",
+          "group": "Google Play Books",
+          "format": "Audiolivro",
+          "url": "https://play.google.com/store/audiobooks/details?id=AQAAAEBGiBrITM",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/google_play_audiolibro.png"
+        },
+        {
+          "id": "emagreca-kiwify",
+          "platform": "kiwify",
+          "platform_label": "Kiwify",
+          "group": "Otras Plataformas",
+          "format": "Kiwify",
+          "url": "https://pay.kiwify.com.br/TH5sSc5",
+          "image_url": ""
+        }
+      ],
       "display_order": 1,
       "status": "published",
       "created_at": "2026-03-10T12:00:00.000Z",
@@ -63,8 +119,82 @@
       ],
       "cover_url": "https://ik.imagekit.io/l1iymticx/Glaucia/2-ansiedade-livro-600.jpg",
       "cover_theme": "navy",
-      "amazon_url": "",
-      "google_play_url": "",
+      "amazon_url": "https://www.amazon.com/dp/B0HM48SBTH",
+      "google_play_url": "https://play.google.com/store/books/details?id=gi74EQAAQBAJ",
+      "purchase_links": [
+        {
+          "id": "ansiedade-amazon-kindle",
+          "platform": "amazon",
+          "platform_label": "Amazon",
+          "group": "Amazon",
+          "format": "Ebook Kindle",
+          "url": "https://www.amazon.com/dp/B0HM48SBTH",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/amazon-kindle-ebook.png"
+        },
+        {
+          "id": "ansiedade-amazon-paperback",
+          "platform": "amazon",
+          "platform_label": "Amazon",
+          "group": "Amazon",
+          "format": "Tapa blanda",
+          "url": "https://www.amazon.com/dp/B0HM3YVVMP",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/amazon-tapa-dura.png"
+        },
+        {
+          "id": "ansiedade-amazon-hardcover",
+          "platform": "amazon",
+          "platform_label": "Amazon",
+          "group": "Amazon",
+          "format": "Tapa dura",
+          "url": "https://www.amazon.com/dp/B0HM46TKY3",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/amazon-tapa-dura.png"
+        },
+        {
+          "id": "ansiedade-google-play-ebook",
+          "platform": "google_play",
+          "platform_label": "Google Play Books",
+          "group": "Google Play Books",
+          "format": "Ebook",
+          "url": "https://play.google.com/store/books/details?id=gi74EQAAQBAJ",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/google_play_ebook.png"
+        },
+        {
+          "id": "ansiedade-google-play-audiobook",
+          "platform": "google_play",
+          "platform_label": "Google Play Books",
+          "group": "Google Play Books",
+          "format": "Audiolivro",
+          "url": "https://play.google.com/store/audiobooks/details?id=AQAAAEAGlBrUDM",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/google_play_audiolibro.png"
+        },
+        {
+          "id": "ansiedade-kiwify",
+          "platform": "kiwify",
+          "platform_label": "Kiwify",
+          "group": "Otras Plataformas",
+          "format": "Kiwify",
+          "url": "https://pay.kiwify.com.br/dcEUHQE",
+          "image_url": ""
+        },
+        {
+          "id": "ansiedade-ubook-audiobook",
+          "platform": "ubook",
+          "platform_label": "Ubook",
+          "group": "Otras Plataformas",
+          "format": "Audiolivro",
+          "url": "https://www.ubook.com/audiobook/1504352/acalme-a-ansiedade",
+          "image_url": ""
+        },
+        {
+          "id": "ansiedade-uiclap",
+          "platform": "uiclap",
+          "platform_label": "Uiclap",
+          "group": "Otras Plataformas",
+          "format": "Uiclap",
+          "url": "https://loja.uiclap.com/titulo/ua192640",
+          "image_url": ""
+        }
+      ],
       "display_order": 2,
       "status": "published",
       "created_at": "2026-03-10T12:00:00.000Z",
@@ -101,7 +231,18 @@
       "cover_url": "https://ik.imagekit.io/l1iymticx/Glaucia/3-bem-estar-integrativo-livro-600.jpg",
       "cover_theme": "sage",
       "amazon_url": "",
-      "google_play_url": "",
+      "google_play_url": "https://play.google.com/store/books/details?id=O2tFEgAAQBAJ",
+      "purchase_links": [
+        {
+          "id": "bem-estar-google-play-ebook",
+          "platform": "google_play",
+          "platform_label": "Google Play Books",
+          "group": "Google Play Books",
+          "format": "Ebook",
+          "url": "https://play.google.com/store/books/details?id=O2tFEgAAQBAJ",
+          "image_url": "https://ik.imagekit.io/l1iymticx/Glaucia/google_play_ebook.png"
+        }
+      ],
       "display_order": 3,
       "status": "published",
       "created_at": "2026-03-10T12:00:00.000Z",

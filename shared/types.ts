@@ -1,6 +1,18 @@
 export type BookStatus = 'published' | 'draft';
 export type ArticleStatus = 'draft' | 'published' | 'scheduled';
 
+export type PurchasePlatform = 'amazon' | 'google_play' | 'ubook' | 'audible' | 'kiwify' | 'uiclap' | 'other';
+
+export interface BookPurchaseLink {
+  id: string;
+  platform: PurchasePlatform;
+  platform_label: string;
+  format: string;
+  url: string;
+  image_url?: string;
+  group?: string;
+}
+
 export interface Book {
   id: string;
   title: string;
@@ -17,6 +29,7 @@ export interface Book {
   cover_theme: 'forest' | 'navy' | 'sage';
   amazon_url: string;
   google_play_url: string;
+  purchase_links?: BookPurchaseLink[];
   display_order: number;
   status: BookStatus;
   created_at: string;

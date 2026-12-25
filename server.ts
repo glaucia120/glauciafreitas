@@ -11,8 +11,10 @@ import {
   type Article,
   type ArticleStatus,
   type Book,
+  type BookPurchaseLink,
   type BookStatus,
   type ContactMessage,
+  type PurchasePlatform,
   type SiteSettings,
 } from './shared/types.ts';
 import { sanitizeEditorialHtml } from './shared/sanitize.ts';
@@ -92,6 +94,43 @@ function cleanStringList(val: unknown, maxItems = 15, maxLen = 200): string[] {
     .map((item) => cleanText(item, maxLen))
     .filter(Boolean)
     .slice(0, maxItems);
+}
+
+const VALID_PLATFORMS: PurchasePlatform[] = [
+  'amazon',
+  'google_play',
+  'ubook',
+  'audible',
+  'kiwify',
+  'uiclap',
+  'other',
+];
+
+function cleanPurchaseLinks(val: unknown): BookPurchaseLink[] {
+  if (!Array.isArray(val)) return [];
+  const result: BookPurchaseLink[] = [];
+  for (const raw of val.slice(0, 20)) {
+    if (!raw || typeof raw !== 'object') continue;
+    const item = raw as Record<string, unknown>;
+    const url = cleanText(item.url, 500);
+    if (!url || !isSafeExternalUrl(url)) continue;
+    const rawPlatform = cleanText(item.platform, 30);
+    const platform: PurchasePlatform = VALID_PLATFORMS.includes(rawPlatform as PurchasePlatform)
+      ? (rawPlatform as PurchasePlatform)
+      : 'other';
+    const rawImage = cleanText(item.image_url, 500);
+    const group = cleanText(item.group, 80);
+    result.push({
+      id: cleanText(item.id, 80) || `link-${crypto.randomUUID()}`,
+      platform,
+      platform_label: cleanText(item.platform_label, 80) || 'Loja',
+      format: cleanText(item.format, 80) || 'Ver na loja',
+      url,
+      image_url: rawImage && isSafeImageUrl(rawImage) ? rawImage : '',
+      ...(group ? { group } : {}),
+    });
+  }
+  return result;
 }
 
 function validateImageBytes(buffer: Buffer): 'jpg' | 'png' | 'webp' | null {
@@ -730,6 +769,7 @@ app.post('/api/admin/books', requireAdmin, (req: AuthedRequest, res: Response) =
     cover_theme: coverTheme,
     amazon_url: rawAmazon,
     google_play_url: rawGoogle,
+    purchase_links: cleanPurchaseLinks(req.body?.purchase_links),
     display_order: Number(req.body?.display_order) || store.books.length + 1,
     status,
     created_at: now,
@@ -831,6 +871,9 @@ app.put('/api/admin/books/:id', requireAdmin, (req: AuthedRequest, res: Response
     cover_theme: coverTheme,
     amazon_url: rawAmazon,
     google_play_url: rawGoogle,
+    purchase_links: Array.isArray(req.body?.purchase_links)
+      ? cleanPurchaseLinks(req.body.purchase_links)
+      : current.purchase_links || [],
     display_order:
       Number.isFinite(Number(req.body?.display_order)) && Number(req.body?.display_order) > 0
         ? Math.floor(Number(req.body.display_order))
