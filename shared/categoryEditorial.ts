@@ -12,6 +12,7 @@ export interface CategoryEditorialConfig {
    */
   content_html: string;
   books_heading: string;
+  book_order_slugs?: string[];
 }
 
 export const CATEGORY_EDITORIAL_CONTENT: Record<string, CategoryEditorialConfig> = {
@@ -109,5 +110,116 @@ export const CATEGORY_EDITORIAL_CONTENT: Record<string, CategoryEditorialConfig>
 <p>Algumas mudanças podem acontecer rapidamente, enquanto outras exigem tempo, adaptação e apoio profissional. O mais importante é compreender que alimentação, movimento, descanso e bem-estar fazem parte de um cuidado mais amplo.</p>
 <p>Ao explorar os conteúdos desta categoria, você poderá conhecer diferentes perspectivas sobre emagrecimento e hábitos saudáveis, esclarecer dúvidas e encontrar informações para refletir sobre suas próprias escolhas.</p>
 <p><strong>Uma vida mais saudável não depende de transformações radicais, mas da construção de cuidados possíveis, conscientes e consistentes ao longo do tempo.</strong></p>`,
+  },
+  'ansiedade-e-saude-emocional': {
+    slug: 'ansiedade-e-saude-emocional',
+    subtitle:
+      'Compreenda suas emoções, reconheça os sinais de sobrecarga e descubra caminhos para cuidar da saúde emocional com mais consciência e equilíbrio.',
+    exclusive_image_url: '/src/assets/images/category_ansiedade_1798203119489.jpg',
+    exclusive_image_alt:
+      'Caminho tranquilo em meio a vegetação verde e flores de lavanda levando a um lago sereno sob luz suave da manhã',
+    seo_title: 'Ansiedade e Saúde Emocional: Como Cuidar das Emoções',
+    seo_description:
+      'Explore conteúdos sobre ansiedade, saúde emocional, estresse e equilíbrio psicológico. Descubra caminhos para compreender as emoções e cuidar do bem-estar.',
+    keywords: [
+      'ansiedade e saúde emocional',
+      'saúde emocional',
+      'como lidar com a ansiedade',
+      'equilíbrio emocional',
+      'sobrecarga mental',
+      'autocuidado emocional',
+      'estresse cotidiano',
+      'inteligência emocional',
+      'limites emocionais',
+    ],
+    books_heading: 'Livros para aprofundar o conhecimento',
+    book_order_slugs: [
+      'acalme-a-ansiedade',
+      'bem-estar-integrativo',
+      'emagreca-de-uma-vez-por-todas',
+    ],
+    content_html: `<p>A vida cotidiana envolve responsabilidades, decisões, mudanças e situações que nem sempre conseguimos controlar. Em meio a tantas exigências, é natural experimentar preocupação, insegurança, irritação ou momentos de cansaço emocional. O desafio está em reconhecer essas experiências e compreender como elas influenciam nossos pensamentos, comportamentos e relações.</p>
+<p>A categoria <strong>Ansiedade e Saúde Emocional</strong> reúne conteúdos sobre equilíbrio emocional, preocupação excessiva, estresse, autoconhecimento, relações interpessoais e estratégias para enfrentar os desafios do cotidiano. A proposta é oferecer informações acessíveis que ajudem a compreender melhor as emoções e a identificar formas possíveis de cuidar da saúde mental.</p>
+<p>Cuidar da saúde emocional não significa estar tranquilo o tempo inteiro ou evitar sentimentos desagradáveis. Significa desenvolver uma relação mais consciente com aquilo que sentimos, reconhecer nossas necessidades e buscar recursos adequados para lidar com diferentes situações da vida.</p>
+<h2>O que significa cuidar da saúde emocional?</h2>
+<p>A saúde emocional está relacionada à maneira como reconhecemos, compreendemos e lidamos com nossos sentimentos e reações. Ela influencia a forma como enfrentamos dificuldades, estabelecemos relacionamentos, tomamos decisões e respondemos às situações do cotidiano.</p>
+<p>Isso não significa que uma pessoa emocionalmente saudável nunca fique triste, preocupada ou frustrada. Essas experiências fazem parte da vida e não representam, por si só, um problema.</p>
+<p>O cuidado emocional envolve perceber o que está acontecendo internamente, identificar situações que provocam desconforto e encontrar maneiras de responder às experiências sem ignorar as próprias necessidades.</p>
+<p>Também é importante compreender que a saúde emocional não depende exclusivamente da força de vontade. Condições de vida, experiências anteriores, fatores biológicos, relações sociais e circunstâncias econômicas podem influenciar profundamente o bem-estar psicológico.</p>
+<p>Por isso, cuidar das emoções exige atenção, respeito aos limites pessoais e, quando necessário, apoio profissional.</p>
+<h2>Ansiedade e preocupação: quando os pensamentos ocupam espaço demais?</h2>
+<p>A ansiedade é uma resposta natural do organismo diante de situações percebidas como incertas ou ameaçadoras. Em determinadas circunstâncias, ela pode ajudar a antecipar desafios e preparar uma pessoa para agir.</p>
+<p>O problema pode surgir quando a preocupação se torna frequente, intensa ou difícil de controlar, interferindo nas atividades cotidianas e na qualidade de vida.</p>
+<p>Algumas pessoas passam muito tempo imaginando situações negativas, tentando prever todos os resultados possíveis ou procurando garantias de que nada dará errado. Outras percebem inquietação, dificuldade de concentração, tensão ou alterações no sono.</p>
+<p>É importante diferenciar preocupações ocasionais de sintomas persistentes que merecem avaliação profissional. Nem toda preocupação representa um transtorno de ansiedade, e somente um profissional habilitado pode realizar uma avaliação adequada.</p>
+<p>Compreender essa diferença ajuda a evitar interpretações precipitadas e permite reconhecer quando é importante procurar orientação.</p>
+<h2>Sobrecarga mental e cansaço emocional no cotidiano</h2>
+<p>A sobrecarga mental pode aparecer quando diferentes responsabilidades e preocupações se acumulam sem espaço suficiente para descanso e recuperação.</p>
+<p>Conciliar trabalho, compromissos familiares, tarefas domésticas, decisões financeiras e demandas pessoais pode exigir uma quantidade significativa de atenção. Quando essa situação se prolonga, algumas pessoas começam a perceber dificuldade de concentração, irritabilidade, sensação de esgotamento e falta de disposição.</p>
+<p>O cansaço emocional também pode estar relacionado à necessidade constante de atender às expectativas dos outros, resolver conflitos ou lidar com situações que provocam insegurança.</p>
+<p>Reconhecer esses sinais é importante porque nem sempre a solução consiste em aumentar a produtividade ou tentar organizar mais tarefas. Em algumas situações, é necessário rever prioridades, negociar responsabilidades e reconhecer que existem limites.</p>
+<p>Pequenos ajustes na rotina podem ajudar, mas o sofrimento persistente não deve ser tratado apenas como uma questão de organização pessoal.</p>
+<h2>Como reconhecer e respeitar os próprios limites emocionais?</h2>
+<p>Os limites emocionais representam aquilo que uma pessoa consegue oferecer, aceitar ou administrar sem comprometer excessivamente o próprio bem-estar.</p>
+<p>Eles podem estar relacionados ao tempo disponível, à convivência, às responsabilidades, às expectativas familiares e à necessidade de privacidade.</p>
+<p>Quando alguém tem dificuldade de reconhecer seus limites, pode aceitar compromissos mesmo estando sobrecarregado, evitar conversas importantes por medo de desagradar ou assumir responsabilidades que deveriam ser compartilhadas.</p>
+<p>Aprender a dizer não, pedir ajuda e comunicar necessidades são atitudes que podem contribuir para relações mais equilibradas.</p>
+<p>Estabelecer limites não significa agir com indiferença ou deixar de considerar os sentimentos dos outros. Significa reconhecer que o cuidado com as relações também precisa incluir respeito pelas próprias necessidades.</p>
+<p>Uma comunicação clara e respeitosa pode evitar ressentimentos e ajudar a construir acordos mais realistas.</p>
+<h2>A influência das relações na saúde emocional</h2>
+<p>As relações interpessoais têm influência significativa sobre o bem-estar. A convivência com familiares, amigos, colegas e parceiros pode oferecer apoio, segurança e pertencimento.</p>
+<p>Entretanto, algumas relações também podem gerar tensão, insegurança ou desgaste quando envolvem conflitos frequentes, falta de respeito, cobranças excessivas ou dificuldade de comunicação.</p>
+<p>Cuidar da saúde emocional inclui observar como determinadas interações afetam os sentimentos e o comportamento.</p>
+<p>Isso não significa classificar todas as relações como positivas ou negativas com base em um único acontecimento. Relações humanas são complexas e podem passar por períodos de dificuldade.</p>
+<p>O diálogo, a escuta e a disposição para compreender diferentes perspectivas podem ajudar a enfrentar conflitos. Quando não existe respeito ou segurança, estabelecer limites e procurar apoio pode ser necessário.</p>
+<p>Também é importante cultivar vínculos nos quais exista reciprocidade, confiança e espaço para expressar sentimentos sem medo constante de julgamento.</p>
+<h2>Estratégias cotidianas para cuidar das emoções</h2>
+<p>O cuidado emocional pode ser incorporado à rotina por meio de atitudes simples, desde que sejam compatíveis com as necessidades de cada pessoa.</p>
+<p>Uma possibilidade é reservar momentos para observar os próprios sentimentos. Perguntar a si mesmo o que está provocando preocupação, irritação ou tristeza pode ajudar a identificar situações que precisam de atenção.</p>
+<p>A escrita também pode ser útil para organizar pensamentos. Registrar acontecimentos, preocupações e reações permite observar padrões e compreender melhor determinadas experiências.</p>
+<p>Outra estratégia é buscar atividades que ofereçam descanso e satisfação, como caminhar, ler, ouvir música, praticar um passatempo ou conversar com alguém de confiança.</p>
+<p>Manter contato com pessoas que oferecem apoio também pode contribuir para reduzir a sensação de isolamento.</p>
+<p>A respiração consciente e os exercícios de atenção ao presente podem ajudar algumas pessoas a interromper momentaneamente o ritmo acelerado dos pensamentos e direcionar a atenção para o momento atual.</p>
+<p>Essas práticas não funcionam da mesma maneira para todos e não substituem tratamento quando existe sofrimento emocional significativo.</p>
+<h2>A importância do descanso e da organização da rotina</h2>
+<p>A saúde emocional também está relacionada às condições em que vivemos. Uma rotina marcada por exigências constantes, poucas oportunidades de descanso e excesso de estímulos pode dificultar a recuperação física e mental.</p>
+<p>Criar momentos de pausa, organizar compromissos e reduzir atividades desnecessárias são possibilidades que podem tornar o cotidiano mais administrável.</p>
+<p>O sono merece atenção especial. Dormir adequadamente participa da regulação de diferentes funções do organismo e pode influenciar o humor, a concentração e a capacidade de enfrentar situações estressantes.</p>
+<p>Também vale observar o uso de dispositivos digitais. A exposição contínua a notificações, notícias e informações pode aumentar a sensação de urgência e dificultar momentos de tranquilidade.</p>
+<p>Não é necessário abandonar a tecnologia, mas estabelecer períodos sem telas e escolher conscientemente o tipo de conteúdo consumido pode favorecer uma relação mais equilibrada com os estímulos digitais.</p>
+<h2>Quando procurar ajuda profissional?</h2>
+<p>Embora estratégias de autocuidado possam contribuir para o bem-estar, existem situações em que o apoio profissional é importante.</p>
+<p>Quando a ansiedade, a tristeza, o medo ou o esgotamento emocional persistem, tornam-se intensos ou interferem no trabalho, nos relacionamentos, no sono e nas atividades habituais, é recomendável procurar avaliação de um profissional de saúde.</p>
+<p>Psicólogos e médicos podem ajudar a compreender os sintomas e identificar os cuidados mais adequados para cada situação.</p>
+<p>Não é necessário esperar que o sofrimento se torne insuportável para buscar ajuda. Pedir orientação também é uma forma de prevenção e cuidado.</p>
+<p>É importante evitar diagnósticos por conta própria ou utilizar conteúdos da internet como substitutos de uma avaliação individualizada.</p>
+<p>Se houver sofrimento intenso ou risco imediato à própria segurança, procure atendimento de urgência e apoio de pessoas de confiança.</p>
+<h2>Conteúdos para compreender melhor as emoções e o bem-estar</h2>
+<p>Nesta categoria, você encontra artigos sobre diferentes aspectos da ansiedade e da saúde emocional, com abordagens voltadas à compreensão das experiências cotidianas e à construção de relações mais conscientes consigo mesmo e com outras pessoas.</p>
+<p>Entre os assuntos explorados estão:</p>
+<ul>
+<li>Ansiedade e preocupação excessiva.</li>
+<li>Sobrecarga mental e esgotamento emocional.</li>
+<li>Reconhecimento e expressão das emoções.</li>
+<li>Estresse e dificuldades do cotidiano.</li>
+<li>Limites pessoais e comunicação.</li>
+<li>Culpa, frustração e autocrítica.</li>
+<li>Inteligência emocional.</li>
+<li>Relações interpessoais e saúde emocional.</li>
+<li>Autocuidado e equilíbrio psicológico.</li>
+<li>Estratégias para enfrentar períodos de mudança.</li>
+</ul>
+<p>Cada artigo aborda uma questão específica, oferecendo informações e reflexões que podem ajudar o leitor a compreender melhor suas experiências e reconhecer quando precisa de apoio.</p>
+<h2>Livros para aprofundar o conhecimento</h2>
+<p>Os livros de Glaucia Freitas também apresentam temas relacionados à saúde emocional, ao bem-estar e ao desenvolvimento pessoal.</p>
+<p><a href="/livros/acalme-a-ansiedade"><strong>Acalme a Ansiedade</strong></a> aborda questões relacionadas à ansiedade e apresenta reflexões e estratégias para compreender melhor as preocupações e desenvolver recursos para enfrentar situações desafiadoras.</p>
+<p><a href="/livros/bem-estar-integrativo"><strong>Bem-Estar Integrativo (Visão Holística)</strong></a> amplia a perspectiva sobre qualidade de vida, considerando diferentes dimensões do bem-estar e a relação entre hábitos, ambiente, presença e propósito.</p>
+<p><a href="/livros/emagreca-de-uma-vez-por-todas"><strong>Emagreça de uma Vez por Todas</strong></a> apresenta uma abordagem relacionada à construção de hábitos e ao cuidado com a saúde, considerando também aspectos comportamentais que fazem parte das mudanças na rotina.</p>
+<p>Essas obras complementam os conteúdos da categoria e oferecem outras possibilidades de leitura e reflexão.</p>
+<h2>Cuidar das emoções também é cuidar da qualidade de vida</h2>
+<p>A saúde emocional não depende de eliminar todas as dificuldades nem de manter uma atitude positiva diante de qualquer situação. Ela envolve reconhecer sentimentos, compreender necessidades e desenvolver maneiras mais conscientes de enfrentar os desafios.</p>
+<p>Algumas fases da vida exigem mais adaptação, paciência e apoio do que outras. Nesses momentos, respeitar os próprios limites e reconhecer quando é necessário procurar ajuda pode fazer diferença.</p>
+<p>Ao explorar os conteúdos desta categoria, você encontrará informações sobre ansiedade, emoções, relações e autocuidado, com diferentes perspectivas para compreender melhor os desafios do cotidiano.</p>
+<p><strong>Cuidar da saúde emocional começa quando aprendemos a reconhecer o que sentimos, respeitar nossas necessidades e buscar o apoio adequado para viver com mais equilíbrio e consciência.</strong></p>`,
   },
 };

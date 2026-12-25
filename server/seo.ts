@@ -233,6 +233,52 @@ export function resolveRouteSeo(
       const ogImage =
         absUrl(base, editorial?.exclusive_image_url || category.image_url) || defaultOg;
       const keywords = editorial ? editorial.keywords.join(', ') : undefined;
+      const categoryArticles = store.articles
+        .filter((a) => a.category_id === category.id && isArticlePubliclyVisible(a, now))
+        .sort(
+          (a, b) =>
+            new Date(b.published_at || b.created_at).getTime() -
+            new Date(a.published_at || a.created_at).getTime()
+        );
+      const jsonLd: Array<Record<string, unknown>> = [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: category.name,
+          description: seoDescription,
+          url: `${base}/categorias/${category.slug}`,
+          image: ogImage || undefined,
+          inLanguage: 'pt-BR',
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
+            { '@type': 'ListItem', position: 2, name: 'Categorias', item: `${base}/categorias` },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: category.name,
+              item: `${base}/categorias/${category.slug}`,
+            },
+          ],
+        },
+      ];
+      if (editorial && categoryArticles.length > 0) {
+        jsonLd.push({
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: `Artigos em ${category.name}`,
+          itemListElement: categoryArticles.map((art, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: art.title,
+            description: art.excerpt,
+            url: `${base}/artigos/${art.slug}`,
+          })),
+        });
+      }
       return {
         status: 200,
         title: seoTitle,
@@ -246,31 +292,7 @@ export function resolveRouteSeo(
         ogLocale: 'pt_BR',
         keywords,
         robots: 'index, follow',
-        jsonLd: [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'CollectionPage',
-            name: category.name,
-            description: seoDescription,
-            url: `${base}/categorias/${category.slug}`,
-            image: ogImage || undefined,
-            inLanguage: 'pt-BR',
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
-              { '@type': 'ListItem', position: 2, name: 'Categorias', item: `${base}/categorias` },
-              {
-                '@type': 'ListItem',
-                position: 3,
-                name: category.name,
-                item: `${base}/categorias/${category.slug}`,
-              },
-            ],
-          },
-        ],
+        jsonLd,
       };
     }
   }

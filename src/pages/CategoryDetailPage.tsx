@@ -65,6 +65,20 @@ export function CategoryDetailPage({
     [allCategories, slug]
   );
 
+  const orderedBooks = useMemo(() => {
+    if (!editorial?.book_order_slugs || editorial.book_order_slugs.length === 0) {
+      return books.slice(0, 3);
+    }
+    const order = editorial.book_order_slugs;
+    return [...books]
+      .sort((a, b) => {
+        const ia = order.indexOf(a.slug);
+        const ib = order.indexOf(b.slug);
+        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      })
+      .slice(0, 3);
+  }, [books, editorial]);
+
   const displayImageUrl = editorial?.exclusive_image_url || category?.image_url || '';
   const displayImageAlt = editorial?.exclusive_image_alt || category?.name || '';
 
@@ -77,7 +91,7 @@ export function CategoryDetailPage({
       : displayImageUrl
         ? `${base}${displayImageUrl.startsWith('/') ? '' : '/'}${displayImageUrl}`
         : undefined;
-    return [
+    const blocks: Array<Record<string, unknown>> = [
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -102,7 +116,22 @@ export function CategoryDetailPage({
         ],
       },
     ];
-  }, [category, editorial, displayImageUrl, settings.canonical_url]);
+    if (editorial && articles.length > 0) {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: `Artigos em ${category.name}`,
+        itemListElement: articles.map((art, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: art.title,
+          description: art.excerpt,
+          url: `${base}/artigos/${art.slug}`,
+        })),
+      });
+    }
+    return blocks;
+  }, [category, editorial, articles, displayImageUrl, settings.canonical_url]);
 
   usePageSeo({
     title: editorial?.seo_title
@@ -370,7 +399,7 @@ export function CategoryDetailPage({
               {editorial?.books_heading || 'Livros de Glaucia Freitas'}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl">
-              {books.slice(0, 3).map((b) => (
+              {orderedBooks.map((b) => (
                 <a
                   key={b.id}
                   href={`/livros/${b.slug}`}
