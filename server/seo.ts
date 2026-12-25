@@ -336,16 +336,89 @@ export function resolveRouteSeo(
   }
 
   if (pathname === '/artigos') {
+    const publishedArticles = [...store.articles]
+      .filter((a) => isArticlePubliclyVisible(a, now))
+      .sort((a, b) => {
+        const ta = new Date(a.published_at || a.created_at).getTime();
+        const tb = new Date(b.published_at || b.created_at).getTime();
+        return tb - ta;
+      });
+    const articlesTitle = 'Artigos sobre Bem-Estar, Saúde Emocional e Autoconhecimento';
+    const articlesDescription =
+      'Leia artigos sobre hábitos saudáveis, emagrecimento consciente, ansiedade, saúde emocional, bem-estar e autoconhecimento. Encontre reflexões e orientações para o dia a dia.';
+    const articlesKeywords =
+      'artigos sobre bem-estar, artigos sobre desenvolvimento pessoal, artigos sobre saúde emocional, artigos sobre autoconhecimento, hábitos saudáveis, emagrecimento consciente, qualidade de vida, equilíbrio emocional, bem-estar e saúde';
+    const pageUrl = `${base}/artigos`;
+
+    const categoriesLinksHtml = store.categories
+      .map(
+        (cat) =>
+          `<li><a href="${escapeAttr(`/categorias/${cat.slug}`)}">${escapeAttr(cat.name)}</a></li>`
+      )
+      .join('');
+    const articlesLinksHtml = publishedArticles
+      .map(
+        (art) =>
+          `<article><h3><a href="${escapeAttr(`/artigos/${art.slug}`)}">${escapeAttr(art.title)}</a></h3><p>${escapeAttr(art.excerpt)}</p><a href="${escapeAttr(`/artigos/${art.slug}`)}">Continuar lendo</a></article>`
+      )
+      .join('');
+    const articlesRootHtml = `<main><section><h1>Artigos e reflexões</h1><p>Conteúdos informativos sobre hábitos saudáveis, equilíbrio emocional, bem-estar e autoconhecimento.</p></section><section><h2>Explore os temas dos artigos</h2><ul>${categoriesLinksHtml}</ul></section><section><h2>Artigos publicados</h2>${articlesLinksHtml}</section><section><h2>Conheça também os livros de Glaucia Freitas</h2><a href="/livros">Conheça os livros</a></section></main>`;
+
+    const jsonLd: Array<Record<string, unknown>> = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Artigos e reflexões',
+        description: articlesDescription,
+        url: pageUrl,
+        inLanguage: 'pt-BR',
+        author: {
+          '@type': 'Person',
+          name: 'Glaucia Freitas',
+          url: `${base}/sobre-glaucia-freitas`,
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
+          { '@type': 'ListItem', position: 2, name: 'Artigos', item: pageUrl },
+        ],
+      },
+    ];
+
+    if (publishedArticles.length > 0) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Artigos e reflexões',
+        url: pageUrl,
+        numberOfItems: publishedArticles.length,
+        itemListElement: publishedArticles.map((art, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: art.title,
+          url: `${base}/artigos/${art.slug}`,
+        })),
+      });
+    }
+
     return {
       status: 200,
-      title: 'Artigos e Reflexões | Glaucia Freitas',
-      description:
-        'Leituras sobre emagrecimento consciente, saúde emocional, bem-estar integrativo e desenvolvimento pessoal.',
-      canonicalUrl: `${base}/artigos`,
+      title: articlesTitle,
+      description: articlesDescription,
+      keywords: articlesKeywords,
+      canonicalUrl: pageUrl,
       ogType: 'website',
+      ogTitle: articlesTitle,
+      ogDescription: articlesDescription,
+      ogSiteName: 'Glaucia Freitas',
+      ogLocale: 'pt_BR',
       ogImage: defaultOg,
       robots: 'index, follow',
-      jsonLd: [],
+      jsonLd,
+      homeRootHtml: articlesRootHtml,
     };
   }
 
@@ -386,21 +459,58 @@ export function resolveRouteSeo(
   }
 
   if (pathname === '/sobre-glaucia-freitas') {
+    const aboutTitle = 'Sobre Glaucia Freitas | Escritora e Desenvolvimento Pessoal';
+    const aboutDescription =
+      'Conheça Glaucia Freitas, escritora e pesquisadora independente. Descubra seus livros e artigos sobre bem-estar, saúde emocional e desenvolvimento pessoal.';
+    const aboutKeywords =
+      'Glaucia Freitas, escritora de desenvolvimento pessoal, livros de Glaucia Freitas, pesquisadora independente, livros sobre bem-estar, saúde emocional, autoconhecimento, bem-estar integrativo, qualidade de vida';
+    const authorDescription =
+      'Glaucia Freitas é escritora e pesquisadora independente, dedicada a temas relacionados ao desenvolvimento pessoal, ao bem-estar, à saúde emocional e à qualidade de vida.';
+    const pageUrl = `${base}/sobre-glaucia-freitas`;
     return {
       status: 200,
-      title: 'Sobre Glaucia Freitas | Autora',
-      description: store.settings.institutional_description,
-      canonicalUrl: `${base}/sobre-glaucia-freitas`,
+      title: aboutTitle,
+      description: aboutDescription,
+      keywords: aboutKeywords,
+      canonicalUrl: pageUrl,
       ogType: 'profile',
+      ogTitle: aboutTitle,
+      ogDescription: aboutDescription,
+      ogSiteName: 'Glaucia Freitas',
+      ogLocale: 'pt_BR',
       ogImage: absUrl(base, store.settings.author_photo_url) || defaultOg,
       robots: 'index, follow',
       jsonLd: [
         {
           '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: 'Glaucia Freitas',
-          url: `${base}/sobre-glaucia-freitas`,
-          description: store.settings.institutional_description,
+          '@type': 'ProfilePage',
+          name: 'Sobre Glaucia Freitas',
+          description: aboutDescription,
+          url: pageUrl,
+          inLanguage: 'pt-BR',
+          mainEntity: {
+            '@type': 'Person',
+            name: 'Glaucia Freitas',
+            url: `${base}/`,
+            description: authorDescription,
+            sameAs: [
+              'https://www.instagram.com/glauciafreitas120/',
+              'https://glauciafreitas.taplink.bio',
+            ],
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Sobre a autora',
+              item: pageUrl,
+            },
+          ],
         },
       ],
     };
