@@ -135,6 +135,24 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
   }
 
   const hasPurchaseLinks = resolveBookPurchaseLinks(book).length > 0;
+  const purchaseSectionId = `comprar-${book.slug}`;
+
+  const handleScrollToPurchase = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const target = document.getElementById(purchaseSectionId);
+    if (!target) return;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    if (typeof window !== 'undefined' && window.history?.replaceState) {
+      window.history.replaceState(null, '', `#${purchaseSectionId}`);
+    }
+  };
 
   return (
     <div className="bg-[#FFF9EF]">
@@ -180,7 +198,10 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
             </div>
 
             {hasPurchaseLinks && (
-              <div className="lg:col-span-7">
+              <div
+                id={purchaseSectionId}
+                className="lg:col-span-7 scroll-mt-24 md:scroll-mt-[98px]"
+              >
                 <BookPurchaseButtons book={book} />
               </div>
             )}
@@ -251,6 +272,18 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
                 </div>
               ))}
             </article>
+
+            {hasPurchaseLinks && (
+              <div className="mt-12 sm:mt-14 flex justify-center">
+                <a
+                  href={`#${purchaseSectionId}`}
+                  onClick={handleScrollToPurchase}
+                  className="inline-flex items-center justify-center rounded-[4px] bg-[#54205F] px-9 py-3.5 text-sm font-medium tracking-[0.06em] text-[#FFFFFF] hover:bg-[#41174A] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#54205F]"
+                >
+                  COMPRAR
+                </a>
+              </div>
+            )}
           </div>
         </section>
       ) : (
@@ -316,6 +349,18 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
               )}
             </aside>
           </div>
+
+          {hasPurchaseLinks && (
+            <div className="mx-auto max-w-[1200px] px-5 sm:px-8 mt-12 sm:mt-14 flex justify-center">
+              <a
+                href={`#${purchaseSectionId}`}
+                onClick={handleScrollToPurchase}
+                className="inline-flex items-center justify-center rounded-[4px] bg-[#54205F] px-9 py-3.5 text-sm font-medium tracking-[0.06em] text-[#FFFFFF] hover:bg-[#41174A] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#54205F]"
+              >
+                COMPRAR
+              </a>
+            </div>
+          )}
         </section>
       )}
 

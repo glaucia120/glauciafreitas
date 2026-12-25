@@ -2,6 +2,7 @@ import { Menu, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Book, SiteSettings } from '../../shared/types.ts';
 import { isSafeExternalUrl } from '../../shared/types.ts';
+import { BackToTopButton } from './BackToTopButton.tsx';
 import { BrandLogo } from './BrandLogo.tsx';
 
 interface LayoutProps {
@@ -274,6 +275,8 @@ export function Layout({
           </div>
         </div>
       </footer>
+
+      <BackToTopButton />
     </div>
   );
 }
