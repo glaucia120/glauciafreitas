@@ -17,6 +17,8 @@ export interface BookEditorialSection {
   heading?: string;
   level?: 2 | 3;
   paragraphs: string[];
+  bullets?: string[];
+  paragraphs_after?: string[];
 }
 
 export interface Book {

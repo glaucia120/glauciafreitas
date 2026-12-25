@@ -237,6 +237,17 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
                   {section.paragraphs.map((paragraph, pIdx) => (
                     <p key={pIdx}>{renderInlineBold(paragraph)}</p>
                   ))}
+                  {section.bullets && section.bullets.length > 0 && (
+                    <ul>
+                      {section.bullets.map((item, bIdx) => (
+                        <li key={bIdx}>{renderInlineBold(item)}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.paragraphs_after &&
+                    section.paragraphs_after.map((paragraph, aIdx) => (
+                      <p key={`after-${aIdx}`}>{renderInlineBold(paragraph)}</p>
+                    ))}
                 </div>
               ))}
             </article>
