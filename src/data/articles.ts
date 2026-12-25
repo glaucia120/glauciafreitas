@@ -4,34 +4,131 @@ export const INITIAL_ARTICLES: Article[] = [
   {
     id: 'art-habitos-constantes',
     title: 'Como construir hábitos saudáveis sem transformar a rotina em obrigação',
-    subtitle: 'Pequenos ajustes consistentes costumam ser mais sustentáveis do que grandes recomeços.',
+    subtitle:
+      'Pequenas mudanças que respeitam seu ritmo podem ajudar a construir uma rotina mais saudável, equilibrada e sustentável.',
     slug: 'como-construir-habitos-saudaveis-sem-obrigacao',
     excerpt:
-      'Quando tentamos mudar tudo de uma vez, a exaustão chega antes da constância. Veja como tornar o cuidado diário mais leve e realista.',
-    content: `<p>Muitas mudanças começam com entusiasmo e listas extensas de metas. Com o passar das semanas, porém, o ritmo real do cotidiano se impõe e o que parecia simples passa a soar como cobrança.</p>
-<h2>A força dos ajustes possíveis</h2>
-<p>Em vez de buscar perfeição desde o primeiro dia, vale perguntar: qual pequeno passo cabe honestamente na minha rotina de hoje? Um copo de água ao acordar, uma refeição feita com mais atenção ou alguns minutos de caminhada abrem espaço para a continuidade.</p>
-<blockquote>Cuidar de si é um diálogo diário com o próprio ritmo, não uma disputa contra o calendário.</blockquote>
-<h2>Constância acima de intensidade</h2>
-<p>Hábitos duradouros raramente nascem de restrições rígidas. Eles ganham força quando respeitam sua história, seu descanso e suas prioridades reais.</p>
+      'Descubra como construir hábitos saudáveis, adaptar pequenas mudanças à rotina e manter escolhas consistentes sem depender de cobranças excessivas ou transformações radicais.',
+    content: `<p>Construir hábitos saudáveis costuma parecer mais fácil quando tudo está começando. A motivação está presente, as ideias parecem claras e existe disposição para mudar a alimentação, praticar exercícios, dormir melhor ou organizar os horários. O desafio aparece quando essas intenções precisam conviver com o trabalho, os compromissos familiares, o cansaço e os imprevistos.</p>
+<p>É nesse momento que muitas pessoas abandonam o planejamento. Não necessariamente porque perderam o interesse em cuidar da saúde, mas porque tentaram incorporar mudanças demais, estabeleceram expectativas difíceis de cumprir ou organizaram uma rotina que não correspondia às suas condições reais.</p>
+<p>Criar hábitos saudáveis não exige transformar todos os aspectos da vida ao mesmo tempo. Exige compreender quais mudanças são importantes, encontrar maneiras de incorporá-las ao cotidiano e desenvolver uma relação mais equilibrada com a própria evolução.</p>
+<p>A constância não nasce de uma rotina perfeita. Ela é construída quando as escolhas de cuidado conseguem encontrar espaço mesmo nos dias comuns, sem depender exclusivamente de entusiasmo ou motivação.</p>
+<h2>Por que é tão difícil manter hábitos saudáveis?</h2>
+<p>Uma das dificuldades mais frequentes está na diferença entre o planejamento ideal e a rotina possível.</p>
+<p>Uma pessoa pode decidir acordar mais cedo, preparar todas as refeições, fazer exercícios diariamente, beber mais água e reservar tempo para relaxar. Cada iniciativa parece positiva isoladamente. Entretanto, quando todas são introduzidas simultaneamente, a quantidade de mudanças pode se tornar difícil de administrar.</p>
+<p>Além disso, hábitos novos disputam espaço com comportamentos antigos, responsabilidades e necessidades que já fazem parte do dia.</p>
+<p>Imagine alguém que passa muitas horas trabalhando e decide começar a praticar exercícios todos os dias. Se essa pessoa não considerar o deslocamento, os horários das refeições, o descanso e outras responsabilidades, o planejamento poderá gerar mais tensão do que benefícios.</p>
+<p>Outro obstáculo é a expectativa de resultados rápidos. Quando uma mudança não produz imediatamente o efeito esperado, surge a impressão de que o esforço não está funcionando.</p>
+<p>Por isso, antes de perguntar quantos hábitos você consegue adotar, vale perguntar quais deles realmente podem fazer parte da sua vida neste momento.</p>
+<h2>Comece identificando o que precisa de atenção</h2>
+<p>Nem toda mudança saudável precisa começar com uma meta ambiciosa. Muitas vezes, o primeiro passo é observar como a rotina funciona atualmente.</p>
+<p>Durante alguns dias, preste atenção em aspectos como:</p>
 <ul>
-<li>Escolha uma mudança por vez e observe como ela se encaixa no dia a dia.</li>
-<li>Evite transformar deslizes pontuais em motivo para abandonar todo o processo.</li>
-<li>Valorize o progresso discreto e a relação equilibrada com a alimentação.</li>
+<li>Os horários em que costuma fazer as refeições.</li>
+<li>A qualidade e a regularidade do sono.</li>
+<li>O tempo disponível para atividades físicas.</li>
+<li>Os momentos em que sente mais disposição ou cansaço.</li>
+<li>A frequência com que interrompe o trabalho para descansar.</li>
+<li>As situações em que acaba deixando o autocuidado em segundo plano.</li>
 </ul>
-<h3>Um convite à pausa</h3>
-<p>Antes de planejar novas metas, reserve um momento para reconhecer o que já funciona bem na sua rotina. A partir daí, construir novos hábitos torna-se um caminho mais sereno e possível.</p>`,
+<p>Essa observação ajuda a identificar necessidades reais, em vez de seguir uma lista de recomendações que talvez não corresponda à sua situação.</p>
+<p>Por exemplo, alguém que costuma pular refeições por falta de organização pode se beneficiar mais de planejar horários e opções alimentares do que de tentar seguir uma dieta cheia de restrições.</p>
+<p>Da mesma forma, uma pessoa que permanece sentada durante muitas horas talvez encontre um primeiro passo possível ao incorporar pequenas oportunidades de movimento ao longo do dia.</p>
+<p>O objetivo é compreender onde uma mudança pode produzir benefícios práticos e quais obstáculos precisam ser considerados.</p>
+<h2>Escolha poucos hábitos e transforme-os em ações concretas</h2>
+<p>Depois de observar a rotina, escolha uma ou duas mudanças prioritárias. Quanto mais específica for a ação, mais fácil será perceber quando e como colocá-la em prática.</p>
+<p>Existe uma diferença importante entre estabelecer uma intenção e definir um comportamento.</p>
+<p>Dizer que você deseja cuidar melhor da alimentação é uma intenção. Decidir reservar um momento no fim de semana para organizar algumas refeições da semana é uma ação concreta.</p>
+<p>Da mesma maneira, querer dormir melhor é um objetivo amplo. Estabelecer um horário para começar a desacelerar antes de dormir pode representar um primeiro passo mais claro.</p>
+<p>Considere estas possibilidades:</p>
+<p><strong>Para melhorar a alimentação:</strong> planejar algumas refeições, incluir alimentos variados e evitar depender exclusivamente de opções improvisadas quando a rotina fica corrida.</p>
+<p><strong>Para movimentar o corpo:</strong> escolher uma atividade compatível com suas condições, seus interesses e seu nível de preparo físico.</p>
+<p><strong>Para cuidar do descanso:</strong> observar os horários de sono e criar um período de transição entre as atividades do dia e o momento de dormir.</p>
+<p><strong>Para organizar melhor a rotina:</strong> reservar pequenos intervalos entre compromissos e evitar preencher todos os horários disponíveis.</p>
+<p>Essas ações não precisam ser implementadas simultaneamente. A prioridade deve ser aquela que faz mais sentido para sua realidade.</p>
+<h2>Como manter a constância quando a motivação diminui?</h2>
+<p>A motivação pode variar. Existem dias em que realizar uma atividade parece simples e outros em que o cansaço, a falta de tempo ou as preocupações dificultam qualquer planejamento.</p>
+<p>Por isso, hábitos saudáveis precisam de uma estrutura que não dependa exclusivamente da disposição do momento.</p>
+<p>Uma estratégia útil é associar uma nova prática a algo que já faz parte da rotina.</p>
+<p>Se você costuma tomar café da manhã em casa, pode aproveitar esse momento para organizar o que precisa levar durante o dia. Se costuma fazer uma pausa no trabalho, pode utilizá-la para caminhar um pouco ou se alongar, respeitando suas condições físicas.</p>
+<p>Outra possibilidade é preparar antecipadamente o ambiente. Deixar uma garrafa de água acessível, organizar os ingredientes de uma refeição ou separar a roupa para uma atividade física pode reduzir pequenas dificuldades que frequentemente levam ao adiamento.</p>
+<p>Também vale definir uma versão mais simples do hábito para os dias difíceis.</p>
+<p>Se não for possível realizar a atividade planejada, talvez exista uma alternativa menor que mantenha a continuidade. O importante é não transformar uma adaptação necessária em motivo para desistir de todo o processo.</p>
+<h2>Alimentação saudável não precisa significar restrição constante</h2>
+<p>A relação com a alimentação merece atenção especial quando falamos de hábitos saudáveis.</p>
+<p>Muitas pessoas começam tentando eliminar diversos alimentos, seguir regras rígidas ou reproduzir planos alimentares encontrados na internet. Esse tipo de abordagem pode gerar frustração quando não considera preferências, condições de saúde, orçamento, cultura alimentar e necessidades individuais.</p>
+<p>Uma alimentação equilibrada envolve variedade, regularidade e escolhas compatíveis com as necessidades de cada pessoa.</p>
+<p>Planejar refeições com antecedência pode ajudar a evitar decisões tomadas exclusivamente pela pressa. Também é possível observar a presença de diferentes grupos alimentares, incluir frutas, verduras e legumes e considerar fontes variadas de proteínas e outros nutrientes.</p>
+<p>Isso não significa que todas as refeições precisam seguir um padrão rígido. A alimentação também está relacionada à convivência, à cultura e ao prazer.</p>
+<p>Quando existe uma necessidade nutricional específica, restrições alimentares ou uma condição de saúde, a orientação de um nutricionista ou outro profissional habilitado pode ajudar a encontrar uma estratégia adequada.</p>
+<p>O cuidado alimentar deve contribuir para a saúde, não se transformar em uma fonte permanente de culpa.</p>
+<h2>Movimento e descanso precisam fazer parte da mesma rotina</h2>
+<p>A prática regular de atividade física pode contribuir para a saúde e o bem-estar, mas sua incorporação precisa respeitar as condições individuais.</p>
+<p>Não é necessário começar com exercícios intensos ou estabelecer uma frequência incompatível com a experiência atual. Caminhadas, atividades recreativas, exercícios orientados e outras formas de movimento podem fazer parte de uma rotina mais ativa, conforme as possibilidades de cada pessoa.</p>
+<p>O mais importante é escolher uma atividade que possa ser realizada com segurança e que tenha alguma conexão com seus interesses.</p>
+<p>O descanso também merece atenção. Ele não representa uma interrupção improdutiva, mas uma necessidade importante para a recuperação física e mental.</p>
+<p>Quando a rotina é organizada apenas em torno de tarefas e resultados, o descanso costuma ser adiado. Isso pode dificultar a manutenção dos próprios hábitos, porque uma pessoa constantemente sobrecarregada encontra menos condições para cuidar de si.</p>
+<p>Uma rotina saudável precisa considerar tanto o movimento quanto a recuperação.</p>
+<h2>O que fazer quando você interrompe um hábito?</h2>
+<p>Uma semana difícil, uma viagem, uma mudança no trabalho ou um problema familiar podem interromper práticas que estavam começando a se consolidar.</p>
+<p>Nessas situações, muitas pessoas interpretam a interrupção como um fracasso. Pensam que perderam todo o progresso e que precisam recomeçar do zero.</p>
+<p>Essa interpretação costuma tornar o retorno mais difícil.</p>
+<p>Em vez de tentar recuperar imediatamente o planejamento anterior, procure compreender o que mudou. Talvez o horário escolhido tenha deixado de funcionar, a atividade esteja exigindo mais tempo do que o disponível ou o hábito precise de uma versão mais simples.</p>
+<p>Considere três perguntas:</p>
+<ol>
+<li>O que dificultou a continuidade dessa prática?</li>
+<li>O que está diferente na minha rotina atualmente?</li>
+<li>Qual seria a maneira mais realista de retomá-la?</li>
+</ol>
+<p>Essas respostas ajudam a ajustar o planejamento sem transformar uma dificuldade temporária em uma cobrança permanente.</p>
+<p>A capacidade de retomar também faz parte da construção de hábitos. Uma rotina sustentável não é aquela que nunca sofre interrupções, mas aquela que pode ser reorganizada quando as circunstâncias mudam.</p>
+<h2>Um exercício prático para organizar seus próximos sete dias</h2>
+<p>Para transformar essas ideias em ações, experimente um planejamento simples de uma semana.</p>
+<p><strong>Primeiro passo: escolha uma prioridade.</strong></p>
+<p>Identifique uma área que merece atenção. Pode ser alimentação, movimento, descanso ou organização da rotina.</p>
+<p><strong>Segundo passo: defina uma ação específica.</strong></p>
+<p>Em vez de escrever apenas "cuidar melhor da saúde", estabeleça uma atitude que possa ser observada e realizada.</p>
+<p><strong>Terceiro passo: escolha um momento adequado.</strong></p>
+<p>Associe a prática a um horário ou acontecimento que já faça parte do seu cotidiano.</p>
+<p><strong>Quarto passo: identifique um obstáculo provável.</strong></p>
+<p>Pense no que poderia dificultar a execução e prepare uma alternativa possível.</p>
+<p><strong>Quinto passo: observe o resultado.</strong></p>
+<p>Ao final da semana, avalie o que funcionou, o que exigiu esforço excessivo e o que precisa ser adaptado.</p>
+<p>Você pode registrar essas informações em um caderno com três perguntas:</p>
+<ul>
+<li>O que consegui incorporar à minha rotina?</li>
+<li>O que dificultou minhas escolhas?</li>
+<li>Qual ajuste posso experimentar na próxima semana?</li>
+</ul>
+<p>Esse exercício não serve para avaliar seu desempenho como se fosse uma competição. Ele ajuda a compreender a relação entre suas intenções e as condições reais da sua vida.</p>
+<h2>Cuidar da saúde é construir uma rotina possível</h2>
+<p>Desenvolver hábitos saudáveis não significa controlar cada refeição, preencher todos os horários com atividades ou transformar o autocuidado em uma sequência de obrigações.</p>
+<p>Significa reconhecer necessidades, estabelecer prioridades e encontrar práticas que possam acompanhar as diferentes fases da vida.</p>
+<p>Algumas mudanças exigirão mais planejamento. Outras poderão ser incorporadas naturalmente. Haverá períodos de maior disposição e momentos em que será necessário simplificar as expectativas.</p>
+<p>O importante é compreender que cuidar da saúde não depende de recomeços constantes nem de decisões radicais. A continuidade costuma ser construída por meio de escolhas concretas, ajustadas à realidade e sustentadas por uma relação mais consciente com o próprio corpo e com o cotidiano.</p>
+<p>Em vez de tentar transformar sua vida inteira de uma vez, comece observando o que realmente precisa de atenção. Escolha uma mudança possível, experimente-a e aprenda com os resultados.</p>
+<p>Uma rotina saudável não precisa ser perfeita para ser valiosa. Precisa fazer sentido para quem vive nela.</p>`,
     featured_image_url: '/src/assets/images/category_healthy_habits_1798147553737.jpg',
     category_id: 'cat-emagrecimento',
     author_name: 'Glaucia Freitas',
     published_at: '2026-03-08T10:00:00.000Z',
     status: 'published',
-    seo_title: 'Como construir hábitos saudáveis com constância | Glaucia Freitas',
+    seo_title: 'Como Construir Hábitos Saudáveis de Forma Sustentável',
     seo_description:
-      'Reflexões práticas sobre como desenvolver hábitos saudáveis sem culpa, respeitando seu ritmo e sua rotina.',
-    keywords: ['hábitos saudáveis', 'emagrecimento consciente', 'constância', 'bem-estar'],
+      'Aprenda como criar hábitos saudáveis, organizar sua rotina, manter a constância e cuidar da saúde sem cobranças excessivas ou mudanças radicais.',
+    keywords: [
+      'hábitos saudáveis',
+      'como construir hábitos saudáveis',
+      'como criar hábitos saudáveis',
+      'rotina saudável',
+      'alimentação equilibrada',
+      'constância nos hábitos',
+      'autocuidado',
+      'qualidade de vida',
+      'hábitos saudáveis sustentáveis',
+    ],
     created_at: '2026-03-08T10:00:00.000Z',
-    updated_at: '2026-03-08T10:00:00.000Z',
+    updated_at: '2026-12-25T11:39:44.000Z',
   },
   {
     id: 'art-pausas-mente-acelerada',

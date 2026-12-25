@@ -272,7 +272,10 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
           </p>
         )}
 
-        {article.slug !== 'como-desenvolver-autoconhecimento-fazer-escolhas' && (
+        {![
+          'como-desenvolver-autoconhecimento-fazer-escolhas',
+          'como-construir-habitos-saudaveis-sem-obrigacao',
+        ].includes(article.slug) && (
           <div className="mt-12 p-8 bg-[#F0E2F1] rounded-[6px] border border-[#E0CCE3] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <h2 className="font-serif text-xl font-medium text-[#54205F]">
