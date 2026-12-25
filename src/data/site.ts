@@ -12,9 +12,9 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
   social_facebook: '',
   social_youtube: '',
   social_linkedin: '',
-  seo_default_title: 'Glaucia Freitas — Autora | Bem-Estar e Desenvolvimento Pessoal',
+  seo_default_title: 'Glaucia Freitas | Libros para Descubrir Nuevas Ideas',
   seo_default_description:
-    'Cuidar de si é o começo de uma vida melhor. Conheça os livros e artigos de Glaucia Freitas sobre bem-estar, equilíbrio emocional e autoconhecimento.',
-  default_og_image_url: '/src/assets/images/hero_mountains_nature_1798147553005.jpg',
+    'Encuentra inspiración, información y recursos útiles en una selección de obras creadas para explorar diferentes temas y enriquecer tus conocimientos. Explora las publicaciones de Glaucia Freitas.',
+  default_og_image_url: 'https://ik.imagekit.io/l1iymticx/Glaucia/marca2_glaucia_freitas.jpg',
   updated_at: '2026-03-10T12:00:00.000Z',
 };

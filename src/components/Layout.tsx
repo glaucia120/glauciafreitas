@@ -67,10 +67,14 @@ export function Layout({
           <a
             href="/"
             onClick={(e) => handleNav(e, '/')}
-            className="hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
+            className="inline-flex items-center hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
             aria-label="Glaucia Freitas — Início"
           >
-            <BrandLogo variant="light" />
+            <img
+              src="https://ik.imagekit.io/l1iymticx/Glaucia/icono1_glaucia_freitas.png"
+              alt="Glaucia Freitas"
+              className="h-12 md:h-14 w-auto object-contain block"
+            />
           </a>
 
           <nav

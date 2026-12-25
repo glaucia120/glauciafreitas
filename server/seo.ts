@@ -8,6 +8,10 @@ export interface RouteSeoMeta {
   canonicalUrl: string;
   ogType: string;
   ogImage: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogSiteName?: string;
+  ogLocale?: string;
   robots: string;
   jsonLd: Array<Record<string, unknown>>;
 }
@@ -45,6 +49,11 @@ export function resolveRouteSeo(rawPathname: string, store: DataStore): RouteSeo
       canonicalUrl: `${base}/`,
       ogType: 'website',
       ogImage: defaultOg,
+      ogTitle: 'Glaucia Freitas | Libros y Guías Prácticas',
+      ogDescription:
+        'Explora una biblioteca de contenidos sobre salud, creatividad, aprendizaje y otros ámbitos de interés. Cada publicación ofrece perspectivas y herramientas para ampliar tus horizontes.',
+      ogSiteName: 'Glaucia Freitas',
+      ogLocale: 'es_ES',
       robots: 'index, follow',
       jsonLd: [
         {
@@ -339,6 +348,10 @@ export function resolveRouteSeo(rawPathname: string, store: DataStore): RouteSeo
 export function injectSeoIntoHtml(html: string, meta: RouteSeoMeta): string {
   const safeTitle = escapeAttr(meta.title);
   const safeDesc = escapeAttr(meta.description);
+  const safeOgTitle = escapeAttr(meta.ogTitle || meta.title);
+  const safeOgDesc = escapeAttr(meta.ogDescription || meta.description);
+  const safeOgSiteName = escapeAttr(meta.ogSiteName || 'Glaucia Freitas');
+  const safeOgLocale = escapeAttr(meta.ogLocale || 'es_ES');
   const safeCanonical = escapeAttr(meta.canonicalUrl);
   const safeOgImage = escapeAttr(meta.ogImage);
   const safeOgType = escapeAttr(meta.ogType);
@@ -360,12 +373,20 @@ export function injectSeoIntoHtml(html: string, meta: RouteSeoMeta): string {
       `<meta property="og:type" content="${safeOgType}" />`
     )
     .replace(
+      /<meta\s+property="og:site_name"[^>]*>/i,
+      `<meta property="og:site_name" content="${safeOgSiteName}" />`
+    )
+    .replace(
+      /<meta\s+property="og:locale"[^>]*>/i,
+      `<meta property="og:locale" content="${safeOgLocale}" />`
+    )
+    .replace(
       /<meta\s+property="og:title"[^>]*>/i,
-      `<meta property="og:title" content="${safeTitle}" />`
+      `<meta property="og:title" content="${safeOgTitle}" />`
     )
     .replace(
       /<meta\s+property="og:description"[^>]*>/i,
-      `<meta property="og:description" content="${safeDesc}" />`
+      `<meta property="og:description" content="${safeOgDesc}" />`
     )
     .replace(
       /<meta\s+property="og:url"[^>]*>/i,
@@ -373,17 +394,31 @@ export function injectSeoIntoHtml(html: string, meta: RouteSeoMeta): string {
     )
     .replace(
       /<meta\s+name="twitter:title"[^>]*>/i,
-      `<meta name="twitter:title" content="${safeTitle}" />`
+      `<meta name="twitter:title" content="${safeOgTitle}" />`
     )
     .replace(
       /<meta\s+name="twitter:description"[^>]*>/i,
-      `<meta name="twitter:description" content="${safeDesc}" />`
+      `<meta name="twitter:description" content="${safeOgDesc}" />`
     );
 
   const extraTags: string[] = [];
   if (safeOgImage) {
-    extraTags.push(`<meta property="og:image" content="${safeOgImage}" />`);
-    extraTags.push(`<meta name="twitter:image" content="${safeOgImage}" />`);
+    if (/<meta\s+property="og:image"[^>]*>/i.test(output)) {
+      output = output.replace(
+        /<meta\s+property="og:image"[^>]*>/i,
+        `<meta property="og:image" content="${safeOgImage}" />`
+      );
+    } else {
+      extraTags.push(`<meta property="og:image" content="${safeOgImage}" />`);
+    }
+    if (/<meta\s+name="twitter:image"[^>]*>/i.test(output)) {
+      output = output.replace(
+        /<meta\s+name="twitter:image"[^>]*>/i,
+        `<meta name="twitter:image" content="${safeOgImage}" />`
+      );
+    } else {
+      extraTags.push(`<meta name="twitter:image" content="${safeOgImage}" />`);
+    }
   }
   for (const block of meta.jsonLd) {
     const safeJson = JSON.stringify(block).replace(/</g, '\\u003c');

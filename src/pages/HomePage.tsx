@@ -51,6 +51,14 @@ export function HomePage({
     path: '/',
     canonicalBase: settings.canonical_url,
     ogType: 'website',
+    ogTitle: 'Glaucia Freitas | Libros y Guías Prácticas',
+    ogDescription:
+      'Explora una biblioteca de contenidos sobre salud, creatividad, aprendizaje y otros ámbitos de interés. Cada publicación ofrece perspectivas y herramientas para ampliar tus horizontes.',
+    ogSiteName: 'Glaucia Freitas',
+    ogLocale: 'es_ES',
+    author: 'Glaucia Freitas',
+    keywords:
+      'Glaucia Freitas, catálogo de libros, literatura digital, obras originales, lectura online, publicaciones de autora',
     ogImage: settings.default_og_image_url || HERO_IMAGE,
     jsonLd,
   });

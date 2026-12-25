@@ -7,6 +7,12 @@ export interface SeoConfig {
   canonicalBase: string;
   ogType?: 'website' | 'article' | 'book' | 'profile';
   ogImage?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogSiteName?: string;
+  ogLocale?: string;
+  author?: string;
+  keywords?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
@@ -42,16 +48,25 @@ export function usePageSeo(config: SeoConfig): void {
         : `${base}${config.ogImage.startsWith('/') ? '' : '/'}${config.ogImage}`
       : '';
 
+    const ogTitle = config.ogTitle || config.title;
+    const ogDescription = config.ogDescription || config.description;
+
     document.title = config.title;
     setMeta('name', 'description', config.description);
     setMeta('name', 'robots', config.noindex ? 'noindex, nofollow' : 'index, follow');
+    if (config.author) {
+      setMeta('name', 'author', config.author);
+    }
+    if (config.keywords) {
+      setMeta('name', 'keywords', config.keywords);
+    }
     setCanonical(canonicalUrl);
 
     setMeta('property', 'og:type', config.ogType || 'website');
-    setMeta('property', 'og:site_name', 'Glaucia Freitas — Autora');
-    setMeta('property', 'og:locale', 'pt_BR');
-    setMeta('property', 'og:title', config.title);
-    setMeta('property', 'og:description', config.description);
+    setMeta('property', 'og:site_name', config.ogSiteName || 'Glaucia Freitas');
+    setMeta('property', 'og:locale', config.ogLocale || 'es_ES');
+    setMeta('property', 'og:title', ogTitle);
+    setMeta('property', 'og:description', ogDescription);
     setMeta('property', 'og:url', canonicalUrl);
     if (imageUrl) {
       setMeta('property', 'og:image', imageUrl);
@@ -59,8 +74,8 @@ export function usePageSeo(config: SeoConfig): void {
     }
 
     setMeta('name', 'twitter:card', 'summary_large_image');
-    setMeta('name', 'twitter:title', config.title);
-    setMeta('name', 'twitter:description', config.description);
+    setMeta('name', 'twitter:title', ogTitle);
+    setMeta('name', 'twitter:description', ogDescription);
 
     // Replace dynamic JSON-LD structured data cleanly
     document.querySelectorAll('script[data-editorial-jsonld="true"]').forEach((node) => node.remove());
@@ -81,6 +96,12 @@ export function usePageSeo(config: SeoConfig): void {
     config.canonicalBase,
     config.ogType,
     config.ogImage,
+    config.ogTitle,
+    config.ogDescription,
+    config.ogSiteName,
+    config.ogLocale,
+    config.author,
+    config.keywords,
     config.noindex,
     config.jsonLd,
   ]);
