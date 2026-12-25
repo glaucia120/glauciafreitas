@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { useMemo } from 'react';
+import { CATEGORY_EDITORIAL_CONTENT } from '../../shared/categoryEditorial.ts';
 import type { Article, Book, Category, SiteSettings } from '../../shared/types.ts';
 import { formatDatePtBr } from '../../shared/types.ts';
 import { BookCover } from '../components/BookCover.tsx';
@@ -410,6 +411,8 @@ export function HomePage({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
             {categories.map((cat) => {
               const copy = HOME_CATEGORY_COPY[cat.slug];
+              const categoryImage =
+                CATEGORY_EDITORIAL_CONTENT[cat.slug]?.exclusive_image_url || cat.image_url;
               return (
                 <a
                   key={cat.id}
@@ -421,7 +424,7 @@ export function HomePage({
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-[#F0E2F1]">
                     <SafeImage
-                      src={cat.image_url}
+                      src={categoryImage}
                       alt={cat.name}
                       fallbackLabel={cat.name}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
