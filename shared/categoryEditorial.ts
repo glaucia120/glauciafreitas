@@ -222,4 +222,120 @@ export const CATEGORY_EDITORIAL_CONTENT: Record<string, CategoryEditorialConfig>
 <p>Ao explorar os conteúdos desta categoria, você encontrará informações sobre ansiedade, emoções, relações e autocuidado, com diferentes perspectivas para compreender melhor os desafios do cotidiano.</p>
 <p><strong>Cuidar da saúde emocional começa quando aprendemos a reconhecer o que sentimos, respeitar nossas necessidades e buscar o apoio adequado para viver com mais equilíbrio e consciência.</strong></p>`,
   },
+  'bem-estar-e-qualidade-de-vida': {
+    slug: 'bem-estar-e-qualidade-de-vida',
+    subtitle:
+      'Um olhar integrado sobre ritmo, presença, ambiente e escolhas que sustentam uma vida equilibrada.',
+    exclusive_image_url: '/src/assets/images/category_bem_estar_1798203291117.jpg',
+    exclusive_image_alt:
+      'Varanda acolhedora de madeira com cortinas de linho claro, poltrona confortável, xícara de chá e pequena oliveira abrindo para um jardim iluminado pela luz da manhã',
+    seo_title: 'Bem-Estar e Qualidade de Vida: Hábitos para Viver Melhor',
+    seo_description:
+      'Descubra como hábitos saudáveis, descanso, lazer, organização e escolhas conscientes podem contribuir para uma vida com mais bem-estar e qualidade.',
+    keywords: [
+      'bem-estar e qualidade de vida',
+      'qualidade de vida',
+      'como melhorar a qualidade de vida',
+      'hábitos para o bem-estar',
+      'equilíbrio entre trabalho e descanso',
+      'organização da rotina',
+      'saúde e bem-estar',
+      'lazer e qualidade de vida',
+      'bem-estar no cotidiano',
+    ],
+    books_heading: 'Livros para aprofundar o conhecimento',
+    book_order_slugs: [
+      'emagreca-de-uma-vez-por-todas',
+      'acalme-a-ansiedade',
+      'bem-estar-integrativo',
+    ],
+    content_html: `<p>A qualidade de vida está relacionada a diferentes aspectos da experiência humana. Ter saúde, manter relações satisfatórias, encontrar tempo para descansar e desenvolver atividades com significado são elementos que podem influenciar a maneira como vivemos e percebemos nosso cotidiano.</p>
+<p>Embora muitas vezes o bem-estar seja associado apenas à alimentação, à atividade física e ao sono, ele envolve uma combinação mais ampla de fatores. O ambiente em que vivemos, a organização da rotina, o contato com outras pessoas, o uso da tecnologia e a possibilidade de dedicar tempo a interesses pessoais também fazem parte dessa construção.</p>
+<p>A categoria <strong>Bem-Estar e Qualidade de Vida</strong> reúne conteúdos sobre hábitos cotidianos, equilíbrio entre responsabilidades e descanso, organização dos espaços, convivência, lazer e escolhas conscientes. A proposta é apresentar informações e reflexões que ajudem a compreender como diferentes dimensões da vida se relacionam e podem contribuir para uma rotina mais satisfatória.</p>
+<p>Construir uma vida com mais qualidade não exige controlar todas as circunstâncias nem seguir uma rotina perfeita. Significa reconhecer o que é importante, observar as próprias necessidades e encontrar maneiras possíveis de cuidar do corpo, da mente e das relações.</p>
+<h2>O que significa ter qualidade de vida?</h2>
+<p>Qualidade de vida é uma expressão que envolve diferentes dimensões do bem-estar. Ela não depende exclusivamente das condições físicas ou da ausência de problemas de saúde, pois também está relacionada às condições emocionais, sociais, ambientais e pessoais.</p>
+<p>Uma pessoa pode ter uma rotina profissional organizada e, ainda assim, sentir falta de tempo para descansar ou conviver com pessoas importantes. Outra pode valorizar atividades de lazer, mas encontrar dificuldades para manter hábitos que favoreçam sua saúde.</p>
+<p>Esses exemplos mostram que o bem-estar não depende de um único aspecto. Diferentes áreas da vida precisam ser consideradas, respeitando as circunstâncias e as prioridades de cada pessoa.</p>
+<p>Também é importante compreender que qualidade de vida não significa viver sem dificuldades. Mudanças, responsabilidades e imprevistos fazem parte da experiência humana. O objetivo não é eliminar todos os desafios, mas desenvolver condições que permitam enfrentá-los com recursos adequados e maior consciência das próprias necessidades.</p>
+<p>Por isso, refletir sobre a qualidade de vida pode começar com uma pergunta simples: quais aspectos da minha rotina estão contribuindo para o meu bem-estar e quais precisam de mais atenção?</p>
+<h2>O equilíbrio entre responsabilidades e descanso</h2>
+<p>A rotina de muitas pessoas é marcada por compromissos profissionais, tarefas domésticas, responsabilidades familiares e diferentes exigências. Quando essas atividades ocupam praticamente todo o tempo disponível, o descanso pode acabar sendo tratado como algo secundário.</p>
+<p>Entretanto, descansar não é simplesmente interromper o trabalho quando todas as tarefas foram concluídas. Em uma rotina cheia de responsabilidades, sempre pode existir alguma atividade pendente.</p>
+<p>O descanso precisa ser considerado uma parte legítima da organização do cotidiano. Reservar períodos para recuperar a energia, dormir adequadamente e realizar atividades agradáveis pode contribuir para uma relação mais equilibrada com as obrigações.</p>
+<p>Também vale observar a diferença entre descanso físico e descanso mental. Uma pessoa pode passar algum tempo sem trabalhar, mas continuar preocupada com problemas, compromissos e decisões. Da mesma forma, momentos de lazer podem perder sua função restauradora quando são preenchidos por cobranças e excesso de estímulos.</p>
+<p>Encontrar um ritmo mais adequado envolve reconhecer limites, organizar prioridades e compreender que a produtividade não precisa ocupar todos os espaços da vida.</p>
+<h2>A importância dos hábitos para o bem-estar cotidiano</h2>
+<p>Pequenas escolhas repetidas ao longo do tempo podem influenciar diferentes aspectos da qualidade de vida. A alimentação, a hidratação, o movimento corporal e os cuidados com o sono fazem parte dessa construção.</p>
+<p>Manter uma alimentação variada e equilibrada, por exemplo, contribui para o fornecimento dos nutrientes necessários ao funcionamento do organismo. Da mesma maneira, incluir atividades físicas compatíveis com as condições individuais pode favorecer a saúde e a disposição.</p>
+<p>O movimento não precisa estar associado exclusivamente a exercícios intensos. Caminhadas, atividades recreativas, deslocamentos a pé e outras formas de movimentação podem fazer parte de uma rotina mais ativa.</p>
+<p>A regularidade do sono também merece atenção. Horários relativamente consistentes, um ambiente confortável e a redução de estímulos antes de dormir são medidas que podem favorecer melhores condições de descanso.</p>
+<p>Entretanto, construir hábitos não significa estabelecer uma lista rígida de obrigações. Mudanças sustentáveis precisam considerar o tempo disponível, as condições de vida e as possibilidades reais de cada pessoa.</p>
+<p>Uma rotina saudável não precisa ser perfeita. Ela precisa ser compatível com a realidade e permitir ajustes quando as circunstâncias mudam.</p>
+<h2>Como o ambiente influencia a qualidade de vida?</h2>
+<p>Os espaços em que vivemos e trabalhamos podem influenciar nosso conforto, nossa organização e a maneira como realizamos as atividades cotidianas.</p>
+<p>Um ambiente com boa iluminação, ventilação adequada e organização funcional pode facilitar tarefas e proporcionar uma experiência mais agradável. Não é necessário ter uma casa grande ou investir em objetos sofisticados para melhorar essas condições.</p>
+<p>Pequenas mudanças podem fazer diferença, como organizar uma área de trabalho, manter os objetos de uso frequente acessíveis, aproveitar melhor a iluminação natural e reduzir o acúmulo de itens desnecessários.</p>
+<p>O ambiente digital também merece atenção. Notificações constantes, excesso de informações e muitas horas diante das telas podem dificultar a concentração e ocupar espaços que poderiam ser destinados ao descanso ou à convivência.</p>
+<p>Observar os estímulos presentes no cotidiano ajuda a identificar quais ambientes favorecem o bem-estar e quais podem ser reorganizados.</p>
+<p>O contato com a natureza também pode representar uma oportunidade de descanso e conexão com o ambiente. Caminhar em um parque, cuidar de plantas ou simplesmente passar algum tempo ao ar livre são possibilidades acessíveis, conforme as condições de cada pessoa.</p>
+<h2>Lazer e convivência: espaços importantes na vida</h2>
+<p>As atividades de lazer contribuem para uma vida que não esteja organizada apenas em torno de obrigações. Ler, ouvir música, cozinhar por prazer, praticar atividades manuais ou encontrar amigos são exemplos de experiências que podem proporcionar satisfação e momentos de descontração.</p>
+<p>O lazer não precisa produzir resultados nem estar associado a algum objetivo de produtividade. Seu valor também está na possibilidade de experimentar interesses, descansar e dedicar atenção a atividades escolhidas livremente.</p>
+<p>A convivência social é outro aspecto importante. Relações com familiares, amigos e outras pessoas podem oferecer apoio, troca de experiências e sensação de pertencimento.</p>
+<p>Entretanto, a qualidade das relações merece mais atenção do que a quantidade de contatos. Vínculos construídos com respeito, confiança e reciprocidade podem contribuir para uma experiência de convivência mais satisfatória.</p>
+<p>Também é importante respeitar diferentes necessidades sociais. Algumas pessoas preferem encontros frequentes, enquanto outras precisam de mais momentos de tranquilidade e privacidade. Encontrar um equilíbrio entre convivência e tempo individual faz parte do cuidado com a própria qualidade de vida.</p>
+<h2>Organização do tempo sem excesso de cobranças</h2>
+<p>Organizar o tempo pode ajudar a reduzir a sensação de desordem e facilitar a realização de atividades importantes. No entanto, transformar cada momento do dia em uma tarefa programada pode criar novas fontes de pressão.</p>
+<p>Uma organização mais flexível começa pela identificação das prioridades. Nem todas as atividades têm a mesma urgência ou importância, e algumas podem ser adiadas, simplificadas ou compartilhadas.</p>
+<p>Anotar compromissos, distribuir tarefas ao longo da semana e reservar períodos livres são medidas que podem facilitar a rotina.</p>
+<p>Também é útil considerar imprevistos. Um planejamento que não permite nenhuma alteração pode se tornar difícil de cumprir quando surgem necessidades inesperadas.</p>
+<p>A qualidade de vida não depende de aproveitar cada minuto de maneira produtiva. Ter tempo disponível para descansar, refletir ou simplesmente não realizar uma atividade planejada também pode fazer parte de uma rotina equilibrada.</p>
+<h2>O uso consciente da tecnologia no cotidiano</h2>
+<p>A tecnologia facilita a comunicação, o acesso à informação e diversas atividades profissionais e pessoais. Ao mesmo tempo, o uso contínuo de dispositivos pode ocupar uma parte significativa do tempo e da atenção.</p>
+<p>Consultar mensagens frequentemente, acompanhar muitas notificações e alternar entre diferentes conteúdos pode dificultar períodos de concentração e descanso.</p>
+<p>Uma relação mais consciente com a tecnologia pode começar pela observação dos próprios hábitos. Identificar os momentos em que o uso do celular se torna automático ajuda a perceber quando vale a pena estabelecer limites.</p>
+<p>Algumas possibilidades incluem desativar notificações desnecessárias, evitar o uso de dispositivos durante determinadas refeições e reservar períodos do dia para atividades sem telas.</p>
+<p>O objetivo não é abandonar recursos digitais, mas utilizá-los de maneira compatível com as necessidades pessoais, preservando espaço para o contato humano, o lazer e outras experiências fora do ambiente virtual.</p>
+<h2>Como começar a melhorar sua qualidade de vida?</h2>
+<p>Uma mudança consistente não precisa começar com uma transformação completa da rotina. Muitas vezes, é mais útil observar uma área específica e escolher uma atitude que possa ser incorporada ao cotidiano.</p>
+<p>Algumas perguntas podem ajudar nessa reflexão:</p>
+<ul>
+<li>Tenho reservado tempo suficiente para descansar?</li>
+<li>Minha rotina permite momentos de lazer e convivência?</li>
+<li>Os ambientes em que passo a maior parte do tempo são confortáveis e funcionais?</li>
+<li>Consigo equilibrar o uso da tecnologia com outras atividades?</li>
+<li>Quais hábitos gostaria de desenvolver ou retomar?</li>
+<li>Existe alguma responsabilidade que precisa ser reorganizada ou compartilhada?</li>
+</ul>
+<p>As respostas podem indicar prioridades diferentes para cada pessoa. Uma mudança pode envolver melhorar a organização da casa, caminhar com mais frequência, estabelecer horários para descansar ou recuperar o contato com uma atividade prazerosa.</p>
+<p>O mais importante é evitar comparações com rotinas idealizadas. As condições, os recursos e as responsabilidades variam, e uma escolha adequada precisa considerar essa realidade.</p>
+<h2>Conteúdos para ampliar sua compreensão sobre bem-estar</h2>
+<p>Nesta categoria, você encontra artigos que exploram diferentes aspectos da qualidade de vida e mostram como pequenas decisões podem influenciar a experiência cotidiana.</p>
+<p>Entre os assuntos abordados estão:</p>
+<ul>
+<li>Hábitos que favorecem o bem-estar físico e emocional.</li>
+<li>Sono, descanso e organização da rotina.</li>
+<li>Lazer e convivência social.</li>
+<li>Organização dos ambientes domésticos e profissionais.</li>
+<li>Uso equilibrado da tecnologia.</li>
+<li>Contato com a natureza.</li>
+<li>Gestão do tempo e prioridades.</li>
+<li>Consumo consciente e escolhas sustentáveis.</li>
+<li>Relação entre ambiente e qualidade de vida.</li>
+<li>Bem-estar em diferentes fases da vida.</li>
+</ul>
+<p>Cada conteúdo apresenta um tema específico, permitindo aprofundar questões que fazem parte da rotina e identificar possibilidades de cuidado compatíveis com diferentes realidades.</p>
+<h2>Livros para aprofundar o conhecimento</h2>
+<p>Os livros de Glaucia Freitas também oferecem perspectivas complementares sobre hábitos, bem-estar e desenvolvimento pessoal.</p>
+<p><a href="/livros/bem-estar-integrativo"><strong>Bem-Estar Integrativo (Visão Holística)</strong></a> apresenta uma abordagem que considera diferentes dimensões da qualidade de vida, relacionando propósito, conexão, presença, ritmo e ambiente.</p>
+<p><a href="/livros/acalme-a-ansiedade"><strong>Acalme a Ansiedade</strong></a> aborda aspectos relacionados à compreensão das emoções e às preocupações que podem interferir no cotidiano, ampliando a reflexão sobre saúde emocional.</p>
+<p><a href="/livros/emagreca-de-uma-vez-por-todas"><strong>Emagreça de uma Vez por Todas</strong></a> apresenta conteúdos relacionados à alimentação, à construção de hábitos e ao cuidado com a saúde, considerando mudanças possíveis na rotina.</p>
+<p>Essas obras complementam os artigos da categoria e oferecem outras oportunidades de leitura e reflexão.</p>
+<h2>Uma vida com mais qualidade é construída no cotidiano</h2>
+<p>O bem-estar não depende de uma rotina ideal nem da capacidade de controlar todas as circunstâncias. Ele está relacionado às escolhas possíveis, aos vínculos que cultivamos, aos ambientes em que vivemos e à maneira como distribuímos nosso tempo e nossa atenção.</p>
+<p>Algumas mudanças podem acontecer rapidamente, enquanto outras exigem adaptação e continuidade. Respeitar esse processo ajuda a evitar cobranças desnecessárias e permite reconhecer os avanços que fazem sentido em cada fase da vida.</p>
+<p>Ao explorar os conteúdos desta categoria, você encontrará informações sobre hábitos, descanso, ambiente, convivência e escolhas conscientes para compreender melhor os diferentes fatores que participam da qualidade de vida.</p>
+<p><strong>Construir uma vida com mais bem-estar começa pela atenção às próprias necessidades e pela disposição de fazer escolhas possíveis, conscientes e coerentes com a realidade de cada dia.</strong></p>`,
+  },
 };
