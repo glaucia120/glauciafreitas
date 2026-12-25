@@ -150,7 +150,7 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
       block: 'start',
     });
     if (typeof window !== 'undefined' && window.history?.replaceState) {
-      window.history.replaceState(null, '', `#${purchaseSectionId}`);
+      window.history.replaceState(window.history.state, '', `#${purchaseSectionId}`);
     }
   };
 

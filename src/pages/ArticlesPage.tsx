@@ -185,7 +185,7 @@ export function ArticlesPage({
   const selectCategory = (slug: string) => {
     setActiveCategory(slug);
     const nextUrl = slug ? `/artigos?categoria=${encodeURIComponent(slug)}` : '/artigos';
-    window.history.replaceState({}, '', nextUrl);
+    window.history.replaceState(window.history.state, '', nextUrl);
   };
 
   const getCategoryName = (categoryId: string) =>

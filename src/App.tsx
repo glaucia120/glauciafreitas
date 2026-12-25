@@ -7,6 +7,7 @@ import {
 import type { Article, Book, Category, SiteSettings } from '../shared/types.ts';
 import { Layout } from './components/Layout.tsx';
 import { api } from './lib/api.ts';
+import { createScrollManager } from './lib/scrollManager.ts';
 import { INITIAL_ARTICLES } from './data/articles.ts';
 import { INITIAL_BOOKS } from './data/books.ts';
 import { INITIAL_CATEGORIES } from './data/categories.ts';
@@ -24,15 +25,6 @@ import { HomePage } from './pages/HomePage.tsx';
 import { NotFoundPage, PrivacyPage, TermsPage } from './pages/LegalPages.tsx';
 
 const HOME_ARTICLES_HISTORY_KEY = 'gf_home_articles_last_ids';
-const HOME_SCROLL_STORAGE_KEY = 'gf_home_scroll_position';
-const SCROLL_RESTORE_MAX_AGE_MS = 5 * 60 * 1000;
-const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
-
-interface SavedScrollPosition {
-  y: number;
-  path: string;
-  ts: number;
-}
 
 function readSsrHomeArticles(): Article[] | null {
   try {
@@ -71,71 +63,6 @@ function savePreviousHomeIds(ids: string[]): void {
   }
 }
 
-function isPageReload(): boolean {
-  try {
-    const entries = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
-    if (entries && entries.length > 0) {
-      return entries[0].type === 'reload';
-    }
-    const legacyNav = (performance as unknown as { navigation?: { type?: number } }).navigation;
-    return legacyNav?.type === 1;
-  } catch {
-    return false;
-  }
-}
-
-function readSavedHomeScroll(): SavedScrollPosition | null {
-  try {
-    const raw = window.sessionStorage.getItem(HOME_SCROLL_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<SavedScrollPosition>;
-    if (
-      typeof parsed?.y !== 'number' ||
-      !Number.isFinite(parsed.y) ||
-      parsed.y <= 0 ||
-      parsed.path !== '/' ||
-      typeof parsed.ts !== 'number'
-    ) {
-      return null;
-    }
-    if (Date.now() - parsed.ts > SCROLL_RESTORE_MAX_AGE_MS) {
-      return null;
-    }
-    return { y: Math.max(0, Math.round(parsed.y)), path: parsed.path, ts: parsed.ts };
-  } catch {
-    return null;
-  }
-}
-
-function saveHomeScroll(y: number): void {
-  try {
-    if (y > 0) {
-      const payload: SavedScrollPosition = { y: Math.round(y), path: '/', ts: Date.now() };
-      window.sessionStorage.setItem(HOME_SCROLL_STORAGE_KEY, JSON.stringify(payload));
-    } else {
-      window.sessionStorage.removeItem(HOME_SCROLL_STORAGE_KEY);
-    }
-  } catch {
-    // Ignore storage quota or iframe restrictions
-  }
-}
-
-function clearSavedHomeScroll(): void {
-  try {
-    window.sessionStorage.removeItem(HOME_SCROLL_STORAGE_KEY);
-  } catch {
-    // Ignore storage restrictions
-  }
-}
-
-function jumpScrollInstant(y: number): void {
-  try {
-    window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
-  } catch {
-    window.scrollTo(0, y);
-  }
-}
-
 function normalizeLocation(): { pathname: string; search: string } {
   const pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
   return { pathname, search: window.location.search || '' };
@@ -143,11 +70,7 @@ function normalizeLocation(): { pathname: string; search: string } {
 
 export default function App() {
   const [loc, setLoc] = useState(normalizeLocation);
-  const currentPathRef = useRef(loc.pathname);
-  currentPathRef.current = loc.pathname;
-
-  const isRestoringScrollRef = useRef(false);
-  const cancelScrollRestoreRef = useRef<(() => void) | null>(null);
+  const scrollManagerRef = useRef<ReturnType<typeof createScrollManager> | null>(null);
 
   const [settings, setSettings] = useState<SiteSettings>(INITIAL_SITE_SETTINGS);
   const [books, setBooks] = useState<Book[]>(() =>
@@ -237,185 +160,36 @@ export default function App() {
     void loadSite();
   }, [loadSite]);
 
-  // Restore scroll position on Home reload (F5 / Ctrl+R) and persist reading position on Home
+  // Single centralized global scroll restoration manager for all routes
   useEffect(() => {
-    const initialPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
-    const saved = readSavedHomeScroll();
-    const shouldRestore = initialPath === '/' && isPageReload() && saved !== null;
+    const manager = createScrollManager();
+    scrollManagerRef.current = manager;
+    const cleanup = manager.init();
 
-    let saveTimer: number | null = null;
-    const scheduleSaveScroll = () => {
-      if (isRestoringScrollRef.current || currentPathRef.current !== '/') return;
-      if (saveTimer !== null) window.clearTimeout(saveTimer);
-      saveTimer = window.setTimeout(() => {
-        saveTimer = null;
-        if (!isRestoringScrollRef.current && currentPathRef.current === '/') {
-          saveHomeScroll(window.scrollY);
-        }
-      }, 120);
-    };
-
-    const handlePageHide = () => {
-      if (saveTimer !== null) {
-        window.clearTimeout(saveTimer);
-        saveTimer = null;
-      }
-      if (!isRestoringScrollRef.current && currentPathRef.current === '/') {
-        saveHomeScroll(window.scrollY);
-      }
-    };
-
-    window.addEventListener('scroll', scheduleSaveScroll, { passive: true });
-    window.addEventListener('pagehide', handlePageHide);
-    window.addEventListener('beforeunload', handlePageHide);
-
-    let cleanupRestore = () => {};
-
-    if (shouldRestore && saved) {
-      const targetY = saved.y;
-      const previousScrollRestoration = window.history.scrollRestoration;
-      try {
-        window.history.scrollRestoration = 'manual';
-      } catch {
-        // Ignore if unsupported
-      }
-      isRestoringScrollRef.current = true;
-
-      let finished = false;
-      let rafId: number | null = null;
-      let stableTimer: number | null = null;
-      let maxTimer: number | null = null;
-      let lastScrollHeight = 0;
-      const imageCleanups: Array<() => void> = [];
-      let resizeObserver: ResizeObserver | null = null;
-
-      const finishRestore = () => {
-        if (finished) return;
-        finished = true;
-        isRestoringScrollRef.current = false;
-        cancelScrollRestoreRef.current = null;
-        clearSavedHomeScroll();
-
-        if (rafId !== null) window.cancelAnimationFrame(rafId);
-        if (stableTimer !== null) window.clearTimeout(stableTimer);
-        if (maxTimer !== null) window.clearTimeout(maxTimer);
-        if (resizeObserver) resizeObserver.disconnect();
-        for (const off of imageCleanups) off();
-        window.removeEventListener('wheel', finishRestore);
-        window.removeEventListener('touchstart', finishRestore);
-        window.removeEventListener('pointerdown', finishRestore);
-        window.removeEventListener('keydown', onKeyDown);
-
-        try {
-          window.history.scrollRestoration = previousScrollRestoration || 'auto';
-        } catch {
-          // Ignore if unsupported
-        }
-      };
-
-      const onKeyDown = (e: KeyboardEvent) => {
-        if (SCROLL_KEYS.has(e.key)) {
-          finishRestore();
-        }
-      };
-
-      const applyRestore = () => {
-        if (finished || currentPathRef.current !== '/') {
-          finishRestore();
-          return;
-        }
-        const maxScrollable = Math.max(
-          0,
-          document.documentElement.scrollHeight - window.innerHeight
-        );
-        const desiredY = Math.min(targetY, maxScrollable);
-        jumpScrollInstant(desiredY);
-
-        const reachedTarget = maxScrollable >= targetY - 2 && Math.abs(window.scrollY - targetY) <= 4;
-        const currentHeight = document.documentElement.scrollHeight;
-        if (currentHeight !== lastScrollHeight) {
-          lastScrollHeight = currentHeight;
-          if (stableTimer !== null) window.clearTimeout(stableTimer);
-          if (reachedTarget) {
-            stableTimer = window.setTimeout(finishRestore, 280);
-          }
-        } else if (reachedTarget && stableTimer === null) {
-          stableTimer = window.setTimeout(finishRestore, 280);
-        }
-      };
-
-      const scheduleApply = () => {
-        if (finished) return;
-        if (rafId !== null) window.cancelAnimationFrame(rafId);
-        rafId = window.requestAnimationFrame(applyRestore);
-      };
-
-      cancelScrollRestoreRef.current = finishRestore;
-      cleanupRestore = finishRestore;
-
-      // Cancel immediately on any manual user interaction (including clicking BackToTopButton)
-      window.addEventListener('wheel', finishRestore, { passive: true, once: true });
-      window.addEventListener('touchstart', finishRestore, { passive: true, once: true });
-      window.addEventListener('pointerdown', finishRestore, { passive: true, once: true });
-      window.addEventListener('keydown', onKeyDown, { passive: true });
-
-      // Watch layout changes as React mounts and images load
-      if (typeof ResizeObserver !== 'undefined') {
-        resizeObserver = new ResizeObserver(scheduleApply);
-        resizeObserver.observe(document.documentElement);
-        if (document.body) resizeObserver.observe(document.body);
-      }
-
-      const imgs = document.querySelectorAll('img');
-      imgs.forEach((img) => {
-        if (!img.complete) {
-          const onImgDone = () => scheduleApply();
-          img.addEventListener('load', onImgDone, { once: true });
-          img.addEventListener('error', onImgDone, { once: true });
-          imageCleanups.push(() => {
-            img.removeEventListener('load', onImgDone);
-            img.removeEventListener('error', onImgDone);
-          });
-        }
-      });
-
-      // Perform initial restore and bounded retries for slow assets
-      scheduleApply();
-      maxTimer = window.setTimeout(finishRestore, 2500);
-    } else if (saved) {
-      // Not a reload on Home: discard stale temporary scroll position
-      clearSavedHomeScroll();
-    }
-
-    return () => {
-      if (saveTimer !== null) window.clearTimeout(saveTimer);
-      window.removeEventListener('scroll', scheduleSaveScroll);
-      window.removeEventListener('pagehide', handlePageHide);
-      window.removeEventListener('beforeunload', handlePageHide);
-      cleanupRestore();
-    };
-  }, []);
-
-  useEffect(() => {
     const onPop = () => {
-      cancelScrollRestoreRef.current?.();
-      clearSavedHomeScroll();
+      manager.handlePopState();
       setLoc(normalizeLocation());
-      window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      cleanup();
+      scrollManagerRef.current = null;
+    };
   }, []);
 
   const navigate = useCallback((to: string) => {
     if (to.startsWith('http://') || to.startsWith('https://')) {
       return;
     }
-    cancelScrollRestoreRef.current?.();
-    clearSavedHomeScroll();
-    window.history.pushState({}, '', to);
+    if (scrollManagerRef.current) {
+      scrollManagerRef.current.handlePushNavigate(to);
+    } else {
+      window.history.pushState({}, '', to);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     setLoc(normalizeLocation());
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const { pathname, search } = loc;
