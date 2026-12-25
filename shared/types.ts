@@ -62,6 +62,7 @@ export interface Article {
   excerpt: string;
   content: string;
   featured_image_url: string;
+  featured_image_alt?: string;
   category_id: string;
   author_name: string;
   published_at: string | null;

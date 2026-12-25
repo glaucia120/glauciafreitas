@@ -172,7 +172,19 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
             <span className="mx-2 text-[#78A928]" aria-hidden="true">
               /
             </span>
-            <span className="text-[#54205F] font-medium line-clamp-1 inline">{article.title}</span>
+            {category ? (
+              <a
+                href={`/categorias/${encodeURIComponent(category.slug)}`}
+                onClick={(e) =>
+                  handleLink(e, `/categorias/${encodeURIComponent(category.slug)}`)
+                }
+                className="text-[#54205F] font-medium hover:underline"
+              >
+                {category.name}
+              </a>
+            ) : (
+              <span className="text-[#54205F] font-medium line-clamp-1 inline">{article.title}</span>
+            )}
           </nav>
 
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5E5C63]">
@@ -237,7 +249,7 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
           <div className="overflow-hidden rounded-[6px] bg-[#F0E2F1] aspect-[16/10] border border-[#E0CCE3]/60">
             <SafeImage
               src={article.featured_image_url}
-              alt={article.title}
+              alt={article.featured_image_alt || article.title}
               fallbackLabel={article.title}
               loading="eager"
               className="h-full w-full object-cover"
@@ -260,26 +272,28 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
           </p>
         )}
 
-        <div className="mt-12 p-8 bg-[#F0E2F1] rounded-[6px] border border-[#E0CCE3] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div>
-            <h2 className="font-serif text-xl font-medium text-[#54205F]">
-              Aprofunde esta reflexão
-            </h2>
-            <p className="mt-1.5 text-sm text-[#303033]">
-              Conheça os livros publicados por Glaucia Freitas sobre bem-estar e equilíbrio.
-            </p>
+        {article.slug !== 'como-desenvolver-autoconhecimento-fazer-escolhas' && (
+          <div className="mt-12 p-8 bg-[#F0E2F1] rounded-[6px] border border-[#E0CCE3] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <h2 className="font-serif text-xl font-medium text-[#54205F]">
+                Aprofunde esta reflexão
+              </h2>
+              <p className="mt-1.5 text-sm text-[#303033]">
+                Conheça os livros publicados por Glaucia Freitas sobre bem-estar e equilíbrio.
+              </p>
+            </div>
+            <a
+              href="/livros"
+              onClick={(e) => handleLink(e, '/livros')}
+              className="inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors whitespace-nowrap shrink-0"
+            >
+              Conheça os livros
+              <ArrowRight className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
+            </a>
           </div>
-          <a
-            href="/livros"
-            onClick={(e) => handleLink(e, '/livros')}
-            className="inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors whitespace-nowrap shrink-0"
-          >
-            Conheça os livros
-            <ArrowRight className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
-          </a>
-        </div>
+        )}
 
-        <div className="mt-10">
+        <div className="mt-10 pt-6 border-t border-[#E0CCE3] flex flex-wrap items-center justify-between gap-4">
           <a
             href="/artigos"
             onClick={(e) => handleLink(e, '/artigos')}
@@ -288,6 +302,18 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
             <ArrowLeft className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
             Voltar para todos os artigos
           </a>
+          {category && (
+            <a
+              href={`/categorias/${encodeURIComponent(category.slug)}`}
+              onClick={(e) =>
+                handleLink(e, `/categorias/${encodeURIComponent(category.slug)}`)
+              }
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#54205F] hover:text-[#41174A] transition-colors"
+            >
+              Ver mais em {category.name}
+              <ArrowRight className="w-4 h-4 text-[#78A928]" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
 
