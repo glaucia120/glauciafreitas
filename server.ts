@@ -18,6 +18,7 @@ import {
   type SiteSettings,
 } from './shared/types.ts';
 import { sanitizeEditorialHtml } from './shared/sanitize.ts';
+import { generateSitemapXml, OFFICIAL_SITE_ORIGIN } from './shared/sitemap.ts';
 import {
   authenticateAdmin,
   checkLoginRateLimit,
@@ -198,80 +199,42 @@ app.get('/uploads/:filename', (req: Request, res: Response) => {
 // Dynamic robots.txt
 app.get('/robots.txt', (_req: Request, res: Response) => {
   const store = loadStore();
-  const baseUrl = (store.settings.canonical_url || 'https://glauciafreitas.vercel.app').replace(
+  const baseUrl = (store.settings.canonical_url || OFFICIAL_SITE_ORIGIN).replace(
     /\/+$/,
     ''
   );
-  res.type('text/plain').send(
-    [
-      'User-agent: *',
-      'Allow: /',
-      'Disallow: /admin',
-      'Disallow: /api/',
-      '',
-      `Sitemap: ${baseUrl}/sitemap.xml`,
-    ].join('\n')
-  );
+  res
+    .status(200)
+    .setHeader('Content-Type', 'text/plain; charset=utf-8')
+    .setHeader('Cache-Control', 'public, max-age=3600')
+    .send(
+      [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
+        `Sitemap: ${baseUrl}/sitemap.xml`,
+        '',
+      ].join('\n')
+    );
 });
 
 // Dynamic XML sitemap
 app.get('/sitemap.xml', (_req: Request, res: Response) => {
   const store = loadStore();
-  const baseUrl = (store.settings.canonical_url || 'https://glauciafreitas.vercel.app').replace(
-    /\/+$/,
-    ''
-  );
-  const now = Date.now();
-  const staticRoutes = [
-    { loc: '/', changefreq: 'weekly', priority: '1.0' },
-    { loc: '/livros', changefreq: 'weekly', priority: '0.9' },
-    { loc: '/categorias', changefreq: 'weekly', priority: '0.8' },
-    { loc: '/sobre-glaucia-freitas', changefreq: 'monthly', priority: '0.8' },
-    { loc: '/artigos', changefreq: 'daily', priority: '0.9' },
-    { loc: '/contato', changefreq: 'monthly', priority: '0.6' },
-  ];
+  const xml = generateSitemapXml({
+    canonicalUrl: store.settings.canonical_url || OFFICIAL_SITE_ORIGIN,
+    books: store.books,
+    categories: store.categories,
+    articles: store.articles,
+  });
 
-  const publishedBooks = store.books
-    .filter((b) => b.status === 'published')
-    .map((b) => ({
-      loc: `/livros/${encodeURIComponent(b.slug)}`,
-      lastmod: b.updated_at,
-      changefreq: 'monthly',
-      priority: '0.9',
-    }));
-
-  const categoryRoutes = store.categories.map((c) => ({
-    loc: `/categorias/${encodeURIComponent(c.slug)}`,
-    changefreq: 'weekly',
-    priority: '0.8',
-  }));
-
-  const publishedArticles = store.articles
-    .filter((a) => isArticlePubliclyVisible(a, now))
-    .map((a) => ({
-      loc: `/artigos/${encodeURIComponent(a.slug)}`,
-      lastmod: a.updated_at,
-      changefreq: 'monthly',
-      priority: '0.8',
-    }));
-
-  const urls: Array<{ loc: string; lastmod?: string; changefreq: string; priority: string }> = [
-    ...staticRoutes,
-    ...publishedBooks,
-    ...categoryRoutes,
-    ...publishedArticles,
-  ];
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map((u) => {
-    const lastmodTag = u.lastmod ? `<lastmod>${escapeXml(u.lastmod)}</lastmod>` : '';
-    return `  <url><loc>${escapeXml(baseUrl + u.loc)}</loc>${lastmodTag}<changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`;
-  })
-  .join('\n')}
-</urlset>`;
-
-  res.type('application/xml').send(xml);
+  res
+    .status(200)
+    .setHeader('Content-Type', 'application/xml; charset=utf-8')
+    .setHeader('Cache-Control', 'public, max-age=300')
+    .send(xml);
 });
 
 let lastHomeArticleIds: string[] = [];
