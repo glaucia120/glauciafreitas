@@ -254,6 +254,7 @@ export default function App() {
       <CategoriesPage
         settings={settings}
         categories={categories}
+        books={books}
         articles={recentArticles}
         onNavigate={navigate}
       />

@@ -253,24 +253,146 @@ export function resolveRouteSeo(
   }
 
   if (pathname === '/categorias') {
+    const categoriesTitle = 'Categorias de Conteúdo | Bem-Estar e Desenvolvimento Pessoal';
+    const categoriesDescription =
+      'Explore categorias sobre emagrecimento saudável, ansiedade, saúde emocional, bem-estar, qualidade de vida e autoconhecimento. Encontre artigos e reflexões de Glaucia Freitas.';
+    const categoriesKeywords =
+      'categorias de desenvolvimento pessoal, artigos sobre bem-estar, emagrecimento e hábitos saudáveis, ansiedade e saúde emocional, qualidade de vida, autoconhecimento, desenvolvimento pessoal, hábitos saudáveis, bem-estar integrativo';
+    const pageUrl = `${base}/categorias`;
+    const categoryDescriptions: Record<string, string> = {
+      'emagrecimento-e-habitos-saudaveis':
+        'Conteúdos sobre alimentação equilibrada, emagrecimento consciente e construção de hábitos sustentáveis para uma rotina mais saudável.',
+      'ansiedade-e-saude-emocional':
+        'Reflexões sobre ansiedade, emoções, sobrecarga mental e práticas de cuidado emocional no cotidiano.',
+      'bem-estar-e-qualidade-de-vida':
+        'Ideias sobre equilíbrio, propósito, presença, descanso e escolhas que contribuem para uma vida com mais qualidade.',
+      'autoconhecimento-e-desenvolvimento-pessoal':
+        'Conteúdos para compreender comportamentos, reconhecer valores pessoais e desenvolver escolhas mais conscientes.',
+    };
+    const orderedCategories = [...store.categories].sort(
+      (a, b) => a.display_order - b.display_order
+    );
+    const publishedBooks = [...store.books]
+      .filter((b) => b.status === 'published' && b.slug.trim())
+      .sort((a, b) => a.display_order - b.display_order);
+    const publishedArticles = [...store.articles]
+      .filter((a) => isArticlePubliclyVisible(a, now))
+      .sort((a, b) => {
+        const ta = new Date(a.published_at || a.created_at).getTime();
+        const tb = new Date(b.published_at || b.created_at).getTime();
+        return tb - ta;
+      });
+
+    const categoriesHtml = orderedCategories
+      .map((cat) => {
+        const desc = categoryDescriptions[cat.slug] || cat.description;
+        const count = publishedArticles.filter((a) => a.category_id === cat.id).length;
+        const countLabel =
+          count === 0
+            ? 'Nenhum artigo publicado no momento'
+            : count === 1
+              ? '1 artigo publicado'
+              : `${count} artigos publicados`;
+        const href = escapeAttr(`/categorias/${encodeURIComponent(cat.slug)}`);
+        return `<article><p>${escapeAttr(countLabel)}</p><h3><a href="${href}">${escapeAttr(cat.name)}</a></h3><p>${escapeAttr(desc)}</p><a href="${href}">Explorar categoria</a></article>`;
+      })
+      .join('');
+
+    const groupedArticlesHtml = orderedCategories
+      .map((cat) => {
+        const groupArts = publishedArticles.filter((a) => a.category_id === cat.id);
+        const catHref = escapeAttr(`/categorias/${encodeURIComponent(cat.slug)}`);
+        const itemsHtml =
+          groupArts.length > 0
+            ? groupArts
+                .map((art) => {
+                  const artHref = escapeAttr(`/artigos/${encodeURIComponent(art.slug)}`);
+                  return `<article><h4><a href="${artHref}">${escapeAttr(art.title)}</a></h4><p>${escapeAttr(art.excerpt)}</p><a href="${artHref}">Ler artigo</a></article>`;
+                })
+                .join('')
+            : '<p>Nenhum artigo publicado nesta categoria no momento.</p>';
+        return `<div><h3><a href="${catHref}">${escapeAttr(cat.name)}</a></h3>${itemsHtml}</div>`;
+      })
+      .join('');
+
+    const booksHtml = publishedBooks
+      .map((book) => {
+        const bookHref = escapeAttr(`/livros/${encodeURIComponent(book.slug)}`);
+        return `<li><a href="${bookHref}">${escapeAttr(book.title)}</a></li>`;
+      })
+      .join('');
+
+    const categoriesRootHtml = `<main class="gf-ssr"><section><nav aria-label="Caminho de navegação"><a href="/">Início</a> / <span>Categorias</span></nav><h1>Explore os temas e encontre conteúdos para sua jornada</h1><p>Cada pessoa vive momentos diferentes e encontra suas próprias perguntas ao longo da vida. Por isso, os conteúdos de Glaucia Freitas estão organizados em categorias que abordam diferentes aspectos do desenvolvimento pessoal, do bem-estar e da qualidade de vida.</p><p>Aqui você pode explorar reflexões sobre hábitos saudáveis, saúde emocional, autoconhecimento e equilíbrio, encontrando artigos que ajudam a ampliar perspectivas e compreender melhor questões presentes no cotidiano.</p></section><section><h2>Explore os temas e descubra novas perspectivas</h2>${categoriesHtml}</section><section><h2>Descubra os artigos por categoria</h2>${groupedArticlesHtml}</section><section><h2>Diferentes caminhos para uma vida mais consciente</h2><p>O bem-estar envolve diferentes dimensões da experiência humana. Os hábitos que construímos, a maneira como lidamos com nossas emoções, as escolhas que fazemos e a compreensão que desenvolvemos sobre nós mesmos estão relacionados.</p></section><section><h2>Aprofunde seus conhecimentos com os livros de Glaucia Freitas</h2><ul>${booksHtml}</ul><p><a class="gf-ssr-btn" href="/livros">Conheça todos os livros</a></p></section><section><p>Continue explorando os artigos e descubra novas perspectivas sobre os temas que fazem parte da sua vida.</p><p><a class="gf-ssr-btn-alt" href="/artigos">Ver todos os artigos</a></p></section></main>`;
+
+    const jsonLd: Array<Record<string, unknown>> = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: categoriesTitle,
+        description: categoriesDescription,
+        url: pageUrl,
+        inLanguage: 'pt-BR',
+        author: {
+          '@type': 'Person',
+          name: 'Glaucia Freitas',
+          url: `${base}/sobre-glaucia-freitas`,
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Categorias de conteúdo',
+        url: pageUrl,
+        numberOfItems: orderedCategories.length,
+        itemListElement: orderedCategories.map((cat, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: cat.name,
+          description: categoryDescriptions[cat.slug] || cat.description,
+          url: `${base}/categorias/${encodeURIComponent(cat.slug)}`,
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
+          { '@type': 'ListItem', position: 2, name: 'Categorias', item: pageUrl },
+        ],
+      },
+    ];
+
+    if (publishedBooks.length > 0) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Livros de Glaucia Freitas',
+        url: pageUrl,
+        numberOfItems: publishedBooks.length,
+        itemListElement: publishedBooks.map((book, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: book.title,
+          url: `${base}/livros/${encodeURIComponent(book.slug)}`,
+        })),
+      });
+    }
+
     return {
       status: 200,
-      title: 'Categorias | Glaucia Freitas',
-      description:
-        'Explore todas as categorias de conteúdo sobre emagrecimento consciente, saúde emocional, bem-estar integral e autoconhecimento.',
-      canonicalUrl: `${base}/categorias`,
+      title: categoriesTitle,
+      description: categoriesDescription,
+      keywords: categoriesKeywords,
+      canonicalUrl: pageUrl,
       ogType: 'website',
+      ogTitle: categoriesTitle,
+      ogDescription: categoriesDescription,
+      ogSiteName: 'Glaucia Freitas',
+      ogLocale: 'pt_BR',
       ogImage: defaultOg,
       robots: 'index, follow',
-      jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: 'Categorias de conteúdo',
-          url: `${base}/categorias`,
-          inLanguage: 'pt-BR',
-        },
-      ],
+      jsonLd,
+      homeRootHtml: categoriesRootHtml,
     };
   }
 
