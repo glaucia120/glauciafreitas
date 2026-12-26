@@ -22,7 +22,8 @@ import { CategoriesPage } from './pages/CategoriesPage.tsx';
 import { CategoryDetailPage } from './pages/CategoryDetailPage.tsx';
 import { ContactPage } from './pages/ContactPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
-import { NotFoundPage, PrivacyPage, TermsPage } from './pages/LegalPages.tsx';
+import { PrivacyPage, TermsPage } from './pages/LegalPages.tsx';
+import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { SitemapPage } from './pages/SitemapPage.tsx';
 
 const HOME_ARTICLES_HISTORY_KEY = 'gf_home_articles_last_ids';

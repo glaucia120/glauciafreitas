@@ -9,6 +9,7 @@ import {
 import { BotanicalDivider } from '../components/BotanicalDivider.tsx';
 import { api } from '../lib/api.ts';
 import { usePageSeo } from '../lib/seo.ts';
+import { NotFoundPage } from './NotFoundPage.tsx';
 
 interface BookDetailPageProps {
   slug: string;
@@ -97,6 +98,7 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
     path: `/livros/${slug}`,
     canonicalBase: settings.canonical_url,
     ogType: 'book',
+    skip: notFound || (!loading && !book),
     jsonLd,
   });
 
@@ -115,23 +117,7 @@ export function BookDetailPage({ slug, settings, onNavigate }: BookDetailPagePro
   }
 
   if (notFound || !book) {
-    return (
-      <div className="mx-auto max-w-[700px] px-5 sm:px-8 py-24 text-left">
-        <h1 className="font-serif text-3xl font-medium text-[#54205F]">
-          Livro não encontrado
-        </h1>
-        <p className="mt-4 text-base text-[#303033]">
-          A publicação que você procura não está disponível no momento.
-        </p>
-        <a
-          href="/livros"
-          onClick={(e) => handleLink(e, '/livros')}
-          className="mt-8 inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-6 py-3 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors"
-        >
-          Voltar para o catálogo
-        </a>
-      </div>
-    );
+    return <NotFoundPage settings={settings} onNavigate={onNavigate} />;
   }
 
   const hasPurchaseLinks = resolveBookPurchaseLinks(book).length > 0;

@@ -7,6 +7,7 @@ import { BotanicalDivider } from '../components/BotanicalDivider.tsx';
 import { SafeImage } from '../components/SafeImage.tsx';
 import { api } from '../lib/api.ts';
 import { usePageSeo } from '../lib/seo.ts';
+import { NotFoundPage } from './NotFoundPage.tsx';
 
 interface ArticleDetailPageProps {
   slug: string;
@@ -105,6 +106,7 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
     canonicalBase: settings.canonical_url,
     ogType: 'article',
     ogImage: article?.featured_image_url,
+    skip: notFound || (!loading && !article),
     jsonLd,
   });
 
@@ -132,23 +134,7 @@ export function ArticleDetailPage({ slug, settings, onNavigate }: ArticleDetailP
   }
 
   if (notFound || !article) {
-    return (
-      <div className="mx-auto max-w-[700px] px-5 sm:px-8 py-24 text-left">
-        <h1 className="font-serif text-3xl font-medium text-[#54205F]">
-          Artigo não encontrado
-        </h1>
-        <p className="mt-4 text-base text-[#303033]">
-          Este conteúdo não está disponível ou ainda não foi publicado.
-        </p>
-        <a
-          href="/artigos"
-          onClick={(e) => handleLink(e, '/artigos')}
-          className="mt-8 inline-flex items-center gap-2 rounded-[4px] bg-[#54205F] px-6 py-3 text-sm font-medium text-[#FFFFFF] hover:bg-[#41174A] transition-colors"
-        >
-          Ver todos os artigos
-        </a>
-      </div>
-    );
+    return <NotFoundPage settings={settings} onNavigate={onNavigate} />;
   }
 
   return (

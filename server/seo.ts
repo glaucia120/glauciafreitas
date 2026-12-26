@@ -21,6 +21,7 @@ export interface RouteSeoMeta {
   ogLocale?: string;
   keywords?: string;
   robots: string;
+  omitCanonical?: boolean;
   jsonLd: Array<Record<string, unknown>>;
   homeFeaturedPayload?: HomeArticleCardPayload[];
   homeRootHtml?: string;
@@ -28,6 +29,14 @@ export interface RouteSeoMeta {
 
 export interface ResolveRouteSeoOptions {
   homeFeaturedArticles?: Article[];
+}
+
+function safeDecodeSegment(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return '';
+  }
 }
 
 function escapeAttr(val: string): string {
@@ -193,8 +202,10 @@ export function resolveRouteSeo(
   }
 
   if (pathname.startsWith('/livros/')) {
-    const slug = decodeURIComponent(pathname.slice('/livros/'.length));
-    const book = store.books.find((b) => b.slug === slug && b.status === 'published');
+    const slug = safeDecodeSegment(pathname.slice('/livros/'.length));
+    const book = slug
+      ? store.books.find((b) => b.slug === slug && b.status === 'published')
+      : undefined;
     if (book) {
       return {
         status: 200,
@@ -262,8 +273,8 @@ export function resolveRouteSeo(
   }
 
   if (pathname.startsWith('/categorias/')) {
-    const slug = decodeURIComponent(pathname.slice('/categorias/'.length));
-    const category = store.categories.find((c) => c.slug === slug);
+    const slug = safeDecodeSegment(pathname.slice('/categorias/'.length));
+    const category = slug ? store.categories.find((c) => c.slug === slug) : undefined;
     if (category) {
       const editorial = CATEGORY_EDITORIAL_CONTENT[category.slug];
       const seoTitle = editorial?.seo_title || `${category.name} | Categorias | Glaucia Freitas`;
@@ -423,10 +434,10 @@ export function resolveRouteSeo(
   }
 
   if (pathname.startsWith('/artigos/')) {
-    const slug = decodeURIComponent(pathname.slice('/artigos/'.length));
-    const article = store.articles.find(
-      (a) => a.slug === slug && isArticlePubliclyVisible(a, now)
-    );
+    const slug = safeDecodeSegment(pathname.slice('/artigos/'.length));
+    const article = slug
+      ? store.articles.find((a) => a.slug === slug && isArticlePubliclyVisible(a, now))
+      : undefined;
     if (article) {
       return {
         status: 200,
@@ -684,15 +695,41 @@ export function resolveRouteSeo(
     };
   }
 
+  const notFoundTitle = 'Página não encontrada | Glaucia Freitas';
+  const notFoundDescription =
+    'A página que você procura não foi encontrada. Explore os livros, artigos e conteúdos de Glaucia Freitas.';
+  const categoryById = new Map(store.categories.map((c) => [c.id, c.name]));
+  const eligibleArticles = store.articles.filter((a) => isArticlePubliclyVisible(a, now));
+  const recommendedArticles = selectHomeFeaturedArticles(eligibleArticles, store.categories, {
+    nowMs: now,
+  });
+  const recommendedHtml =
+    recommendedArticles.length > 0
+      ? `<section><h2>Talvez você também goste</h2>${recommendedArticles
+          .map((article) => {
+            const catName = escapeAttr(categoryById.get(article.category_id) || 'Reflexões');
+            const href = escapeAttr(`/artigos/${encodeURIComponent(article.slug)}`);
+            return `<article><p>${catName}</p><h3><a href="${href}">${escapeAttr(article.title)}</a></h3><p>${escapeAttr(article.excerpt)}</p><a href="${href}">Continuar lendo</a></article>`;
+          })
+          .join('')}</section>`
+      : '';
+  const notFoundRootHtml = `<main><section><p>404</p><h1>Parece que este caminho mudou...</h1><p>A página que você procura não foi encontrada. Mas ainda há muitos caminhos para descobrir por aqui.</p></section><section><h2>Por onde você gostaria de começar?</h2><ul><li><a href="/">Voltar ao início</a></li><li><a href="/livros">Conhecer os livros</a></li><li><a href="/artigos">Explorar os artigos</a></li></ul></section><section><h2>O que você gostaria de encontrar?</h2><p>Pesquise assuntos e descubra artigos que podem ajudar você a encontrar novas perspectivas.</p></section>${recommendedHtml}<section><h2>Quer explorar outros conteúdos?</h2><p>Consulte o mapa do site e encontre todas as páginas, categorias, livros e artigos publicados por Glaucia Freitas.</p><a href="/mapa-do-site">Ver todos os conteúdos</a><p>&ldquo;Nem todo caminho leva ao destino esperado. Mas sempre é possível encontrar uma nova direção.&rdquo;</p></section></main>`;
+
   return {
     status: 404,
-    title: 'Página não encontrada | Glaucia Freitas',
-    description: 'A página solicitada não foi encontrada.',
-    canonicalUrl: `${base}${pathname}`,
+    title: notFoundTitle,
+    description: notFoundDescription,
+    canonicalUrl: '',
+    omitCanonical: true,
     ogType: 'website',
+    ogTitle: notFoundTitle,
+    ogDescription: notFoundDescription,
+    ogSiteName: 'Glaucia Freitas',
+    ogLocale: 'pt_BR',
     ogImage: defaultOg,
     robots: 'noindex, nofollow',
     jsonLd: [],
+    homeRootHtml: notFoundRootHtml,
   };
 }
 
@@ -724,11 +761,15 @@ export function injectSeoIntoHtml(html: string, meta: RouteSeoMeta): string {
     );
   }
 
-  output = output
-    .replace(
+  if (meta.omitCanonical) {
+    output = output.replace(/\s*<link\s+rel="canonical"[^>]*>\s*/i, '\n    ');
+  } else {
+    output = output.replace(
       /<link\s+rel="canonical"[^>]*>/i,
       `<link rel="canonical" href="${safeCanonical}" />`
-    )
+    );
+  }
+  output = output
     .replace(
       /<meta\s+property="og:type"[^>]*>/i,
       `<meta property="og:type" content="${safeOgType}" />`
@@ -750,10 +791,6 @@ export function injectSeoIntoHtml(html: string, meta: RouteSeoMeta): string {
       `<meta property="og:description" content="${safeOgDesc}" />`
     )
     .replace(
-      /<meta\s+property="og:url"[^>]*>/i,
-      `<meta property="og:url" content="${safeCanonical}" />`
-    )
-    .replace(
       /<meta\s+name="twitter:title"[^>]*>/i,
       `<meta name="twitter:title" content="${safeOgTitle}" />`
     )
@@ -761,6 +798,15 @@ export function injectSeoIntoHtml(html: string, meta: RouteSeoMeta): string {
       /<meta\s+name="twitter:description"[^>]*>/i,
       `<meta name="twitter:description" content="${safeOgDesc}" />`
     );
+
+  if (meta.omitCanonical) {
+    output = output.replace(/\s*<meta\s+property="og:url"[^>]*>\s*/i, '\n    ');
+  } else {
+    output = output.replace(
+      /<meta\s+property="og:url"[^>]*>/i,
+      `<meta property="og:url" content="${safeCanonical}" />`
+    );
+  }
 
   const extraTags: string[] = [];
   if (safeOgImage) {

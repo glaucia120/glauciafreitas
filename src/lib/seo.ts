@@ -14,6 +14,8 @@ export interface SeoConfig {
   author?: string;
   keywords?: string;
   noindex?: boolean;
+  omitCanonical?: boolean;
+  skip?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -39,6 +41,7 @@ function setCanonical(url: string): void {
 
 export function usePageSeo(config: SeoConfig): void {
   useEffect(() => {
+    if (config.skip) return;
     const base = (config.canonicalBase || 'https://glauciafreitas.vercel.app').replace(/\/+$/, '');
     const normalizedPath = config.path.startsWith('/') ? config.path : `/${config.path}`;
     const canonicalUrl = `${base}${normalizedPath}`;
@@ -60,7 +63,11 @@ export function usePageSeo(config: SeoConfig): void {
     if (config.keywords) {
       setMeta('name', 'keywords', config.keywords);
     }
-    setCanonical(canonicalUrl);
+    if (config.omitCanonical) {
+      document.querySelectorAll('link[rel="canonical"]').forEach((node) => node.remove());
+    } else {
+      setCanonical(canonicalUrl);
+    }
 
     setMeta('property', 'og:type', config.ogType || 'website');
     setMeta('property', 'og:site_name', config.ogSiteName || 'Glaucia Freitas');
@@ -103,6 +110,8 @@ export function usePageSeo(config: SeoConfig): void {
     config.author,
     config.keywords,
     config.noindex,
+    config.omitCanonical,
+    config.skip,
     config.jsonLd,
   ]);
 }
