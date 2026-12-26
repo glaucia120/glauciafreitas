@@ -559,6 +559,118 @@ export function resolveRouteSeo(
     };
   }
 
+  if (pathname === '/mapa-do-site') {
+    const sitemapTitle = 'Mapa do Site | Livros, Artigos e Categorias — Glaucia Freitas';
+    const sitemapDescription =
+      'Encontre todas as páginas, livros, artigos e categorias de Glaucia Freitas em um só lugar. Explore os conteúdos sobre bem-estar, saúde emocional e desenvolvimento pessoal.';
+    const sitemapKeywords =
+      'mapa do site Glaucia Freitas, mapa do site, artigos de Glaucia Freitas, livros de Glaucia Freitas, categorias de artigos, conteúdos sobre bem-estar, artigos sobre desenvolvimento pessoal';
+    const pageUrl = `${base}/mapa-do-site`;
+
+    const mainPages = [
+      { label: 'Início', path: '/' },
+      { label: 'Sobre Glaucia Freitas', path: '/sobre-glaucia-freitas' },
+      { label: 'Livros', path: '/livros' },
+      { label: 'Artigos e reflexões', path: '/artigos' },
+    ];
+    const orderedCategories = [...store.categories].sort(
+      (a, b) => a.display_order - b.display_order
+    );
+    const publishedArticles = [...store.articles]
+      .filter((a) => isArticlePubliclyVisible(a, now))
+      .sort((a, b) => {
+        const ta = new Date(a.published_at || a.created_at).getTime();
+        const tb = new Date(b.published_at || b.created_at).getTime();
+        return tb - ta;
+      });
+    const publishedBooks = [...store.books]
+      .filter((b) => b.status === 'published')
+      .sort((a, b) => a.display_order - b.display_order);
+
+    const allItems = [
+      ...mainPages.map((p) => ({ name: p.label, url: `${base}${p.path}` })),
+      ...orderedCategories.map((c) => ({
+        name: c.name,
+        url: `${base}/categorias/${encodeURIComponent(c.slug)}`,
+      })),
+      ...publishedArticles.map((a) => ({
+        name: a.title,
+        url: `${base}/artigos/${encodeURIComponent(a.slug)}`,
+      })),
+      ...publishedBooks.map((b) => ({
+        name: b.title,
+        url: `${base}/livros/${encodeURIComponent(b.slug)}`,
+      })),
+    ];
+
+    const listHtml = (items: Array<{ label: string; href: string }>) =>
+      `<ul>${items
+        .map((i) => `<li><a href="${escapeAttr(i.href)}">${escapeAttr(i.label)}</a></li>`)
+        .join('')}</ul>`;
+
+    const htmlSitemapRoot = `<main><section><h1>Mapa do Site</h1><p>Encontre facilmente os livros, artigos e conteúdos publicados por Glaucia Freitas. Este mapa reúne as principais páginas do site e organiza os conteúdos por categorias, facilitando a navegação e a descoberta de novos assuntos.</p></section><section><h2>Páginas principais</h2>${listHtml(
+      mainPages.map((p) => ({ label: p.label, href: p.path }))
+    )}</section><section><h2>Categorias</h2>${listHtml(
+      orderedCategories.map((c) => ({ label: c.name, href: `/categorias/${encodeURIComponent(c.slug)}` }))
+    )}</section><section><h2>Artigos publicados</h2>${listHtml(
+      publishedArticles.map((a) => ({ label: a.title, href: `/artigos/${encodeURIComponent(a.slug)}` }))
+    )}</section><section><h2>Livros de Glaucia Freitas</h2>${listHtml(
+      publishedBooks.map((b) => ({ label: b.title, href: `/livros/${encodeURIComponent(b.slug)}` }))
+    )}</section></main>`;
+
+    return {
+      status: 200,
+      title: sitemapTitle,
+      description: sitemapDescription,
+      keywords: sitemapKeywords,
+      canonicalUrl: pageUrl,
+      ogType: 'website',
+      ogTitle: sitemapTitle,
+      ogDescription: sitemapDescription,
+      ogSiteName: 'Glaucia Freitas',
+      ogLocale: 'pt_BR',
+      ogImage: defaultOg,
+      robots: 'index, follow',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Mapa do Site',
+          description: sitemapDescription,
+          url: pageUrl,
+          inLanguage: 'pt-BR',
+          author: {
+            '@type': 'Person',
+            name: 'Glaucia Freitas',
+            url: `${base}/sobre-glaucia-freitas`,
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Mapa do Site — Glaucia Freitas',
+          url: pageUrl,
+          numberOfItems: allItems.length,
+          itemListElement: allItems.map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: item.name,
+            url: item.url,
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
+            { '@type': 'ListItem', position: 2, name: 'Mapa do Site', item: pageUrl },
+          ],
+        },
+      ],
+      homeRootHtml: htmlSitemapRoot,
+    };
+  }
+
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     return {
       status: 200,

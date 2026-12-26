@@ -271,6 +271,14 @@ export function Layout({
               >
                 Termos de uso
               </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="/mapa-do-site"
+                onClick={(e) => handleNav(e, '/mapa-do-site')}
+                className="hover:text-white transition-colors"
+              >
+                Mapa do Site
+              </a>
             </div>
           </div>
         </div>
