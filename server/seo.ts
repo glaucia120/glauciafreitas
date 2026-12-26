@@ -573,16 +573,41 @@ export function resolveRouteSeo(
   if (pathname === '/mapa-do-site') {
     const sitemapTitle = 'Mapa do Site | Livros, Artigos e Categorias — Glaucia Freitas';
     const sitemapDescription =
-      'Encontre todas as páginas, livros, artigos e categorias de Glaucia Freitas em um só lugar. Explore os conteúdos sobre bem-estar, saúde emocional e desenvolvimento pessoal.';
+      'Encontre todas as páginas, livros, artigos e categorias de Glaucia Freitas em um só lugar. Explore conteúdos sobre bem-estar, saúde emocional e desenvolvimento pessoal.';
     const sitemapKeywords =
-      'mapa do site Glaucia Freitas, mapa do site, artigos de Glaucia Freitas, livros de Glaucia Freitas, categorias de artigos, conteúdos sobre bem-estar, artigos sobre desenvolvimento pessoal';
+      'mapa do site Glaucia Freitas, livros de Glaucia Freitas, artigos sobre bem-estar, artigos sobre saúde emocional, artigos sobre autoconhecimento, emagrecimento consciente, hábitos saudáveis, desenvolvimento pessoal, qualidade de vida';
     const pageUrl = `${base}/mapa-do-site`;
 
     const mainPages = [
-      { label: 'Início', path: '/' },
-      { label: 'Sobre Glaucia Freitas', path: '/sobre-glaucia-freitas' },
-      { label: 'Livros', path: '/livros' },
-      { label: 'Artigos e reflexões', path: '/artigos' },
+      {
+        label: 'Início',
+        path: '/',
+        description:
+          'Conheça o universo de Glaucia Freitas e descubra livros e conteúdos sobre bem-estar e desenvolvimento pessoal.',
+      },
+      {
+        label: 'Sobre Glaucia Freitas',
+        path: '/sobre-glaucia-freitas',
+        description:
+          'Conheça a autora, sua trajetória, sua proposta editorial e os temas que orientam seu trabalho.',
+      },
+      {
+        label: 'Livros',
+        path: '/livros',
+        description:
+          'Conheça as obras de Glaucia Freitas sobre emagrecimento consciente, saúde emocional e bem-estar integrativo.',
+      },
+      {
+        label: 'Artigos e reflexões',
+        path: '/artigos',
+        description:
+          'Explore conteúdos informativos sobre hábitos saudáveis, equilíbrio emocional, qualidade de vida e autoconhecimento.',
+      },
+    ];
+    const institutionalPages = [
+      { label: 'Contato', path: '/contato' },
+      { label: 'Política de privacidade', path: '/politica-de-privacidade' },
+      { label: 'Termos de uso', path: '/termos-de-uso' },
     ];
     const orderedCategories = [...store.categories].sort(
       (a, b) => a.display_order - b.display_order
@@ -598,36 +623,122 @@ export function resolveRouteSeo(
       .filter((b) => b.status === 'published')
       .sort((a, b) => a.display_order - b.display_order);
 
-    const allItems = [
-      ...mainPages.map((p) => ({ name: p.label, url: `${base}${p.path}` })),
-      ...orderedCategories.map((c) => ({
-        name: c.name,
-        url: `${base}/categorias/${encodeURIComponent(c.slug)}`,
-      })),
-      ...publishedArticles.map((a) => ({
-        name: a.title,
-        url: `${base}/artigos/${encodeURIComponent(a.slug)}`,
-      })),
-      ...publishedBooks.map((b) => ({
-        name: b.title,
-        url: `${base}/livros/${encodeURIComponent(b.slug)}`,
-      })),
+    const groupedArticlesHtml = orderedCategories
+      .map((cat) => {
+        const catArts = publishedArticles.filter((a) => a.category_id === cat.id);
+        const itemsHtml =
+          catArts.length > 0
+            ? catArts
+                .map(
+                  (a) =>
+                    `<article><h4><a href="${escapeAttr(`/artigos/${encodeURIComponent(a.slug)}`)}">${escapeAttr(a.title)}</a></h4><p>${escapeAttr(a.excerpt)}</p></article>`
+                )
+                .join('')
+            : '<p>Nenhum artigo publicado nesta categoria no momento.</p>';
+        return `<div><h3><a href="${escapeAttr(`/categorias/${encodeURIComponent(cat.slug)}`)}">${escapeAttr(cat.name)}</a></h3>${itemsHtml}</div>`;
+      })
+      .join('');
+
+    const htmlSitemapRoot = `<main><section><nav aria-label="Caminho de navegação"><a href="/">Início</a> / <span>Mapa do Site</span></nav><h1>Mapa do Site: Livros, Artigos e Categorias</h1><p>Explore o universo de Glaucia Freitas e encontre livros, artigos e conteúdos sobre bem-estar, saúde emocional, hábitos saudáveis e desenvolvimento pessoal. Navegue pelas categorias, descubra novas perspectivas e encontre os assuntos que mais despertam seu interesse.</p></section><section><h2>O que você gostaria de encontrar?</h2><p>Pesquise por um assunto, livro ou artigo e encontre rapidamente o conteúdo que procura.</p></section><section><h2>Explore o site</h2><ul>${mainPages
+      .map(
+        (p) =>
+          `<li><a href="${escapeAttr(p.path)}">${escapeAttr(p.label)}</a> — ${escapeAttr(p.description)}</li>`
+      )
+      .join('')}</ul></section><section><h2>Explore os conteúdos por categoria</h2><p>Os conteúdos estão organizados em categorias para facilitar a descoberta de assuntos relacionados aos seus interesses e às diferentes dimensões do bem-estar.</p><ul>${orderedCategories
+      .map(
+        (c) =>
+          `<li><a href="${escapeAttr(`/categorias/${encodeURIComponent(c.slug)}`)}">${escapeAttr(c.name)}</a></li>`
+      )
+      .join('')}</ul></section><section><h2>Artigos e reflexões</h2><p>Descubra artigos sobre saúde emocional, emagrecimento consciente, hábitos saudáveis, bem-estar e autoconhecimento. Cada publicação apresenta informações e reflexões para ampliar perspectivas e incentivar escolhas mais conscientes no dia a dia.</p>${groupedArticlesHtml}<a href="/artigos">Ver todos os artigos</a></section><section><h2>Livros de Glaucia Freitas</h2><p>Conheça livros que abordam diferentes dimensões do cuidado pessoal, reunindo reflexões e ferramentas sobre emagrecimento consciente, saúde emocional e bem-estar integrativo.</p><ul>${publishedBooks
+      .map(
+        (b) =>
+          `<li><a href="${escapeAttr(`/livros/${encodeURIComponent(b.slug)}`)}">${escapeAttr(b.title)}</a></li>`
+      )
+      .join('')}</ul><a href="/livros">Conheça todos os livros</a></section><section><h2>Outras informações</h2><ul>${institutionalPages
+      .map((p) => `<li><a href="${escapeAttr(p.path)}">${escapeAttr(p.label)}</a></li>`)
+      .join('')}</ul></section></main>`;
+
+    const jsonLd: Array<Record<string, unknown>> = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Mapa do Site: Livros, Artigos e Categorias',
+        description: sitemapDescription,
+        url: pageUrl,
+        inLanguage: 'pt-BR',
+        author: {
+          '@type': 'Person',
+          name: 'Glaucia Freitas',
+          url: `${base}/sobre-glaucia-freitas`,
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Páginas principais',
+        url: pageUrl,
+        numberOfItems: mainPages.length,
+        itemListElement: mainPages.map((p, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: p.label,
+          url: `${base}${p.path}`,
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Categorias',
+        url: pageUrl,
+        numberOfItems: orderedCategories.length,
+        itemListElement: orderedCategories.map((c, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: c.name,
+          url: `${base}/categorias/${encodeURIComponent(c.slug)}`,
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
+          { '@type': 'ListItem', position: 2, name: 'Mapa do Site', item: pageUrl },
+        ],
+      },
     ];
 
-    const listHtml = (items: Array<{ label: string; href: string }>) =>
-      `<ul>${items
-        .map((i) => `<li><a href="${escapeAttr(i.href)}">${escapeAttr(i.label)}</a></li>`)
-        .join('')}</ul>`;
+    if (publishedArticles.length > 0) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Artigos e reflexões',
+        url: pageUrl,
+        numberOfItems: publishedArticles.length,
+        itemListElement: publishedArticles.map((a, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: a.title,
+          url: `${base}/artigos/${encodeURIComponent(a.slug)}`,
+        })),
+      });
+    }
 
-    const htmlSitemapRoot = `<main><section><h1>Mapa do Site</h1><p>Encontre facilmente os livros, artigos e conteúdos publicados por Glaucia Freitas. Este mapa reúne as principais páginas do site e organiza os conteúdos por categorias, facilitando a navegação e a descoberta de novos assuntos.</p></section><section><h2>Páginas principais</h2>${listHtml(
-      mainPages.map((p) => ({ label: p.label, href: p.path }))
-    )}</section><section><h2>Categorias</h2>${listHtml(
-      orderedCategories.map((c) => ({ label: c.name, href: `/categorias/${encodeURIComponent(c.slug)}` }))
-    )}</section><section><h2>Artigos publicados</h2>${listHtml(
-      publishedArticles.map((a) => ({ label: a.title, href: `/artigos/${encodeURIComponent(a.slug)}` }))
-    )}</section><section><h2>Livros de Glaucia Freitas</h2>${listHtml(
-      publishedBooks.map((b) => ({ label: b.title, href: `/livros/${encodeURIComponent(b.slug)}` }))
-    )}</section></main>`;
+    if (publishedBooks.length > 0) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Livros de Glaucia Freitas',
+        url: pageUrl,
+        numberOfItems: publishedBooks.length,
+        itemListElement: publishedBooks.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.title,
+          url: `${base}/livros/${encodeURIComponent(b.slug)}`,
+        })),
+      });
+    }
 
     return {
       status: 200,
@@ -642,42 +753,7 @@ export function resolveRouteSeo(
       ogLocale: 'pt_BR',
       ogImage: defaultOg,
       robots: 'index, follow',
-      jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: 'Mapa do Site',
-          description: sitemapDescription,
-          url: pageUrl,
-          inLanguage: 'pt-BR',
-          author: {
-            '@type': 'Person',
-            name: 'Glaucia Freitas',
-            url: `${base}/sobre-glaucia-freitas`,
-          },
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          name: 'Mapa do Site — Glaucia Freitas',
-          url: pageUrl,
-          numberOfItems: allItems.length,
-          itemListElement: allItems.map((item, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            name: item.name,
-            url: item.url,
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
-            { '@type': 'ListItem', position: 2, name: 'Mapa do Site', item: pageUrl },
-          ],
-        },
-      ],
+      jsonLd,
       homeRootHtml: htmlSitemapRoot,
     };
   }
