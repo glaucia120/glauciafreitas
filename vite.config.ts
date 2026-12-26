@@ -19,6 +19,34 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      // Places the extracted CSS stylesheet link BEFORE the module script in
+      // production HTML so the browser downloads and parses styles immediately.
+      {
+        name: 'prioritize-stylesheet-before-script',
+        apply: 'build',
+        transformIndexHtml: {
+          order: 'post',
+          handler(html: string): string {
+            const cssLinks = html.match(/<link\s+rel="stylesheet"[^>]+href="\/assets\/[^"]+"[^>]*>/gi);
+            if (!cssLinks || cssLinks.length === 0) return html;
+            const scriptMatch = html.match(/<script\s+type="module"[^>]+src="\/assets\/[^"]+"[^>]*><\/script>/i);
+            if (!scriptMatch || scriptMatch.index === undefined) return html;
+            const firstCssIndex = html.indexOf(cssLinks[0]);
+            if (firstCssIndex < scriptMatch.index) return html;
+            let updated = html;
+            for (const link of cssLinks) {
+              updated = updated.replace(link, '');
+            }
+            const nextScriptIdx = updated.indexOf(scriptMatch[0]);
+            if (nextScriptIdx === -1) return html;
+            return (
+              updated.slice(0, nextScriptIdx) +
+              `${cssLinks.join('\n    ')}\n    ` +
+              updated.slice(nextScriptIdx)
+            );
+          },
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

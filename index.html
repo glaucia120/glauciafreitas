@@ -68,6 +68,148 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap"
       rel="stylesheet"
     />
+    <style>
+      html, body {
+        margin: 0;
+        background-color: #FFF9EF;
+        color: #303033;
+        font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-align: left;
+      }
+      .gf-ssr {
+        background-color: #FFF9EF;
+        color: #303033;
+        min-height: 100vh;
+      }
+      .gf-ssr section {
+        padding: 3.5rem 1.25rem;
+        border-bottom: 1px solid #E0CCE3;
+        background-color: #FFFFFF;
+      }
+      .gf-ssr section:first-child {
+        background-color: #F0E2F1;
+        padding: 4rem 1.25rem;
+      }
+      .gf-ssr section:nth-child(even) {
+        background-color: #FFF9EF;
+      }
+      .gf-ssr section > * {
+        max-width: 1120px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .gf-ssr h1, .gf-ssr h2, .gf-ssr h3, .gf-ssr h4 {
+        font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+        color: #54205F;
+        font-weight: 500;
+        line-height: 1.2;
+        margin-top: 0;
+      }
+      .gf-ssr h1 {
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        margin-bottom: 1rem;
+      }
+      .gf-ssr h2 {
+        font-size: clamp(1.45rem, 2.5vw, 2rem);
+        margin-bottom: 0.85rem;
+      }
+      .gf-ssr h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+      }
+      .gf-ssr h4 {
+        font-size: 1.15rem;
+        margin-bottom: 0.4rem;
+      }
+      .gf-ssr p {
+        line-height: 1.72;
+        max-width: 68ch;
+        margin-top: 0;
+        margin-bottom: 1rem;
+      }
+      .gf-ssr nav {
+        font-size: 0.75rem;
+        color: #5E5C63;
+        margin-bottom: 1.25rem;
+      }
+      .gf-ssr a {
+        color: #54205F;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: #78A928;
+      }
+      .gf-ssr ul {
+        list-style: none;
+        padding-left: 0;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+      }
+      .gf-ssr li {
+        margin-bottom: 0.65rem;
+        line-height: 1.6;
+      }
+      .gf-ssr article {
+        background-color: #FFFFFF;
+        border: 1px solid #E0CCE3;
+        border-radius: 4px;
+        padding: 1.25rem;
+        margin-top: 1rem;
+      }
+      .gf-ssr img {
+        display: block;
+        max-width: 100%;
+        width: 100%;
+        max-height: 260px;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-bottom: 0.85rem;
+      }
+      .gf-ssr-code {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(3.5rem, 9vw, 6rem);
+        line-height: 1;
+        color: #54205F;
+        margin-bottom: 0.75rem;
+      }
+      .gf-ssr-center {
+        text-align: center;
+      }
+      .gf-ssr-center p,
+      .gf-ssr-center h1,
+      .gf-ssr-center h2 {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+      .gf-ssr-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+      .gf-ssr-btn {
+        display: inline-block;
+        padding: 0.7rem 1.35rem;
+        border-radius: 4px;
+        background-color: #54205F;
+        color: #FFFFFF;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .gf-ssr-btn-alt {
+        display: inline-block;
+        padding: 0.7rem 1.35rem;
+        border-radius: 4px;
+        border: 1px solid #78A928;
+        background-color: #FFFFFF;
+        color: #557A19;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+    </style>
   </head>
   <body class="bg-[#FFF9EF] text-[#303033] antialiased">
     <div id="root"></div>
