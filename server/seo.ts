@@ -25,6 +25,7 @@ export interface RouteSeoMeta {
   jsonLd: Array<Record<string, unknown>>;
   homeFeaturedPayload?: HomeArticleCardPayload[];
   homeRootHtml?: string;
+  preloadImages?: string[];
 }
 
 export interface ResolveRouteSeoOptions {
@@ -137,6 +138,7 @@ export function resolveRouteSeo(
       jsonLd,
       homeFeaturedPayload,
       homeRootHtml,
+      preloadImages: ['/src/assets/images/hero_mountains_nature_1798147553005.jpg'],
     };
   }
 
@@ -913,6 +915,16 @@ export function injectSeoIntoHtml(html: string, meta: RouteSeoMeta): string {
     extraTags.push(
       `<script id="gf-home-articles" type="application/json">${safeHomeJson}</script>`
     );
+  }
+
+  if (meta.preloadImages && meta.preloadImages.length > 0) {
+    for (const imgHref of meta.preloadImages) {
+      if (imgHref && !output.includes(`href="${escapeAttr(imgHref)}"`)) {
+        extraTags.push(
+          `<link rel="preload" as="image" href="${escapeAttr(imgHref)}" fetchpriority="high" />`
+        );
+      }
+    }
   }
 
   if (extraTags.length > 0) {

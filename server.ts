@@ -1067,7 +1067,22 @@ async function startServer() {
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
     const templatePath = path.resolve(distDir, 'index.html');
-    app.use(express.static(distDir, { index: false }));
+    app.use(
+      express.static(distDir, {
+        index: false,
+        setHeaders: (res, filePath) => {
+          const normalized = filePath.replace(/\\/g, '/');
+          if (
+            normalized.includes('/assets/') ||
+            normalized.includes('/src/assets/images/')
+          ) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (normalized.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+          }
+        },
+      })
+    );
     app.get('*', (req: Request, res: Response) => {
       if (req.path.startsWith('/api/')) {
         res.status(404).json({ error: 'Rota não encontrada.' });
@@ -1082,7 +1097,11 @@ async function startServer() {
         isHome ? { homeFeaturedArticles: pickNextHomeArticles(store) } : undefined
       );
       const html = injectSeoIntoHtml(template, seo);
-      res.status(seo.status).type('text/html').send(html);
+      res
+        .status(seo.status)
+        .setHeader('Cache-Control', 'public, max-age=0, must-revalidate')
+        .type('text/html')
+        .send(html);
     });
   }
 

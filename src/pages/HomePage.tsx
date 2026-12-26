@@ -129,6 +129,10 @@ export function HomePage({
           src={HERO_IMAGE}
           alt="Paisagem serena de montanhas e vegetação sob a luz suave da manhã"
           loading="eager"
+          fetchPriority="high"
+          decoding="sync"
+          width={1376}
+          height={768}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
@@ -427,6 +431,9 @@ export function HomePage({
                       src={categoryImage}
                       alt={cat.name}
                       fallbackLabel={cat.name}
+                      decoding="async"
+                      width={1200}
+                      height={896}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
@@ -501,6 +508,7 @@ export function HomePage({
                       src={article.featured_image_url}
                       alt={article.featured_image_alt || article.title}
                       fallbackLabel={article.title}
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </a>

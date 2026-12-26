@@ -198,9 +198,35 @@ export default defineConfig(() => {
             const routeSeo = resolveRouteSeo(route, store);
             fs.writeFileSync(targetFile, injectSeoIntoHtml(template, routeSeo), 'utf8');
           }
+
+          // Preload the home hero LCP image only on dist/index.html (never on 404/secondary routes)
+          const heroPreloadTag =
+            '<link rel="preload" as="image" href="/src/assets/images/hero_mountains_nature_1798147553005.jpg" fetchpriority="high" />';
+          if (!template.includes(heroPreloadTag)) {
+            fs.writeFileSync(
+              indexPath,
+              template.replace('</head>', `    ${heroPreloadTag}\n  </head>`),
+              'utf8'
+            );
+          }
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            if (
+              id.includes('node_modules/react/') ||
+              id.includes('node_modules/react-dom/') ||
+              id.includes('node_modules/scheduler/')
+            ) {
+              return 'react-vendor';
+            }
+          },
+        },
+      },
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {

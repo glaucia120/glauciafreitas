@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import type { HomeArticleCardPayload } from '../shared/homeArticles.ts';
 import {
   getArticleComboKey,
@@ -12,19 +12,47 @@ import { INITIAL_ARTICLES } from './data/articles.ts';
 import { INITIAL_BOOKS } from './data/books.ts';
 import { INITIAL_CATEGORIES } from './data/categories.ts';
 import { INITIAL_SITE_SETTINGS } from './data/site.ts';
-import { AboutPage } from './pages/AboutPage.tsx';
-import { AdminPage } from './pages/AdminPage.tsx';
-import { ArticleDetailPage } from './pages/ArticleDetailPage.tsx';
-import { ArticlesPage } from './pages/ArticlesPage.tsx';
-import { BookDetailPage } from './pages/BookDetailPage.tsx';
-import { BooksPage } from './pages/BooksPage.tsx';
-import { CategoriesPage } from './pages/CategoriesPage.tsx';
-import { CategoryDetailPage } from './pages/CategoryDetailPage.tsx';
-import { ContactPage } from './pages/ContactPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
-import { PrivacyPage, TermsPage } from './pages/LegalPages.tsx';
-import { NotFoundPage } from './pages/NotFoundPage.tsx';
-import { SitemapPage } from './pages/SitemapPage.tsx';
+
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage.tsx').then((m) => ({ default: m.AboutPage }))
+);
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage.tsx').then((m) => ({ default: m.AdminPage }))
+);
+const ArticleDetailPage = lazy(() =>
+  import('./pages/ArticleDetailPage.tsx').then((m) => ({ default: m.ArticleDetailPage }))
+);
+const ArticlesPage = lazy(() =>
+  import('./pages/ArticlesPage.tsx').then((m) => ({ default: m.ArticlesPage }))
+);
+const BookDetailPage = lazy(() =>
+  import('./pages/BookDetailPage.tsx').then((m) => ({ default: m.BookDetailPage }))
+);
+const BooksPage = lazy(() =>
+  import('./pages/BooksPage.tsx').then((m) => ({ default: m.BooksPage }))
+);
+const CategoriesPage = lazy(() =>
+  import('./pages/CategoriesPage.tsx').then((m) => ({ default: m.CategoriesPage }))
+);
+const CategoryDetailPage = lazy(() =>
+  import('./pages/CategoryDetailPage.tsx').then((m) => ({ default: m.CategoryDetailPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage.tsx').then((m) => ({ default: m.ContactPage }))
+);
+const PrivacyPage = lazy(() =>
+  import('./pages/LegalPages.tsx').then((m) => ({ default: m.PrivacyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/LegalPages.tsx').then((m) => ({ default: m.TermsPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage.tsx').then((m) => ({ default: m.NotFoundPage }))
+);
+const SitemapPage = lazy(() =>
+  import('./pages/SitemapPage.tsx').then((m) => ({ default: m.SitemapPage }))
+);
 
 const HOME_ARTICLES_HISTORY_KEY = 'gf_home_articles_last_ids';
 
@@ -198,7 +226,11 @@ export default function App() {
 
   // Protected admin shell renders without public header/footer
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-    return <AdminPage onNavigate={navigate} onSiteDataChanged={() => void loadSite(true)} />;
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#FFF9EF]" aria-hidden="true" />}>
+        <AdminPage onNavigate={navigate} onSiteDataChanged={() => void loadSite(true)} />
+      </Suspense>
+    );
   }
 
   let pageContent: React.ReactNode;
@@ -279,7 +311,9 @@ export default function App() {
       settings={settings}
       books={books}
     >
-      {pageContent}
+      <Suspense fallback={<div className="min-h-[60vh] bg-[#FFF9EF]" aria-hidden="true" />}>
+        {pageContent}
+      </Suspense>
     </Layout>
   );
 }
