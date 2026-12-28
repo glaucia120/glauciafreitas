@@ -49,6 +49,10 @@ const KNOWN_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> 
     width: 1200,
     height: 896,
   },
+  '/src/assets/images/article_higiene_sono_1798460909055.jpg': {
+    width: 1200,
+    height: 896,
+  },
 };
 
 const MAX_ARTICLES_PER_GROUP = 6;
