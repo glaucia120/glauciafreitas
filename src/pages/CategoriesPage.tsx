@@ -53,6 +53,10 @@ const KNOWN_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> 
     width: 1200,
     height: 896,
   },
+  '/src/assets/images/article_talentos_clean_1798461302006.jpg': {
+    width: 1200,
+    height: 896,
+  },
 };
 
 const MAX_ARTICLES_PER_GROUP = 6;
