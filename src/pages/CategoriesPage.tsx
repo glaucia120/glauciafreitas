@@ -45,6 +45,10 @@ const KNOWN_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> 
     height: 896,
   },
   '/src/assets/images/article_prato_equilibrado_1798317088189.jpg': { width: 1376, height: 768 },
+  '/src/assets/images/article_pensamentos_negativos_1798460502136.jpg': {
+    width: 1200,
+    height: 896,
+  },
 };
 
 const MAX_ARTICLES_PER_GROUP = 6;
