@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   BookOpen,
+  Database,
   Eye,
   FileText,
   LogOut,
@@ -26,6 +27,7 @@ import {
   type DashboardStats,
   type SiteSettings,
 } from '../../shared/types.ts';
+import { EditorialRegistrySection } from '../components/admin/EditorialRegistrySection.tsx';
 import { BookCover } from '../components/BookCover.tsx';
 import { BrandLogo } from '../components/BrandLogo.tsx';
 import { RichTextEditor } from '../components/RichTextEditor.tsx';
@@ -37,7 +39,7 @@ interface AdminPageProps {
   onSiteDataChanged: () => void;
 }
 
-type AdminTab = 'dashboard' | 'articles' | 'books' | 'messages' | 'settings';
+type AdminTab = 'dashboard' | 'registry' | 'articles' | 'books' | 'messages' | 'settings';
 
 const STATUS_LABELS: Record<ArticleStatus, string> = {
   published: 'Publicado',
@@ -86,7 +88,8 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
     loading: boolean;
     needsSetup: boolean;
     envPasscodeActive: boolean;
-  }>({ loading: true, needsSetup: false, envPasscodeActive: false });
+    staticMode: boolean;
+  }>({ loading: true, needsSetup: false, envPasscodeActive: false, staticMode: false });
 
   // Auth form states
   const [authName, setAuthName] = useState('Glaucia Freitas');
@@ -137,10 +140,16 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
           loading: false,
           needsSetup: res.needsSetup,
           envPasscodeActive: res.envPasscodeActive,
+          staticMode: false,
         });
       })
       .catch(() => {
-        setAuthStatus({ loading: false, needsSetup: false, envPasscodeActive: false });
+        setAuthStatus({
+          loading: false,
+          needsSetup: false,
+          envPasscodeActive: false,
+          staticMode: true,
+        });
       });
   }, []);
 
@@ -407,7 +416,53 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
     }
   };
 
-  // Unauthenticated gate
+  // Static hosting (e.g., Vercel SPA without Express backend): honest read-only consultation
+  if (!authStatus.loading && authStatus.staticMode) {
+    return (
+      <div className="min-h-screen bg-[#FFF9EF] text-[#303033] flex flex-col">
+        <header className="sticky top-0 z-30 bg-[#3B1543] text-[#FFF9EF] border-b-2 border-[#78A928]">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-6 min-w-0">
+              <span className="font-serif text-lg font-medium whitespace-nowrap shrink-0">
+                Painel editorial
+              </span>
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/');
+                }}
+                className="text-xs text-[#F0E2F1] hover:text-[#FFFFFF] whitespace-nowrap shrink-0"
+              >
+                Voltar ao site
+              </a>
+            </div>
+            <span className="text-xs text-[#F0E2F1] whitespace-nowrap shrink-0">
+              Modo somente leitura
+            </span>
+          </div>
+        </header>
+
+        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 py-8 flex-1 space-y-6">
+          <div className="bg-white border border-[#E0CCE3] rounded-[6px] p-5 text-sm text-[#303033] leading-relaxed">
+            <p className="font-medium text-[#54205F]">
+              Ambiente estático sem servidor de gravação
+            </p>
+            <p className="mt-1 text-xs sm:text-sm text-[#5E5C63]">
+              Nesta hospedagem estática, criação, edição e exclusão de artigos e livros, envio
+              de imagens e caixa de mensagens estão desativados porque não há banco de dados
+              ou backend ativo em produção. O <strong>Registro Editorial</strong> abaixo exibe
+              apenas metadados públicos versionados no GitHub em modo de consulta.
+            </p>
+          </div>
+
+          <EditorialRegistrySection mode="static" />
+        </div>
+      </div>
+    );
+  }
+
+  // Unauthenticated gate (local Express server mode)
   if (!token || !user) {
     return (
       <div className="min-h-screen bg-[#FFF9EF] flex flex-col items-center justify-center px-5 py-16">
@@ -573,6 +628,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
           {(
             [
               { id: 'dashboard', label: 'Resumo', icon: BookOpen },
+              { id: 'registry', label: 'Registro Editorial', icon: Database },
               { id: 'articles', label: 'Artigos', icon: FileText },
               { id: 'books', label: 'Livros', icon: BookOpen },
               {
@@ -656,6 +712,11 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
               </button>
             </div>
           </div>
+        )}
+
+        {/* EDITORIAL REGISTRY TAB */}
+        {tab === 'registry' && (
+          <EditorialRegistrySection mode="api" token={token} onNotify={showToast} />
         )}
 
         {/* ARTICLES TAB */}

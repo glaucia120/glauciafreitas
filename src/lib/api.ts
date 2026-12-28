@@ -1,4 +1,9 @@
 import type {
+  EditorialContent,
+  EditorialRegistrySummary,
+  EditorialSyncReport,
+} from '../../shared/editorialRegistry.ts';
+import type {
   AdminUser,
   Article,
   Book,
@@ -357,4 +362,38 @@ export const api = {
       headers: authHeaders(token),
       body: JSON.stringify({ dataUrl }),
     }).then((r) => parseResponse<{ url: string }>(r)),
+
+  // Editorial Registry (Phase 1 — Read-only index versioned in GitHub)
+  getEditorialRegistry: (
+    token: string,
+    params?: { type?: string; categoryId?: string; status?: string; search?: string }
+  ) => {
+    const q = new URLSearchParams();
+    if (params?.type) q.set('type', params.type);
+    if (params?.categoryId) q.set('categoryId', params.categoryId);
+    if (params?.status) q.set('status', params.status);
+    if (params?.search) q.set('search', params.search);
+    const qs = q.toString();
+    return fetch(`/api/admin/editorial-registry${qs ? `?${qs}` : ''}`, {
+      headers: authHeaders(token),
+    }).then((r) =>
+      parseResponse<{
+        schemaVersion: number;
+        sourceFile: string;
+        items: EditorialContent[];
+        summary: EditorialRegistrySummary;
+        lastSyncReport: EditorialSyncReport | null;
+        validation: {
+          valid: boolean;
+          errors: string[];
+          warnings: string[];
+        };
+        categories: Category[];
+      }>(r)
+    );
+  },
+  getEditorialRegistryItem: (token: string, id: string) =>
+    fetch(`/api/admin/editorial-registry/${encodeURIComponent(id)}`, {
+      headers: authHeaders(token),
+    }).then((r) => parseResponse<{ item: EditorialContent }>(r)),
 };

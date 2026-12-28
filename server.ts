@@ -35,8 +35,19 @@ import {
   resolveThirdSlotPreference,
   selectHomeFeaturedArticles,
 } from './shared/homeArticles.ts';
+import {
+  computeEditorialRegistrySummary,
+  filterEditorialRegistryItems,
+  normalizeComparableUrl,
+  type EditorialContentType,
+} from './shared/editorialRegistry.ts';
 import { injectSeoIntoHtml, resolveRouteSeo } from './server/seo.ts';
-import { isArticlePubliclyVisible, loadStore, saveStore } from './server/store.ts';
+import {
+  isArticlePubliclyVisible,
+  loadStore,
+  readVersionedEditorialRegistry,
+  saveStore,
+} from './server/store.ts';
 
 dotenv.config();
 
@@ -1026,6 +1037,149 @@ app.post('/api/admin/upload', requireAdmin, (req: AuthedRequest, res: Response) 
   fs.writeFileSync(targetPath, buffer);
   res.status(201).json({ url: `/uploads/${filename}` });
 });
+
+// ========================
+// EDITORIAL REGISTRY (Phase 1 — Protected)
+// ========================
+const VALID_EDITORIAL_TYPES: readonly EditorialContentType[] = [
+  'page',
+  'category',
+  'article',
+  'book',
+];
+
+app.get('/api/admin/editorial-registry', requireAdmin, (req: AuthedRequest, res: Response) => {
+  const store = loadStore();
+  const { state, validation, sourceFile } = readVersionedEditorialRegistry(store);
+  const filtered = filterEditorialRegistryItems(state.items, {
+    type: cleanText(req.query.type, 30),
+    categoryId: cleanText(req.query.categoryId, 80),
+    status: cleanText(req.query.status, 30),
+    search: cleanText(req.query.search, 160),
+  });
+  const summary = computeEditorialRegistrySummary(state);
+
+  res.json({
+    schemaVersion: state.schemaVersion ?? 1,
+    sourceFile,
+    items: filtered,
+    summary,
+    lastSyncReport: state.lastSyncReport,
+    validation: {
+      valid: validation.valid,
+      errors: validation.errors,
+      warnings: validation.warnings,
+    },
+    categories: store.categories,
+  });
+});
+
+app.get(
+  '/api/admin/editorial-registry/by-type/:type',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const rawType = cleanText(req.params.type, 30);
+    if (!VALID_EDITORIAL_TYPES.includes(rawType as EditorialContentType)) {
+      res.status(400).json({ error: 'Tipo de conteúdo inválido.' });
+      return;
+    }
+    const store = loadStore();
+    const { state } = readVersionedEditorialRegistry(store);
+    const items = state.items.filter((item) => item.type === rawType);
+    res.json({ type: rawType, items });
+  }
+);
+
+app.get(
+  '/api/admin/editorial-registry/by-category/:categoryId',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const categoryId = cleanText(req.params.categoryId, 80);
+    if (!categoryId) {
+      res.status(400).json({ error: 'Identificador de categoria inválido.' });
+      return;
+    }
+    const store = loadStore();
+    const category = store.categories.find((c) => c.id === categoryId) || null;
+    if (!category) {
+      res.status(404).json({ error: 'Categoria não encontrada.' });
+      return;
+    }
+    const { state } = readVersionedEditorialRegistry(store);
+    const items = state.items.filter((item) => item.categoryId === categoryId);
+    res.json({ category, items });
+  }
+);
+
+app.get(
+  '/api/admin/editorial-registry/by-url',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const rawUrl = cleanText(req.query.url, 500);
+    if (!rawUrl) {
+      res.status(400).json({ error: 'Informe o parâmetro url.' });
+      return;
+    }
+    const target = normalizeComparableUrl(rawUrl);
+    const store = loadStore();
+    const { state } = readVersionedEditorialRegistry(store);
+    const item = state.items.find(
+      (entry) => normalizeComparableUrl(entry.canonicalUrl) === target
+    );
+    if (!item) {
+      res.status(404).json({ error: 'Conteúdo não encontrado para a URL informada.' });
+      return;
+    }
+    res.json({ item });
+  }
+);
+
+app.get(
+  '/api/admin/editorial-registry/sync/report',
+  requireAdmin,
+  (_req: AuthedRequest, res: Response) => {
+    const store = loadStore();
+    const { state, validation, sourceFile } = readVersionedEditorialRegistry(store);
+    res.json({
+      schemaVersion: state.schemaVersion ?? 1,
+      sourceFile,
+      lastSyncedAt: state.lastSyncedAt,
+      report: state.lastSyncReport,
+      validation: {
+        valid: validation.valid,
+        errors: validation.errors,
+        warnings: validation.warnings,
+      },
+    });
+  }
+);
+
+app.post(
+  '/api/admin/editorial-registry/sync',
+  requireAdmin,
+  (_req: AuthedRequest, res: Response) => {
+    res.status(409).json({
+      error:
+        'A sincronização do Registro Editorial não grava arquivos pelo navegador. Execute "npm run registry:sync" localmente, revise o diff e faça commit no GitHub.',
+    });
+  }
+);
+
+app.get(
+  '/api/admin/editorial-registry/:id',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const id = cleanText(req.params.id, 120);
+    const store = loadStore();
+    const { state } = readVersionedEditorialRegistry(store);
+    const item = state.items.find((entry) => entry.id === id);
+    if (!item) {
+      res.status(404).json({ error: 'Registro editorial não encontrado.' });
+      return;
+    }
+    res.json({ item });
+  }
+);
 
 async function startServer() {
   if (!isProduction) {

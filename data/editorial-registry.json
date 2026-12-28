@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "page-artigos",
+      "type": "page",
+      "pageRole": "main",
+      "eligibleForInternalLinking": true,
+      "title": "Artigos",
+      "slug": "artigos",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/artigos",
+      "status": "published",
+      "topics": [
+        "Artigos"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "page-categorias",
+      "type": "page",
+      "pageRole": "secondary",
+      "eligibleForInternalLinking": true,
+      "title": "Categorias",
+      "slug": "categorias",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/categorias",
+      "status": "published",
+      "topics": [
+        "Categorias"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "page-contato",
+      "type": "page",
+      "pageRole": "secondary",
+      "eligibleForInternalLinking": true,
+      "title": "Contato",
+      "slug": "contato",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/contato",
+      "status": "published",
+      "topics": [
+        "Contato"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "page-home",
+      "type": "page",
+      "pageRole": "main",
+      "eligibleForInternalLinking": true,
+      "title": "Início",
+      "slug": "home",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/",
+      "status": "published",
+      "topics": [],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "page-livros",
+      "type": "page",
+      "pageRole": "main",
+      "eligibleForInternalLinking": true,
+      "title": "Livros",
+      "slug": "livros",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/livros",
+      "status": "published",
+      "topics": [
+        "Livros"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "page-mapa-do-site",
+      "type": "page",
+      "pageRole": "secondary",
+      "eligibleForInternalLinking": true,
+      "title": "Mapa do Site",
+      "slug": "mapa-do-site",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/mapa-do-site",
+      "status": "published",
+      "topics": [
+        "Mapa do Site"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "page-politica-de-privacidade",
+      "type": "page",
+      "pageRole": "legal",
+      "eligibleForInternalLinking": false,
+      "title": "Política de Privacidade",
+      "slug": "politica-de-privacidade",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/politica-de-privacidade",
+      "status": "published",
+      "topics": [
+        "Legal"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "page-sobre",
+      "type": "page",
+      "pageRole": "main",
+      "eligibleForInternalLinking": true,
+      "title": "Sobre Glaucia Freitas",
+      "slug": "sobre-glaucia-freitas",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/sobre-glaucia-freitas",
+      "status": "published",
+      "topics": [
+        "Sobre a autora"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "page-termos-de-uso",
+      "type": "page",
+      "pageRole": "legal",
+      "eligibleForInternalLinking": false,
+      "title": "Termos de Uso",
+      "slug": "termos-de-uso",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/termos-de-uso",
+      "status": "published",
+      "topics": [
+        "Legal"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "cat-ansiedade",
+      "type": "category",
+      "title": "Ansiedade e Saúde Emocional",
+      "slug": "ansiedade-e-saude-emocional",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/categorias/ansiedade-e-saude-emocional",
+      "status": "published",
+      "topics": [
+        "Ansiedade e Saúde Emocional"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "cat-autoconhecimento",
+      "type": "category",
+      "title": "Autoconhecimento e Desenvolvimento Pessoal",
+      "slug": "autoconhecimento-e-desenvolvimento-pessoal",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/categorias/autoconhecimento-e-desenvolvimento-pessoal",
+      "status": "published",
+      "topics": [
+        "Autoconhecimento e Desenvolvimento Pessoal"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "cat-bem-estar",
+      "type": "category",
+      "title": "Bem-Estar e Qualidade de Vida",
+      "slug": "bem-estar-e-qualidade-de-vida",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/categorias/bem-estar-e-qualidade-de-vida",
+      "status": "published",
+      "topics": [
+        "Bem-Estar e Qualidade de Vida"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "cat-emagrecimento",
+      "type": "category",
+      "title": "Emagrecimento e Hábitos Saudáveis",
+      "slug": "emagrecimento-e-habitos-saudaveis",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/categorias/emagrecimento-e-habitos-saudaveis",
+      "status": "published",
+      "topics": [
+        "Emagrecimento e Hábitos Saudáveis"
+      ],
+      "keywords": [],
+      "createdAt": "2026-12-28T13:43:46.820Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "book-ansiedade",
+      "type": "book",
+      "title": "Acalme a Ansiedade",
+      "slug": "acalme-a-ansiedade",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/livros/acalme-a-ansiedade",
+      "status": "published",
+      "topics": [
+        "Saúde emocional",
+        "Ansiedade",
+        "Autoconhecimento",
+        "Tranquilidade interior",
+        "Equilíbrio emocional",
+        "Práticas para o cotidiano"
+      ],
+      "keywords": [
+        "Ansiedade",
+        "Autoconhecimento",
+        "Tranquilidade interior",
+        "Equilíbrio emocional",
+        "Práticas para o cotidiano"
+      ],
+      "publishedAt": "2026-03-10T12:00:00.000Z",
+      "updatedAt": "2026-03-10T12:00:00.000Z",
+      "createdAt": "2026-03-10T12:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "book-bem-estar",
+      "type": "book",
+      "title": "Bem-Estar Integrativo (Visão Holística)",
+      "slug": "bem-estar-integrativo",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/livros/bem-estar-integrativo",
+      "status": "published",
+      "topics": [
+        "Bem-estar integral",
+        "Propósito",
+        "Conexão",
+        "Presença",
+        "Ritmo",
+        "Ambiente",
+        "Autoconhecimento",
+        "Plano de 21 dias de integração"
+      ],
+      "keywords": [
+        "Propósito",
+        "Conexão",
+        "Presença",
+        "Ritmo",
+        "Ambiente",
+        "Autoconhecimento",
+        "Plano de 21 dias de integração"
+      ],
+      "publishedAt": "2026-03-10T12:00:00.000Z",
+      "updatedAt": "2026-12-26T20:46:18.000Z",
+      "createdAt": "2026-03-10T12:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "book-emagreca",
+      "type": "book",
+      "title": "Emagreça de uma Vez por Todas",
+      "slug": "emagreca-de-uma-vez-por-todas",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/livros/emagreca-de-uma-vez-por-todas",
+      "status": "published",
+      "topics": [
+        "Emagrecimento consciente",
+        "Hábitos saudáveis",
+        "Relação equilibrada com a alimentação",
+        "Constância",
+        "Qualidade de vida"
+      ],
+      "keywords": [
+        "Emagrecimento consciente",
+        "Hábitos saudáveis",
+        "Relação equilibrada com a alimentação",
+        "Constância",
+        "Qualidade de vida"
+      ],
+      "publishedAt": "2026-03-10T12:00:00.000Z",
+      "updatedAt": "2026-03-10T12:00:00.000Z",
+      "createdAt": "2026-03-10T12:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "art-talentos-habilidades",
+      "type": "article",
+      "title": "Como Identificar Seus Talentos e Desenvolver Suas Habilidades",
+      "slug": "como-identificar-seus-talentos-e-habilidades",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/artigos/como-identificar-seus-talentos-e-habilidades",
+      "status": "published",
+      "categoryId": "cat-autoconhecimento",
+      "topics": [
+        "Autoconhecimento e Desenvolvimento Pessoal"
+      ],
+      "keywords": [
+        "como identificar seus talentos",
+        "desenvolver habilidades",
+        "talentos naturais",
+        "pontos fortes",
+        "autoconhecimento profissional",
+        "descobrir aptidões",
+        "habilidades pessoais",
+        "desenvolvimento pessoal",
+        "crescimento profissional",
+        "potencial pessoal"
+      ],
+      "publishedAt": "2026-12-28T13:00:00.000Z",
+      "updatedAt": "2026-12-28T13:00:00.000Z",
+      "createdAt": "2026-12-28T13:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "art-higiene-do-sono",
+      "type": "article",
+      "title": "Higiene do Sono: Hábitos que Favorecem uma Noite Mais Reparadora",
+      "slug": "higiene-do-sono-habitos-noite-reparadora",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/artigos/higiene-do-sono-habitos-noite-reparadora",
+      "status": "published",
+      "categoryId": "cat-bem-estar",
+      "topics": [
+        "Bem-Estar e Qualidade de Vida"
+      ],
+      "keywords": [
+        "higiene do sono",
+        "qualidade do sono",
+        "como dormir melhor",
+        "rotina noturna",
+        "sono reparador",
+        "ambiente para dormir",
+        "insônia ocasional",
+        "descanso de qualidade",
+        "ritmo circadiano",
+        "hábitos antes de dormir"
+      ],
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "updatedAt": "2026-12-28T12:00:00.000Z",
+      "createdAt": "2026-12-28T12:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "art-pensamentos-negativos",
+      "type": "article",
+      "title": "Como Identificar Pensamentos Negativos que Afetam o Bem-Estar",
+      "slug": "como-identificar-pensamentos-negativos",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/artigos/como-identificar-pensamentos-negativos",
+      "status": "published",
+      "categoryId": "cat-ansiedade",
+      "topics": [
+        "Ansiedade e Saúde Emocional"
+      ],
+      "keywords": [
+        "pensamentos negativos",
+        "pensamentos automáticos",
+        "como lidar com pensamentos negativos",
+        "padrões de pensamento",
+        "saúde emocional",
+        "bem-estar emocional",
+        "pensamento catastrófico",
+        "autocrítica excessiva",
+        "clareza mental",
+        "cuidado emocional"
+      ],
+      "publishedAt": "2026-12-28T11:00:00.000Z",
+      "updatedAt": "2026-12-28T11:00:00.000Z",
+      "createdAt": "2026-12-28T11:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "art-prato-equilibrado",
+      "type": "article",
+      "title": "Como Montar um Prato Equilibrado em Todas as Refeições",
+      "slug": "como-montar-um-prato-equilibrado",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/artigos/como-montar-um-prato-equilibrado",
+      "status": "published",
+      "categoryId": "cat-emagrecimento",
+      "topics": [
+        "Emagrecimento e Hábitos Saudáveis"
+      ],
+      "keywords": [
+        "como montar um prato equilibrado",
+        "prato equilibrado em todas as refeições",
+        "alimentação equilibrada no dia a dia",
+        "como combinar alimentos no prato",
+        "proporção ideal do prato",
+        "café da manhã equilibrado",
+        "almoço e jantar saudáveis",
+        "refeições que dão saciedade",
+        "alimentação saudável acessível",
+        "hábitos alimentares sustentáveis"
+      ],
+      "publishedAt": "2026-12-26T15:00:00.000Z",
+      "updatedAt": "2026-12-26T15:00:00.000Z",
+      "createdAt": "2026-12-26T15:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "art-autoconhecimento-escolhas",
+      "type": "article",
+      "title": "Como desenvolver o autoconhecimento e fazer escolhas mais alinhadas com quem você é",
+      "slug": "como-desenvolver-autoconhecimento-fazer-escolhas",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/artigos/como-desenvolver-autoconhecimento-fazer-escolhas",
+      "status": "published",
+      "categoryId": "cat-autoconhecimento",
+      "topics": [
+        "Autoconhecimento e Desenvolvimento Pessoal"
+      ],
+      "keywords": [
+        "autoconhecimento",
+        "como desenvolver o autoconhecimento",
+        "desenvolvimento pessoal",
+        "como se conhecer melhor",
+        "valores pessoais",
+        "inteligência emocional",
+        "tomada de decisões",
+        "reconhecer padrões de comportamento",
+        "estabelecer limites pessoais"
+      ],
+      "publishedAt": "2026-12-25T10:00:00.000Z",
+      "updatedAt": "2026-12-25T10:00:00.000Z",
+      "createdAt": "2026-12-25T10:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "art-habitos-constantes",
+      "type": "article",
+      "title": "Como construir hábitos saudáveis sem transformar a rotina em obrigação",
+      "slug": "como-construir-habitos-saudaveis-sem-obrigacao",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/artigos/como-construir-habitos-saudaveis-sem-obrigacao",
+      "status": "published",
+      "categoryId": "cat-emagrecimento",
+      "topics": [
+        "Emagrecimento e Hábitos Saudáveis"
+      ],
+      "keywords": [
+        "hábitos saudáveis",
+        "como construir hábitos saudáveis",
+        "como criar hábitos saudáveis",
+        "rotina saudável",
+        "alimentação equilibrada",
+        "constância nos hábitos",
+        "autocuidado",
+        "qualidade de vida",
+        "hábitos saudáveis sustentáveis"
+      ],
+      "publishedAt": "2026-03-08T10:00:00.000Z",
+      "updatedAt": "2026-12-25T11:39:44.000Z",
+      "createdAt": "2026-03-08T10:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "art-pausas-mente-acelerada",
+      "type": "article",
+      "title": "Pequenas pausas para desacelerar quando a mente não para",
+      "slug": "pequenas-pausas-para-desacelerar-a-mente",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/artigos/pequenas-pausas-para-desacelerar-a-mente",
+      "status": "published",
+      "categoryId": "cat-ansiedade",
+      "topics": [
+        "Ansiedade e Saúde Emocional"
+      ],
+      "keywords": [
+        "pequenas pausas para desacelerar a mente",
+        "ansiedade no cotidiano",
+        "sobrecarga mental",
+        "como acalmar a mente",
+        "atenção plena",
+        "respiração consciente",
+        "estresse diário",
+        "autocuidado emocional",
+        "presença no momento"
+      ],
+      "publishedAt": "2026-02-26T10:00:00.000Z",
+      "updatedAt": "2026-12-25T11:45:48.000Z",
+      "createdAt": "2026-02-26T10:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    },
+    {
+      "id": "art-cinco-pilares-equilibrio",
+      "type": "article",
+      "title": "Os cinco pilares de uma vida mais equilibrada e conectada",
+      "slug": "cinco-pilares-vida-equilibrada",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/artigos/cinco-pilares-vida-equilibrada",
+      "status": "published",
+      "categoryId": "cat-bem-estar",
+      "topics": [
+        "Bem-Estar e Qualidade de Vida"
+      ],
+      "keywords": [
+        "cinco pilares do bem-estar",
+        "vida equilibrada",
+        "qualidade de vida",
+        "bem-estar integral",
+        "propósito de vida",
+        "conexão emocional",
+        "atenção plena",
+        "equilíbrio entre trabalho e descanso",
+        "autocuidado"
+      ],
+      "publishedAt": "2026-02-14T10:00:00.000Z",
+      "updatedAt": "2026-12-25T11:48:23.000Z",
+      "createdAt": "2026-02-14T10:00:00.000Z",
+      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+    }
+  ],
+  "lastSyncedAt": "2026-12-28T13:43:46.820Z",
+  "lastSyncReport": {
+    "syncedAt": "2026-12-28T13:43:46.820Z",
+    "found": 24,
+    "foundByType": {
+      "page": 9,
+      "category": 4,
+      "article": 8,
+      "book": 3
+    },
+    "created": 24,
+    "updated": 0,
+    "unchanged": 0,
+    "archivedMissing": 0,
+    "duplicates": [],
+    "inconsistencies": [],
+    "missingIds": []
+  }
+}

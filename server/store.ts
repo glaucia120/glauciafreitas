@@ -7,6 +7,13 @@ import type {
   ContactMessage,
   SiteSettings,
 } from '../shared/types.ts';
+import {
+  EDITORIAL_REGISTRY_SCHEMA_VERSION,
+  synchronizeEditorialRegistry,
+  validateEditorialRegistry,
+  type EditorialRegistryState,
+  type EditorialRegistryValidationResult,
+} from '../shared/editorialRegistry.ts';
 import { INITIAL_ARTICLES } from '../src/data/articles.ts';
 import { INITIAL_BOOKS } from '../src/data/books.ts';
 import { INITIAL_CATEGORIES } from '../src/data/categories.ts';
@@ -28,10 +35,12 @@ export interface DataStore {
   settings: SiteSettings;
   messages: ContactMessage[];
   adminCredential: StoredAdminCredential | null;
+  editorialRegistry?: EditorialRegistryState;
 }
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.resolve(DATA_DIR, 'store.json');
+const EDITORIAL_REGISTRY_PATH = path.resolve(DATA_DIR, 'editorial-registry.json');
 
 function createInitialStore(): DataStore {
   return {
@@ -69,6 +78,9 @@ export function loadStore(): DataStore {
           : INITIAL_SITE_SETTINGS,
         messages: Array.isArray(parsed.messages) ? parsed.messages : [],
         adminCredential: parsed.adminCredential ?? null,
+        ...(parsed.editorialRegistry && Array.isArray(parsed.editorialRegistry.items)
+          ? { editorialRegistry: parsed.editorialRegistry }
+          : {}),
       };
       return cachedStore;
     } catch {
@@ -87,6 +99,53 @@ export function saveStore(store: DataStore): void {
   const tempPath = `${STORE_PATH}.${process.pid}.${Date.now()}.tmp`;
   fs.writeFileSync(tempPath, JSON.stringify(store, null, 2), 'utf8');
   fs.renameSync(tempPath, STORE_PATH);
+}
+
+/**
+ * Strictly read-only loader for the Git-versioned data/editorial-registry.json index.
+ * Never writes to disk at runtime or mutates data/store.json.
+ */
+export function readVersionedEditorialRegistry(store: DataStore): {
+  state: EditorialRegistryState;
+  validation: EditorialRegistryValidationResult;
+  sourceFile: 'data/editorial-registry.json' | 'memory-fallback';
+} {
+  const validationSource = {
+    settings: store.settings,
+    categories: store.categories,
+    articles: store.articles,
+    books: store.books,
+  };
+
+  if (fs.existsSync(EDITORIAL_REGISTRY_PATH)) {
+    try {
+      const raw = fs.readFileSync(EDITORIAL_REGISTRY_PATH, 'utf8');
+      const parsed = JSON.parse(raw) as EditorialRegistryState;
+      const validation = validateEditorialRegistry(parsed, validationSource);
+      return {
+        state: {
+          schemaVersion: parsed.schemaVersion ?? EDITORIAL_REGISTRY_SCHEMA_VERSION,
+          items: Array.isArray(parsed.items) ? parsed.items : [],
+          lastSyncedAt: parsed.lastSyncedAt ?? null,
+          lastSyncReport: parsed.lastSyncReport ?? null,
+        },
+        validation,
+        sourceFile: 'data/editorial-registry.json',
+      };
+    } catch {
+      // Fall through to read-only in-memory snapshot if versioned file is unreadable
+    }
+  }
+
+  const fallback = synchronizeEditorialRegistry({
+    existing: store.editorialRegistry ?? null,
+    source: validationSource,
+  });
+  return {
+    state: fallback.state,
+    validation: validateEditorialRegistry(fallback.state, validationSource),
+    sourceFile: 'memory-fallback',
+  };
 }
 
 export function isArticlePubliclyVisible(article: Article, nowMs = Date.now()): boolean {
