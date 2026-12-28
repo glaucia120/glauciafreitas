@@ -4,6 +4,19 @@ import type {
   EditorialSyncReport,
 } from '../../shared/editorialRegistry.ts';
 import type {
+  EditorialLink,
+  EditorialLinkStatus,
+  PreArticleReportInput,
+  PreArticleReportResult,
+} from '../../shared/editorialArchitecture.ts';
+import type { EditorialArchitecturePayload } from './editorialArchitectureData.ts';
+import type {
+  AssistedAiImportPayload,
+  EditorialLinkChange,
+  EditorialLinkChangeMode,
+} from '../../shared/editorialLinkChanges.ts';
+import type { EditorialLinkChangesPayload } from './editorialLinkChangesData.ts';
+import type {
   AdminUser,
   Article,
   Book,
@@ -396,4 +409,102 @@ export const api = {
     fetch(`/api/admin/editorial-registry/${encodeURIComponent(id)}`, {
       headers: authHeaders(token),
     }).then((r) => parseResponse<{ item: EditorialContent }>(r)),
+
+  // Editorial Architecture & Internal Links (Phase 2)
+  getEditorialArchitecture: (token: string) =>
+    fetch('/api/admin/editorial-architecture', {
+      headers: authHeaders(token),
+    }).then((r) => parseResponse<EditorialArchitecturePayload>(r)),
+  decideEditorialLink: (
+    token: string,
+    id: string,
+    payload: {
+      status: Extract<EditorialLinkStatus, 'approved' | 'rejected' | 'deferred' | 'pending_review'>;
+      notes?: string;
+    }
+  ) =>
+    fetch(`/api/admin/editorial-architecture/links/${encodeURIComponent(id)}/decision`, {
+      method: 'POST',
+      headers: authHeaders(token),
+      body: JSON.stringify(payload),
+    }).then((r) =>
+      parseResponse<EditorialArchitecturePayload & { updatedLink: EditorialLink }>(r)
+    ),
+  generatePreArticleReport: (token: string, payload: PreArticleReportInput) =>
+    fetch('/api/admin/editorial-architecture/pre-article-report', {
+      method: 'POST',
+      headers: authHeaders(token),
+      body: JSON.stringify(payload),
+    }).then((r) =>
+      parseResponse<{ report: PreArticleReportResult; aiPrompt: string }>(r)
+    ),
+  runReadOnlyLinkAudit: (token: string) =>
+    fetch('/api/admin/editorial-architecture/audit', {
+      method: 'POST',
+      headers: authHeaders(token),
+    }).then((r) =>
+      parseResponse<EditorialArchitecturePayload & { readOnly: boolean; note: string }>(r)
+    ),
+
+  // Controlled Link Changes & Assisted AI Import (Phase 3 — Local Authenticated Only)
+  getEditorialLinkChanges: (token: string) =>
+    fetch('/api/admin/editorial-architecture/changes', {
+      headers: authHeaders(token),
+    }).then((r) => parseResponse<EditorialLinkChangesPayload>(r)),
+  prepareEditorialLinkChange: (
+    token: string,
+    payload: {
+      linkId: string;
+      fixtureArticleId: string;
+      preferredMode?: EditorialLinkChangeMode;
+      anchorOverride?: string;
+    }
+  ) =>
+    fetch('/api/admin/editorial-architecture/changes/prepare', {
+      method: 'POST',
+      headers: authHeaders(token),
+      body: JSON.stringify(payload),
+    }).then((r) =>
+      parseResponse<EditorialLinkChangesPayload & { createdChange: EditorialLinkChange }>(r)
+    ),
+  reviewEditorialLinkChange: (
+    token: string,
+    id: string,
+    payload: { decision: 'approved' | 'rejected'; notes?: string }
+  ) =>
+    fetch(`/api/admin/editorial-architecture/changes/${encodeURIComponent(id)}/review`, {
+      method: 'POST',
+      headers: authHeaders(token),
+      body: JSON.stringify(payload),
+    }).then((r) =>
+      parseResponse<EditorialLinkChangesPayload & { updatedChange: EditorialLinkChange }>(r)
+    ),
+  applyEditorialLinkChange: (token: string, id: string) =>
+    fetch(`/api/admin/editorial-architecture/changes/${encodeURIComponent(id)}/apply`, {
+      method: 'POST',
+      headers: authHeaders(token),
+    }).then((r) =>
+      parseResponse<EditorialLinkChangesPayload & { updatedChange: EditorialLinkChange }>(r)
+    ),
+  revertEditorialLinkChange: (token: string, id: string, payload?: { notes?: string }) =>
+    fetch(`/api/admin/editorial-architecture/changes/${encodeURIComponent(id)}/revert`, {
+      method: 'POST',
+      headers: authHeaders(token),
+      body: JSON.stringify(payload || {}),
+    }).then((r) =>
+      parseResponse<EditorialLinkChangesPayload & { updatedChange: EditorialLinkChange }>(r)
+    ),
+  importAssistedAiAnalysis: (token: string, payload: AssistedAiImportPayload | unknown) =>
+    fetch('/api/admin/editorial-architecture/import-ai', {
+      method: 'POST',
+      headers: authHeaders(token),
+      body: JSON.stringify(payload),
+    }).then((r) =>
+      parseResponse<{
+        importedAnalysisId: string;
+        importedProposalsCount: number;
+        changesPayload: EditorialLinkChangesPayload;
+        architecturePayload: EditorialArchitecturePayload;
+      }>(r)
+    ),
 };

@@ -4,6 +4,7 @@ import {
   Database,
   Eye,
   FileText,
+  GitBranch,
   LogOut,
   Mail,
   Plus,
@@ -27,6 +28,7 @@ import {
   type DashboardStats,
   type SiteSettings,
 } from '../../shared/types.ts';
+import { EditorialArchitectureSection } from '../components/admin/EditorialArchitectureSection.tsx';
 import { EditorialRegistrySection } from '../components/admin/EditorialRegistrySection.tsx';
 import { BookCover } from '../components/BookCover.tsx';
 import { BrandLogo } from '../components/BrandLogo.tsx';
@@ -39,7 +41,14 @@ interface AdminPageProps {
   onSiteDataChanged: () => void;
 }
 
-type AdminTab = 'dashboard' | 'registry' | 'articles' | 'books' | 'messages' | 'settings';
+type AdminTab =
+  | 'dashboard'
+  | 'registry'
+  | 'architecture'
+  | 'articles'
+  | 'books'
+  | 'messages'
+  | 'settings';
 
 const STATUS_LABELS: Record<ArticleStatus, string> = {
   published: 'Publicado',
@@ -100,6 +109,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
 
   // Workspace states
   const [tab, setTab] = useState<AdminTab>('dashboard');
+  const [staticTab, setStaticTab] = useState<'registry' | 'architecture'>('registry');
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [articles, setArticles] = useState<Article[]>([]);
@@ -451,12 +461,47 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
             <p className="mt-1 text-xs sm:text-sm text-[#5E5C63]">
               Nesta hospedagem estática, criação, edição e exclusão de artigos e livros, envio
               de imagens e caixa de mensagens estão desativados porque não há banco de dados
-              ou backend ativo em produção. O <strong>Registro Editorial</strong> abaixo exibe
-              apenas metadados públicos versionados no GitHub em modo de consulta.
+              ou backend ativo em produção. Os módulos <strong>Registro Editorial</strong> e{' '}
+              <strong>Arquitetura Editorial</strong> exibem apenas dados versionados no GitHub
+              em modo de consulta (somente leitura).
             </p>
           </div>
 
-          <EditorialRegistrySection mode="static" />
+          <nav
+            aria-label="Módulos somente leitura"
+            className="flex flex-wrap gap-2 pb-4 border-b border-[#E0CCE3]/70"
+          >
+            <button
+              type="button"
+              onClick={() => setStaticTab('registry')}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-sm rounded-[4px] transition-colors ${
+                staticTab === 'registry'
+                  ? 'bg-[#54205F] text-white font-medium'
+                  : 'bg-white border border-[#E0CCE3]/65 text-[#303033] hover:bg-[#F0E2F1]'
+              }`}
+            >
+              <Database className="w-4 h-4" aria-hidden="true" />
+              Registro Editorial
+            </button>
+            <button
+              type="button"
+              onClick={() => setStaticTab('architecture')}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-sm rounded-[4px] transition-colors ${
+                staticTab === 'architecture'
+                  ? 'bg-[#54205F] text-white font-medium'
+                  : 'bg-white border border-[#E0CCE3]/65 text-[#303033] hover:bg-[#F0E2F1]'
+              }`}
+            >
+              <GitBranch className="w-4 h-4" aria-hidden="true" />
+              Arquitetura Editorial
+            </button>
+          </nav>
+
+          {staticTab === 'registry' ? (
+            <EditorialRegistrySection mode="static" />
+          ) : (
+            <EditorialArchitectureSection mode="static" onNotify={showToast} />
+          )}
         </div>
       </div>
     );
@@ -629,6 +674,7 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
             [
               { id: 'dashboard', label: 'Resumo', icon: BookOpen },
               { id: 'registry', label: 'Registro Editorial', icon: Database },
+              { id: 'architecture', label: 'Arquitetura Editorial', icon: GitBranch },
               { id: 'articles', label: 'Artigos', icon: FileText },
               { id: 'books', label: 'Livros', icon: BookOpen },
               {
@@ -717,6 +763,11 @@ export function AdminPage({ onNavigate, onSiteDataChanged }: AdminPageProps) {
         {/* EDITORIAL REGISTRY TAB */}
         {tab === 'registry' && (
           <EditorialRegistrySection mode="api" token={token} onNotify={showToast} />
+        )}
+
+        {/* EDITORIAL ARCHITECTURE TAB (Phase 2) */}
+        {tab === 'architecture' && (
+          <EditorialArchitectureSection mode="api" token={token} onNotify={showToast} />
         )}
 
         {/* ARTICLES TAB */}

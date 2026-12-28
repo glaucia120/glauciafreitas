@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "analyses": [
+    {
+      "id": "analysis-cluster-gap-current",
+      "analysisType": "cluster_gap",
+      "contentId": "art-cinco-pilares-equilibrio",
+      "relatedContentIds": [
+        "art-cinco-pilares-equilibrio",
+        "art-prato-equilibrado",
+        "art-higiene-do-sono",
+        "art-talentos-habilidades",
+        "art-habitos-constantes",
+        "art-pausas-mente-acelerada",
+        "art-autoconhecimento-escolhas"
+      ],
+      "summary": "Auditoria estrutural determinística: 4 link(s) contextual(is) implementado(s), 1 artigo(s) isolado(s), 4 sem entrada e 4 sem saída.",
+      "recommendations": [
+        "Priorizar conexão contextual dos artigos isolados: Os cinco pilares de uma vida mais equilibrada e conectada.",
+        "4 artigo(s) ainda não recebem links contextuais de entrada.",
+        "4 artigo(s) ainda não possuem links contextuais de saída.",
+        "Há 23 proposta(s) gerada(s) por regras locais aguardando revisão humana."
+      ],
+      "analysisSource": "local_rules",
+      "createdAt": "2026-12-28T13:54:17.861Z",
+      "updatedAt": "2026-12-28T13:54:17.861Z"
+    }
+  ]
+}

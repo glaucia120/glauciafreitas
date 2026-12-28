@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "hist-audit-1798466057894",
+      "action": "audit_executed",
+      "note": "Auditoria executada: 0 erro(s), 1 alerta(s), 29 oportunidade(s), 4 link(s) implementado(s).",
+      "actor": "local_script",
+      "createdAt": "2026-12-28T13:54:17.861Z"
+    },
+    {
+      "id": "hist-prop-batch-1798466057894",
+      "action": "proposal_created",
+      "note": "23 proposta(s) de linkagem interna criada(s) por regras determinísticas locais (status: pendente de revisão).",
+      "actor": "local_script",
+      "createdAt": "2026-12-28T13:54:17.861Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-prato-equilibrado__art-habitos-constantes-1",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-prato-equilibrado__art-habitos-constantes",
+      "contentId": "art-prato-equilibrado",
+      "nextStatus": "implemented",
+      "note": "Link contextual real detectado no corpo publicado (art-prato-equilibrado → art-habitos-constantes).",
+      "actor": "local_script",
+      "createdAt": "2026-12-28T13:54:17.861Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-pensamentos-negativos__art-pausas-mente-acelerada-2",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-pensamentos-negativos__art-pausas-mente-acelerada",
+      "contentId": "art-pensamentos-negativos",
+      "nextStatus": "implemented",
+      "note": "Link contextual real detectado no corpo publicado (art-pensamentos-negativos → art-pausas-mente-acelerada).",
+      "actor": "local_script",
+      "createdAt": "2026-12-28T13:54:17.861Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-higiene-do-sono__art-pensamentos-negativos-3",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-higiene-do-sono__art-pensamentos-negativos",
+      "contentId": "art-higiene-do-sono",
+      "nextStatus": "implemented",
+      "note": "Link contextual real detectado no corpo publicado (art-higiene-do-sono → art-pensamentos-negativos).",
+      "actor": "local_script",
+      "createdAt": "2026-12-28T13:54:17.861Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-talentos-habilidades__art-autoconhecimento-escolhas-4",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-talentos-habilidades__art-autoconhecimento-escolhas",
+      "contentId": "art-talentos-habilidades",
+      "nextStatus": "implemented",
+      "note": "Link contextual real detectado no corpo publicado (art-talentos-habilidades → art-autoconhecimento-escolhas).",
+      "actor": "local_script",
+      "createdAt": "2026-12-28T13:54:17.861Z"
+    }
+  ]
+}

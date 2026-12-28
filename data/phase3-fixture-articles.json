@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "fixtureNotice": "Conteúdos fictícios de teste exclusivos para validar a Fase 3 (preparação, diff, aprovação individual, hash, aplicação atômica e reversão controlada) sem modificar nenhum dos 8 artigos publicados.",
+  "articles": [
+    {
+      "id": "fixture-art-equilibrio",
+      "title": "[Fixture] Rotina de bem-estar integral no cotidiano",
+      "slug": "fixture-rotina-bem-estar-integral",
+      "categoryId": "cat-bem-estar",
+      "content": "<p>Construir uma rotina equilibrada começa por observar o descanso, o ritmo diário e a atenção ao próprio corpo.</p><p>Quando falamos em higiene do sono, pequenos ajustes noturnos ajudam a restaurar a energia sem criar novas cobranças.</p><p>Ao longo das semanas, esses cuidados simples se somam e favorecem escolhas mais conscientes.</p>",
+      "updatedAt": "2026-12-28T14:00:00.000Z",
+      "isFixture": true
+    },
+    {
+      "id": "fixture-art-mente",
+      "title": "[Fixture] Pausas simples para dias acelerados",
+      "slug": "fixture-pausas-dias-acelerados",
+      "categoryId": "cat-ansiedade",
+      "content": "<p>Em dias cheios de tarefas, notar quando a mente acelera permite fazer escolhas mais calmas.</p><p>Técnicas breves de respiração e autoconhecimento oferecem espaço antes de reagir no automático.</p>",
+      "updatedAt": "2026-12-28T14:00:00.000Z",
+      "isFixture": true
+    }
+  ]
+}

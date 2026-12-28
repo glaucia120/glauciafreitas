@@ -41,6 +41,33 @@ import {
   normalizeComparableUrl,
   type EditorialContentType,
 } from './shared/editorialRegistry.ts';
+import {
+  DEFAULT_EDITORIAL_LINK_RULES,
+  EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+  applyEditorialLinkDecision,
+  buildAssistedAiPromptTemplate,
+  generatePreArticleReport,
+  runEditorialLinkAudit,
+  validateEditorialAnalysesStore,
+  validateEditorialHistoryStore,
+  validateEditorialLinksStore,
+  type EditorialAnalysesStore,
+  type EditorialHistoryStore,
+  type EditorialLinkStatus,
+  type EditorialLinksStore,
+} from './shared/editorialArchitecture.ts';
+import {
+  EDITORIAL_LINK_CHANGES_SCHEMA_VERSION,
+  applyLinkChangeWithHashCheck,
+  prepareLinkChangeFromProposal,
+  revertLinkChangeWithHashCheck,
+  reviewPreparedLinkChange,
+  validateAndPrepareAssistedAiImport,
+  validateEditorialLinkChangesStore,
+  type EditorialLinkChangeMode,
+  type EditorialLinkChangesStore,
+  type Phase3FixtureStore,
+} from './shared/editorialLinkChanges.ts';
 import { injectSeoIntoHtml, resolveRouteSeo } from './server/seo.ts';
 import {
   isArticlePubliclyVisible,
@@ -1178,6 +1205,656 @@ app.get(
       return;
     }
     res.json({ item });
+  }
+);
+
+// ========================
+// EDITORIAL ARCHITECTURE & INTERNAL LINKS (Phase 2 — Protected)
+// ========================
+const ARCH_DATA_DIR = path.resolve(process.cwd(), 'data');
+const ARCH_LINKS_PATH = path.resolve(ARCH_DATA_DIR, 'editorial-links.json');
+const ARCH_ANALYSES_PATH = path.resolve(ARCH_DATA_DIR, 'editorial-analyses.json');
+const ARCH_HISTORY_PATH = path.resolve(ARCH_DATA_DIR, 'editorial-link-history.json');
+
+function readArchJson<T>(filePath: string, fallback: T): T {
+  if (!fs.existsSync(filePath)) return fallback;
+  return JSON.parse(fs.readFileSync(filePath, 'utf8')) as T;
+}
+
+function writeArchJsonAtomic(filePath: string, payload: unknown): void {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tempPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  fs.renameSync(tempPath, filePath);
+}
+
+function buildEditorialArchitecturePayload(store: ReturnType<typeof loadStore>) {
+  const { state: registry } = readVersionedEditorialRegistry(store);
+  const linksStore = readArchJson<EditorialLinksStore>(ARCH_LINKS_PATH, {
+    schemaVersion: EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+    rules: DEFAULT_EDITORIAL_LINK_RULES,
+    links: [],
+    lastAuditAt: null,
+    lastAuditSummary: null,
+  });
+  const analysesStore = readArchJson<EditorialAnalysesStore>(ARCH_ANALYSES_PATH, {
+    schemaVersion: EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+    analyses: [],
+  });
+  const historyStore = readArchJson<EditorialHistoryStore>(ARCH_HISTORY_PATH, {
+    schemaVersion: EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+    events: [],
+  });
+
+  const vLinks = validateEditorialLinksStore(linksStore, registry);
+  const vAnalyses = validateEditorialAnalysesStore(analysesStore, registry);
+  const vHistory = validateEditorialHistoryStore(historyStore);
+
+  const audit = runEditorialLinkAudit({
+    registry,
+    articles: store.articles,
+    categories: store.categories,
+    books: store.books,
+    links: Array.isArray(linksStore.links) ? linksStore.links : [],
+    rules: linksStore.rules || DEFAULT_EDITORIAL_LINK_RULES,
+  });
+
+  const errors = [...vLinks.errors, ...vAnalyses.errors, ...vHistory.errors];
+  const warnings = [...vLinks.warnings, ...vAnalyses.warnings, ...vHistory.warnings];
+
+  return {
+    linksStore,
+    analysesStore,
+    historyStore,
+    audit,
+    validation: {
+      valid: errors.length === 0,
+      errors,
+      warnings,
+    },
+    registry,
+    sourceFiles: {
+      links: 'data/editorial-links.json',
+      analyses: 'data/editorial-analyses.json',
+      history: 'data/editorial-link-history.json',
+    },
+  };
+}
+
+app.get(
+  '/api/admin/editorial-architecture',
+  requireAdmin,
+  (_req: AuthedRequest, res: Response) => {
+    try {
+      const store = loadStore();
+      res.json(buildEditorialArchitecturePayload(store));
+    } catch (err) {
+      res.status(500).json({
+        error:
+          err instanceof Error
+            ? `Erro ao ler arquitetura editorial: ${err.message}`
+            : 'Erro ao ler arquitetura editorial.',
+      });
+    }
+  }
+);
+
+const ALLOWED_HUMAN_DECISIONS: ReadonlyArray<
+  Extract<EditorialLinkStatus, 'approved' | 'rejected' | 'deferred' | 'pending_review'>
+> = ['approved', 'rejected', 'deferred', 'pending_review'];
+
+app.post(
+  '/api/admin/editorial-architecture/links/:id/decision',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const linkId = cleanText(req.params.id, 180);
+    const rawStatus = cleanText(req.body?.status, 30);
+    const notes = typeof req.body?.notes === 'string' ? cleanText(req.body.notes, 600) : undefined;
+
+    if (!linkId) {
+      res.status(400).json({ error: 'Identificador de relação inválido.' });
+      return;
+    }
+    if (
+      !ALLOWED_HUMAN_DECISIONS.includes(
+        rawStatus as Extract<
+          EditorialLinkStatus,
+          'approved' | 'rejected' | 'deferred' | 'pending_review'
+        >
+      )
+    ) {
+      res.status(400).json({ error: 'Decisão editorial inválida.' });
+      return;
+    }
+
+    try {
+      const store = loadStore();
+      const { state: registry } = readVersionedEditorialRegistry(store);
+      const linksStore = readArchJson<EditorialLinksStore>(ARCH_LINKS_PATH, {
+        schemaVersion: EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+        rules: DEFAULT_EDITORIAL_LINK_RULES,
+        links: [],
+        lastAuditAt: null,
+        lastAuditSummary: null,
+      });
+      const historyStore = readArchJson<EditorialHistoryStore>(ARCH_HISTORY_PATH, {
+        schemaVersion: EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+        events: [],
+      });
+
+      const applied = applyEditorialLinkDecision({
+        linksStore,
+        historyStore,
+        linkId,
+        nextStatus: rawStatus as Extract<
+          EditorialLinkStatus,
+          'approved' | 'rejected' | 'deferred' | 'pending_review'
+        >,
+        notes,
+      });
+
+      const vLinks = validateEditorialLinksStore(applied.linksStore, registry);
+      const vHistory = validateEditorialHistoryStore(applied.historyStore);
+      if (!vLinks.valid || !vHistory.valid) {
+        res.status(400).json({
+          error: 'Validação falhou antes da gravação.',
+          details: [...vLinks.errors, ...vHistory.errors],
+        });
+        return;
+      }
+
+      writeArchJsonAtomic(ARCH_LINKS_PATH, applied.linksStore);
+      writeArchJsonAtomic(ARCH_HISTORY_PATH, applied.historyStore);
+
+      res.json({
+        updatedLink: applied.updatedLink,
+        ...buildEditorialArchitecturePayload(store),
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Erro ao registrar decisão editorial.';
+      const statusCode = message.includes('não encontrada')
+        ? 404
+        : message.includes('já implementados')
+          ? 409
+          : 400;
+      res.status(statusCode).json({ error: message });
+    }
+  }
+);
+
+app.post(
+  '/api/admin/editorial-architecture/pre-article-report',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const title = cleanText(req.body?.title, 200);
+    const topic = cleanText(req.body?.topic, 260);
+    const categoryId = cleanText(req.body?.categoryId, 80);
+    const keywords = cleanStringList(req.body?.keywords, 20, 60);
+
+    if (!title && !topic) {
+      res.status(400).json({ error: 'Informe ao menos um título ou tema para análise.' });
+      return;
+    }
+
+    const store = loadStore();
+    const { state: registry } = readVersionedEditorialRegistry(store);
+    const report = generatePreArticleReport({
+      input: {
+        title,
+        topic: topic || title,
+        categoryId: categoryId || store.categories[0]?.id || '',
+        keywords,
+      },
+      registry,
+      articles: store.articles,
+      categories: store.categories,
+      books: store.books,
+    });
+    const aiPrompt = buildAssistedAiPromptTemplate({
+      report,
+      articles: store.articles,
+      books: store.books,
+    });
+
+    res.json({ report, aiPrompt });
+  }
+);
+
+app.post(
+  '/api/admin/editorial-architecture/audit',
+  requireAdmin,
+  (_req: AuthedRequest, res: Response) => {
+    try {
+      const store = loadStore();
+      res.json({
+        readOnly: true,
+        note: 'Auditoria executada em memória (somente leitura). Para atualizar os arquivos JSON versionados, execute "npm run links:audit" localmente.',
+        ...buildEditorialArchitecturePayload(store),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error:
+          err instanceof Error
+            ? `Erro ao executar auditoria: ${err.message}`
+            : 'Erro ao executar auditoria.',
+      });
+    }
+  }
+);
+
+// ========================
+// CONTROLLED LINK CHANGES & ASSISTED AI IMPORT (Phase 3 — Protected, Fixture Mode)
+// ========================
+const ARCH_CHANGES_PATH = path.resolve(ARCH_DATA_DIR, 'editorial-link-changes.json');
+const ARCH_FIXTURES_PATH = path.resolve(ARCH_DATA_DIR, 'phase3-fixture-articles.json');
+
+function readPhase3Stores() {
+  const changesStore = readArchJson<EditorialLinkChangesStore>(ARCH_CHANGES_PATH, {
+    schemaVersion: EDITORIAL_LINK_CHANGES_SCHEMA_VERSION,
+    fixtureMode: true,
+    changes: [],
+    history: [],
+  });
+  const fixturesStore = readArchJson<Phase3FixtureStore>(ARCH_FIXTURES_PATH, {
+    schemaVersion: EDITORIAL_LINK_CHANGES_SCHEMA_VERSION,
+    fixtureNotice: 'Fixtures de teste da Fase 3.',
+    articles: [],
+  });
+  return { changesStore, fixturesStore };
+}
+
+function buildPhase3Payload(store: ReturnType<typeof loadStore>) {
+  const { state: registry } = readVersionedEditorialRegistry(store);
+  const { changesStore, fixturesStore } = readPhase3Stores();
+  const validation = validateEditorialLinkChangesStore(changesStore, registry);
+  return {
+    changesStore,
+    fixturesStore,
+    validation,
+    sourceFiles: {
+      changes: 'data/editorial-link-changes.json',
+      fixtures: 'data/phase3-fixture-articles.json',
+    },
+  };
+}
+
+app.get(
+  '/api/admin/editorial-architecture/changes',
+  requireAdmin,
+  (_req: AuthedRequest, res: Response) => {
+    try {
+      const store = loadStore();
+      res.json(buildPhase3Payload(store));
+    } catch (err) {
+      res.status(500).json({
+        error:
+          err instanceof Error
+            ? `Erro ao carregar alterações controladas: ${err.message}`
+            : 'Erro ao carregar alterações controladas.',
+      });
+    }
+  }
+);
+
+app.post(
+  '/api/admin/editorial-architecture/changes/prepare',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const linkId = cleanText(req.body?.linkId, 180);
+    const fixtureArticleId = cleanText(req.body?.fixtureArticleId, 120);
+    const rawMode = cleanText(req.body?.preferredMode, 30);
+    const preferredMode: EditorialLinkChangeMode | undefined =
+      rawMode === 'anchor_wrap' || rawMode === 'paragraph_append' ? rawMode : undefined;
+    const anchorOverride =
+      typeof req.body?.anchorOverride === 'string'
+        ? cleanText(req.body.anchorOverride, 160)
+        : undefined;
+
+    if (!linkId || !fixtureArticleId) {
+      res.status(400).json({ error: 'Informe a proposta aprovada e o conteúdo fixture de destino.' });
+      return;
+    }
+
+    try {
+      const store = loadStore();
+      const { state: registry } = readVersionedEditorialRegistry(store);
+      const linksStore = readArchJson<EditorialLinksStore>(ARCH_LINKS_PATH, {
+        schemaVersion: EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+        rules: DEFAULT_EDITORIAL_LINK_RULES,
+        links: [],
+        lastAuditAt: null,
+        lastAuditSummary: null,
+      });
+      const proposal = linksStore.links.find((l) => l.id === linkId);
+      if (!proposal) {
+        res.status(404).json({ error: 'Proposta de link não encontrada.' });
+        return;
+      }
+
+      const { changesStore, fixturesStore } = readPhase3Stores();
+      const fixtureArticle = fixturesStore.articles.find((a) => a.id === fixtureArticleId);
+      if (!fixtureArticle) {
+        res.status(404).json({
+          error: 'Nesta etapa, a preparação opera exclusivamente sobre conteúdos fixture de teste.',
+        });
+        return;
+      }
+
+      const { change, event } = prepareLinkChangeFromProposal({
+        proposal: { ...proposal, sourceId: fixtureArticle.id },
+        articleHtml: fixtureArticle.content,
+        registry,
+        rules: linksStore.rules || DEFAULT_EDITORIAL_LINK_RULES,
+        existingChanges: changesStore.changes,
+        preferredMode,
+        anchorOverride,
+        fixtureOnly: true,
+      });
+
+      const nextChangesStore: EditorialLinkChangesStore = {
+        ...changesStore,
+        fixtureMode: true,
+        changes: [change, ...changesStore.changes],
+        history: [event, ...changesStore.history],
+      };
+
+      const validation = validateEditorialLinkChangesStore(nextChangesStore, registry);
+      if (!validation.valid) {
+        res.status(400).json({
+          error: 'Validação falhou antes da gravação.',
+          details: validation.errors,
+        });
+        return;
+      }
+
+      writeArchJsonAtomic(ARCH_CHANGES_PATH, nextChangesStore);
+      res.status(201).json({
+        createdChange: change,
+        ...buildPhase3Payload(store),
+      });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Erro ao preparar alteração controlada.',
+      });
+    }
+  }
+);
+
+app.post(
+  '/api/admin/editorial-architecture/changes/:id/review',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const changeId = cleanText(req.params.id, 220);
+    const decision = cleanText(req.body?.decision, 20);
+    const notes = typeof req.body?.notes === 'string' ? cleanText(req.body.notes, 600) : undefined;
+
+    if (!changeId || (decision !== 'approved' && decision !== 'rejected')) {
+      res.status(400).json({ error: 'Decisão individual inválida (use approved ou rejected).' });
+      return;
+    }
+
+    try {
+      const store = loadStore();
+      const { state: registry } = readVersionedEditorialRegistry(store);
+      const { changesStore } = readPhase3Stores();
+      const reviewed = reviewPreparedLinkChange({
+        store: changesStore,
+        changeId,
+        decision,
+        notes,
+      });
+      const validation = validateEditorialLinkChangesStore(reviewed.store, registry);
+      if (!validation.valid) {
+        res.status(400).json({ error: 'Validação falhou.', details: validation.errors });
+        return;
+      }
+      writeArchJsonAtomic(ARCH_CHANGES_PATH, reviewed.store);
+      res.json({
+        updatedChange: reviewed.updated,
+        ...buildPhase3Payload(store),
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Erro ao revisar alteração.';
+      res.status(msg.includes('não encontrada') ? 404 : 400).json({ error: msg });
+    }
+  }
+);
+
+app.post(
+  '/api/admin/editorial-architecture/changes/:id/apply',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const changeId = cleanText(req.params.id, 220);
+    if (!changeId) {
+      res.status(400).json({ error: 'Identificador de alteração inválido.' });
+      return;
+    }
+
+    try {
+      const store = loadStore();
+      const { state: registry } = readVersionedEditorialRegistry(store);
+      const { changesStore, fixturesStore } = readPhase3Stores();
+      const targetChange = changesStore.changes.find((c) => c.id === changeId);
+      if (!targetChange) {
+        res.status(404).json({ error: 'Alteração editorial não encontrada.' });
+        return;
+      }
+      if (!targetChange.fixtureOnly) {
+        res.status(403).json({
+          error: 'Nesta etapa, a aplicação direta em artigos publicados está bloqueada. Use fixtures de teste.',
+        });
+        return;
+      }
+
+      const fixtureIdx = fixturesStore.articles.findIndex((a) => a.id === targetChange.articleId);
+      if (fixtureIdx === -1) {
+        res.status(404).json({ error: 'Conteúdo fixture associado não encontrado.' });
+        return;
+      }
+
+      const result = applyLinkChangeWithHashCheck({
+        store: changesStore,
+        changeId,
+        currentArticleHtml: fixturesStore.articles[fixtureIdx].content,
+      });
+
+      const validation = validateEditorialLinkChangesStore(result.store, registry);
+      if (!validation.valid) {
+        res.status(400).json({ error: 'Validação falhou.', details: validation.errors });
+        return;
+      }
+
+      // Persist conflict log even when aborted, without touching fixture HTML
+      if (!result.ok) {
+        if (result.store !== changesStore) {
+          writeArchJsonAtomic(ARCH_CHANGES_PATH, result.store);
+        }
+        res.status(result.statusCode).json({
+          error: result.reason,
+          ...buildPhase3Payload(store),
+        });
+        return;
+      }
+
+      const nextFixtures: Phase3FixtureStore = {
+        ...fixturesStore,
+        articles: fixturesStore.articles.map((a, idx) =>
+          idx === fixtureIdx
+            ? { ...a, content: result.nextHtml, updatedAt: new Date().toISOString() }
+            : a
+        ),
+      };
+
+      writeArchJsonAtomic(ARCH_FIXTURES_PATH, nextFixtures);
+      writeArchJsonAtomic(ARCH_CHANGES_PATH, result.store);
+
+      res.json({
+        updatedChange: result.updated,
+        ...buildPhase3Payload(store),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Erro ao aplicar alteração.',
+      });
+    }
+  }
+);
+
+app.post(
+  '/api/admin/editorial-architecture/changes/:id/revert',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const changeId = cleanText(req.params.id, 220);
+    const notes = typeof req.body?.notes === 'string' ? cleanText(req.body.notes, 600) : undefined;
+    if (!changeId) {
+      res.status(400).json({ error: 'Identificador de alteração inválido.' });
+      return;
+    }
+
+    try {
+      const store = loadStore();
+      const { state: registry } = readVersionedEditorialRegistry(store);
+      const { changesStore, fixturesStore } = readPhase3Stores();
+      const targetChange = changesStore.changes.find((c) => c.id === changeId);
+      if (!targetChange) {
+        res.status(404).json({ error: 'Alteração editorial não encontrada.' });
+        return;
+      }
+
+      const fixtureIdx = fixturesStore.articles.findIndex((a) => a.id === targetChange.articleId);
+      if (fixtureIdx === -1) {
+        res.status(404).json({ error: 'Conteúdo fixture associado não encontrado.' });
+        return;
+      }
+
+      const result = revertLinkChangeWithHashCheck({
+        store: changesStore,
+        changeId,
+        currentArticleHtml: fixturesStore.articles[fixtureIdx].content,
+        notes,
+      });
+
+      const validation = validateEditorialLinkChangesStore(result.store, registry);
+      if (!validation.valid) {
+        res.status(400).json({ error: 'Validação falhou.', details: validation.errors });
+        return;
+      }
+
+      if (!result.ok) {
+        if (result.store !== changesStore) {
+          writeArchJsonAtomic(ARCH_CHANGES_PATH, result.store);
+        }
+        res.status(result.statusCode).json({
+          error: result.reason,
+          ...buildPhase3Payload(store),
+        });
+        return;
+      }
+
+      const nextFixtures: Phase3FixtureStore = {
+        ...fixturesStore,
+        articles: fixturesStore.articles.map((a, idx) =>
+          idx === fixtureIdx
+            ? { ...a, content: result.restoredHtml, updatedAt: new Date().toISOString() }
+            : a
+        ),
+      };
+
+      writeArchJsonAtomic(ARCH_FIXTURES_PATH, nextFixtures);
+      writeArchJsonAtomic(ARCH_CHANGES_PATH, result.store);
+
+      res.json({
+        updatedChange: result.updated,
+        ...buildPhase3Payload(store),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Erro ao reverter alteração.',
+      });
+    }
+  }
+);
+
+app.post(
+  '/api/admin/editorial-architecture/import-ai',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    try {
+      const store = loadStore();
+      const { state: registry } = readVersionedEditorialRegistry(store);
+      const linksStore = readArchJson<EditorialLinksStore>(ARCH_LINKS_PATH, {
+        schemaVersion: EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+        rules: DEFAULT_EDITORIAL_LINK_RULES,
+        links: [],
+        lastAuditAt: null,
+        lastAuditSummary: null,
+      });
+      const analysesStore = readArchJson<EditorialAnalysesStore>(ARCH_ANALYSES_PATH, {
+        schemaVersion: EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+        analyses: [],
+      });
+      const { changesStore } = readPhase3Stores();
+
+      const checked = validateAndPrepareAssistedAiImport({
+        rawPayload: req.body,
+        registry,
+        existingLinks: linksStore.links,
+      });
+
+      if (!checked.valid || !checked.analysis || !checked.historyEvent) {
+        res.status(400).json({
+          error: 'O JSON de análise assistida por IA não passou na validação.',
+          details: checked.errors,
+        });
+        return;
+      }
+
+      const nextAnalysesStore: EditorialAnalysesStore = {
+        ...analysesStore,
+        analyses: [checked.analysis, ...analysesStore.analyses],
+      };
+      const importedProposals = checked.proposals || [];
+      const nextLinksStore: EditorialLinksStore = {
+        ...linksStore,
+        links: [...importedProposals, ...linksStore.links],
+      };
+      const nextChangesStore: EditorialLinkChangesStore = {
+        ...changesStore,
+        history: [checked.historyEvent, ...changesStore.history],
+      };
+
+      const vAnalyses = validateEditorialAnalysesStore(nextAnalysesStore, registry);
+      const vLinks = validateEditorialLinksStore(nextLinksStore, registry);
+      const vChanges = validateEditorialLinkChangesStore(nextChangesStore, registry);
+      const allErrors = [...vAnalyses.errors, ...vLinks.errors, ...vChanges.errors];
+      if (allErrors.length > 0) {
+        res.status(400).json({
+          error: 'Validação de integridade falhou antes da gravação.',
+          details: allErrors,
+        });
+        return;
+      }
+
+      writeArchJsonAtomic(ARCH_ANALYSES_PATH, nextAnalysesStore);
+      if (importedProposals.length > 0) {
+        writeArchJsonAtomic(ARCH_LINKS_PATH, nextLinksStore);
+      }
+      writeArchJsonAtomic(ARCH_CHANGES_PATH, nextChangesStore);
+
+      res.status(201).json({
+        importedAnalysisId: checked.analysis.id,
+        importedProposalsCount: importedProposals.length,
+        changesPayload: buildPhase3Payload(store),
+        architecturePayload: buildEditorialArchitecturePayload(store),
+      });
+    } catch (err) {
+      res.status(400).json({
+        error:
+          err instanceof Error
+            ? `Erro ao importar análise assistida: ${err.message}`
+            : 'Erro ao importar análise assistida.',
+      });
+    }
   }
 );
 
