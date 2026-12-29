@@ -624,7 +624,9 @@ export function EditorialLinkChangesPanel({
                           <Play className="w-3.5 h-3.5" aria-hidden="true" />
                           {scope === 'fixture'
                             ? 'Aplicar no fixture (SHA-256)'
-                            : 'Aplicar no piloto (bloqueado nesta fase)'}
+                            : payload.publishedPolicy.sourceFileWriteReady
+                              ? 'Aplicar no piloto (sincronizado + SHA-256)'
+                              : 'Aplicar no piloto (bloqueado por padrão)'}
                         </button>
                       )}
                       {chg.status === 'applied' && (

@@ -28,12 +28,17 @@ export type EditorialLinkChangeTargetScope = 'fixture' | 'published';
 
 export type PublishedWritePolicyMode = 'fixture_only' | 'pilot_single_article';
 
+export interface PublishedFileHashes {
+  articlesTs: string;
+  storeJson: string;
+}
+
 export interface PublishedWritePolicy {
   enabled: boolean;
   mode: PublishedWritePolicyMode;
   pilotArticleId: string | null;
   reason: string;
-  /** True only when automated source sync for src/data/articles.ts is activated. */
+  /** True only when explicit single-article pilot opt-in is enabled and the dual-file adapter is active. */
   sourceFileWriteReady: boolean;
 }
 
@@ -65,6 +70,10 @@ export interface EditorialLinkChange {
   pilotAuthorized?: boolean;
   beforeHash: string;
   afterHash: string;
+  /** Full-file SHA-256 hashes of src/data/articles.ts and data/store.json before apply (Phase 4). */
+  beforeFileHashes?: PublishedFileHashes;
+  /** Full-file SHA-256 hashes of src/data/articles.ts and data/store.json after apply (Phase 4). */
+  afterFileHashes?: PublishedFileHashes;
   status: EditorialLinkChangeStatus;
   notes: string;
   analysisSource: EditorialAnalysisSource;
@@ -88,6 +97,7 @@ export interface EditorialChangeHistoryEvent {
   nextStatus?: EditorialLinkChangeStatus;
   beforeHash?: string;
   afterHash?: string;
+  fileHashes?: PublishedFileHashes;
   note: string;
   actor: 'human_admin' | 'local_script';
   fixtureOnly: boolean;
@@ -255,8 +265,8 @@ export function evaluatePublishedWritePolicy(env: {
     enabled: true,
     mode: 'pilot_single_article',
     pilotArticleId: rawPilotId,
-    reason: `Modo piloto habilitado explicitamente apenas para o artigo "${rawPilotId}". A gravação direta em src/data/articles.ts segue retida até autorização final.`,
-    sourceFileWriteReady: false,
+    reason: `Modo piloto habilitado explicitamente apenas para o artigo "${rawPilotId}". Adaptador sincronizado de src/data/articles.ts e data/store.json pronto com verificação de hashes e recuperação compensatória.`,
+    sourceFileWriteReady: true,
   };
 }
 
@@ -1359,6 +1369,22 @@ export function validateEditorialLinkChangesStore(
     if (c.justification !== undefined && typeof c.justification !== 'string') {
       errors.push(`Alteração ${label} possui justification inválida.`);
     }
+    const validateFileHashesObj = (obj: unknown, fieldName: string) => {
+      if (obj === undefined) return;
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+        errors.push(`Alteração ${label} possui ${fieldName} inválido.`);
+        return;
+      }
+      const fh = obj as Partial<PublishedFileHashes>;
+      if (!fh.articlesTs || !sha256Regex.test(fh.articlesTs)) {
+        errors.push(`Alteração ${label} possui ${fieldName}.articlesTs SHA-256 inválido.`);
+      }
+      if (!fh.storeJson || !sha256Regex.test(fh.storeJson)) {
+        errors.push(`Alteração ${label} possui ${fieldName}.storeJson SHA-256 inválido.`);
+      }
+    };
+    validateFileHashesObj(c.beforeFileHashes, 'beforeFileHashes');
+    validateFileHashesObj(c.afterFileHashes, 'afterFileHashes');
     if (typeof c.createdAt !== 'string' || Number.isNaN(Date.parse(c.createdAt))) {
       errors.push(`Alteração ${label} possui createdAt inválido.`);
     }

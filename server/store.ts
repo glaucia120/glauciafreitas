@@ -102,6 +102,14 @@ export function saveStore(store: DataStore): void {
 }
 
 /**
+ * Clears the in-memory store cache so subsequent reads reload data/store.json from disk
+ * after a controlled dual-file update or rollback.
+ */
+export function invalidateStoreCache(): void {
+  cachedStore = null;
+}
+
+/**
  * Strictly read-only loader for the Git-versioned data/editorial-registry.json index.
  * Never writes to disk at runtime or mutates data/store.json.
  */

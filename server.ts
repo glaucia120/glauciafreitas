@@ -75,6 +75,11 @@ import {
 } from './shared/editorialLinkChanges.ts';
 import { injectSeoIntoHtml, resolveRouteSeo } from './server/seo.ts';
 import {
+  applyPublishedLinkChangeDualFile,
+  revertPublishedLinkChangeDualFile,
+} from './server/publishedLinkWriter.ts';
+import {
+  invalidateStoreCache,
   isArticlePubliclyVisible,
   loadStore,
   readVersionedEditorialRegistry,
@@ -1733,12 +1738,33 @@ app.post(
           res.status(gate.statusCode).json({ error: gate.reason });
           return;
         }
-        // Even with pilot opt-in set, Phase 4 holds back direct TS/JSON source mutation
-        // until human approval confirms the pilot article and dual-file sync (src/data/articles.ts + data/store.json).
-        res.status(409).json({
-          error:
-            'Fase 4 — Proteção ativa: a gravação direta em src/data/articles.ts e data/store.json permanece retida até autorização explícita para ativar o adaptador de sincronização do artigo piloto.',
-          ...buildPhase3Payload(store),
+        const linksStore = readArchJson<EditorialLinksStore>(ARCH_LINKS_PATH, {
+          schemaVersion: EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+          rules: DEFAULT_EDITORIAL_LINK_RULES,
+          links: [],
+          lastAuditAt: null,
+          lastAuditSummary: null,
+        });
+        const dualRes = applyPublishedLinkChangeDualFile({
+          rootDir: process.cwd(),
+          changeId,
+          registry,
+          rules: linksStore.rules || DEFAULT_EDITORIAL_LINK_RULES,
+          onAfterFilesChanged: invalidateStoreCache,
+        });
+        if (!dualRes.ok) {
+          res.status(dualRes.statusCode).json({
+            error: dualRes.reason,
+            recovered: dualRes.recovered,
+            ...buildPhase3Payload(loadStore()),
+          });
+          return;
+        }
+        res.json({
+          updatedChange: dualRes.updated,
+          beforeFileHashes: dualRes.beforeFileHashes,
+          afterFileHashes: dualRes.afterFileHashes,
+          ...buildPhase3Payload(loadStore()),
         });
         return;
       }
@@ -1830,10 +1856,25 @@ app.post(
           res.status(gate.statusCode).json({ error: gate.reason });
           return;
         }
-        res.status(409).json({
-          error:
-            'Fase 4 — Proteção ativa: a reversão automática em artigos publicados exige o adaptador de sincronização de src/data/articles.ts e data/store.json.',
-          ...buildPhase3Payload(store),
+        const dualRev = revertPublishedLinkChangeDualFile({
+          rootDir: process.cwd(),
+          changeId,
+          registry,
+          notes,
+          onAfterFilesChanged: invalidateStoreCache,
+        });
+        if (!dualRev.ok) {
+          res.status(dualRev.statusCode).json({
+            error: dualRev.reason,
+            recovered: dualRev.recovered,
+            ...buildPhase3Payload(loadStore()),
+          });
+          return;
+        }
+        res.json({
+          updatedChange: dualRev.updated,
+          restoredFileHashes: dualRev.restoredFileHashes,
+          ...buildPhase3Payload(loadStore()),
         });
         return;
       }

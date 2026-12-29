@@ -2,6 +2,17 @@
   "schemaVersion": 1,
   "events": [
     {
+      "id": "hist-lnk-ab-art-cinco-pilares-equilibrio__book-bem-estar-1798566023992",
+      "action": "proposal_approved",
+      "linkId": "lnk-ab-art-cinco-pilares-equilibrio__book-bem-estar",
+      "contentId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovada individualmente para preparação controlada da alteração piloto (aplicação ainda pendente de aprovação humana).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T17:40:23.991Z"
+    },
+    {
       "id": "hist-audit-1798466057894",
       "action": "audit_executed",
       "note": "Auditoria executada: 0 erro(s), 1 alerta(s), 29 oportunidade(s), 4 link(s) implementado(s).",
