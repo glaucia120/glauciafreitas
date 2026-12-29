@@ -15,7 +15,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "page-categorias",
@@ -31,7 +31,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "page-contato",
@@ -47,7 +47,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "page-home",
@@ -61,7 +61,7 @@
       "topics": [],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "page-livros",
@@ -77,7 +77,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "page-mapa-do-site",
@@ -93,7 +93,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "page-politica-de-privacidade",
@@ -109,7 +109,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "page-sobre",
@@ -125,7 +125,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "page-termos-de-uso",
@@ -141,7 +141,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "cat-ansiedade",
@@ -155,7 +155,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "cat-autoconhecimento",
@@ -169,7 +169,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "cat-bem-estar",
@@ -183,7 +183,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "cat-emagrecimento",
@@ -197,7 +197,7 @@
       ],
       "keywords": [],
       "createdAt": "2026-12-28T13:43:46.820Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "book-ansiedade",
@@ -224,7 +224,7 @@
       "publishedAt": "2026-03-10T12:00:00.000Z",
       "updatedAt": "2026-03-10T12:00:00.000Z",
       "createdAt": "2026-03-10T12:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "book-bem-estar",
@@ -255,7 +255,7 @@
       "publishedAt": "2026-03-10T12:00:00.000Z",
       "updatedAt": "2026-12-26T20:46:18.000Z",
       "createdAt": "2026-03-10T12:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "book-emagreca",
@@ -281,7 +281,35 @@
       "publishedAt": "2026-03-10T12:00:00.000Z",
       "updatedAt": "2026-03-10T12:00:00.000Z",
       "createdAt": "2026-03-10T12:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
+    },
+    {
+      "id": "art-medo-do-futuro",
+      "type": "article",
+      "title": "Medo do Futuro: Como Lidar com a Incerteza e as Preocupações",
+      "slug": "medo-do-futuro-como-lidar-com-a-incerteza",
+      "canonicalUrl": "https://glauciafreitas.vercel.app/artigos/medo-do-futuro-como-lidar-com-a-incerteza",
+      "status": "published",
+      "categoryId": "cat-ansiedade",
+      "topics": [
+        "Ansiedade e Saúde Emocional"
+      ],
+      "keywords": [
+        "medo do futuro",
+        "lidar com a incerteza",
+        "ansiedade antecipatória",
+        "preocupação com o futuro",
+        "como parar de se preocupar demais",
+        "viver o presente",
+        "tolerância à incerteza",
+        "saúde emocional",
+        "controle emocional",
+        "preocupação excessiva"
+      ],
+      "publishedAt": "2026-12-29T18:52:00.000Z",
+      "updatedAt": "2026-12-29T18:52:00.000Z",
+      "createdAt": "2026-12-29T18:52:00.000Z",
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "art-talentos-habilidades",
@@ -309,7 +337,7 @@
       "publishedAt": "2026-12-28T13:00:00.000Z",
       "updatedAt": "2026-12-28T13:00:00.000Z",
       "createdAt": "2026-12-28T13:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "art-higiene-do-sono",
@@ -337,7 +365,7 @@
       "publishedAt": "2026-12-28T12:00:00.000Z",
       "updatedAt": "2026-12-28T12:00:00.000Z",
       "createdAt": "2026-12-28T12:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "art-pensamentos-negativos",
@@ -365,7 +393,7 @@
       "publishedAt": "2026-12-28T11:00:00.000Z",
       "updatedAt": "2026-12-28T11:00:00.000Z",
       "createdAt": "2026-12-28T11:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "art-prato-equilibrado",
@@ -393,7 +421,7 @@
       "publishedAt": "2026-12-26T15:00:00.000Z",
       "updatedAt": "2026-12-26T15:00:00.000Z",
       "createdAt": "2026-12-26T15:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "art-autoconhecimento-escolhas",
@@ -420,7 +448,7 @@
       "publishedAt": "2026-12-25T10:00:00.000Z",
       "updatedAt": "2026-12-25T10:00:00.000Z",
       "createdAt": "2026-12-25T10:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "art-habitos-constantes",
@@ -447,7 +475,7 @@
       "publishedAt": "2026-03-08T10:00:00.000Z",
       "updatedAt": "2026-12-25T11:39:44.000Z",
       "createdAt": "2026-03-08T10:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "art-pausas-mente-acelerada",
@@ -474,7 +502,7 @@
       "publishedAt": "2026-02-26T10:00:00.000Z",
       "updatedAt": "2026-12-25T11:45:48.000Z",
       "createdAt": "2026-02-26T10:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     },
     {
       "id": "art-cinco-pilares-equilibrio",
@@ -501,22 +529,22 @@
       "publishedAt": "2026-02-14T10:00:00.000Z",
       "updatedAt": "2026-12-25T11:48:23.000Z",
       "createdAt": "2026-02-14T10:00:00.000Z",
-      "lastSyncedAt": "2026-12-28T13:43:46.820Z"
+      "lastSyncedAt": "2026-12-29T18:53:20.878Z"
     }
   ],
-  "lastSyncedAt": "2026-12-28T13:43:46.820Z",
+  "lastSyncedAt": "2026-12-29T18:53:20.878Z",
   "lastSyncReport": {
-    "syncedAt": "2026-12-28T13:43:46.820Z",
-    "found": 24,
+    "syncedAt": "2026-12-29T18:53:20.878Z",
+    "found": 25,
     "foundByType": {
       "page": 9,
       "category": 4,
-      "article": 8,
+      "article": 9,
       "book": 3
     },
-    "created": 24,
+    "created": 1,
     "updated": 0,
-    "unchanged": 0,
+    "unchanged": 24,
     "archivedMissing": 0,
     "duplicates": [],
     "inconsistencies": [],

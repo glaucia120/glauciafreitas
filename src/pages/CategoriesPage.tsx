@@ -57,6 +57,10 @@ const KNOWN_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> 
     width: 1200,
     height: 896,
   },
+  '/src/assets/images/medo_do_futuro_1798570344073.jpg': {
+    width: 1376,
+    height: 768,
+  },
 };
 
 const MAX_ARTICLES_PER_GROUP = 6;

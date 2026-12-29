@@ -2,6 +2,93 @@
   "schemaVersion": 1,
   "events": [
     {
+      "id": "hist-audit-pub-1798570417809",
+      "action": "audit_executed",
+      "note": "Auditoria pós-publicação de art-medo-do-futuro: 0 erro(s), 0 alerta(s), 0 isolado(s), 23 implementado(s), 9 pendente(s).",
+      "actor": "local_script",
+      "createdAt": "2026-12-29T18:53:37.808Z"
+    },
+    {
+      "id": "hist-new-lnk-ac-art-medo-do-futuro__cat-ansiedade-1798570417809-1",
+      "action": "proposal_implemented",
+      "linkId": "lnk-ac-art-medo-do-futuro__cat-ansiedade",
+      "contentId": "art-medo-do-futuro",
+      "nextStatus": "implemented",
+      "note": "Link contextual publicado no novo artigo art-medo-do-futuro (art-medo-do-futuro → cat-ansiedade, âncora \"ansiedade e saúde emocional\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:53:37.808Z"
+    },
+    {
+      "id": "hist-new-lnk-aa-art-medo-do-futuro__art-pensamentos-negativos-1798570417809-2",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-medo-do-futuro__art-pensamentos-negativos",
+      "contentId": "art-medo-do-futuro",
+      "nextStatus": "implemented",
+      "note": "Link contextual publicado no novo artigo art-medo-do-futuro (art-medo-do-futuro → art-pensamentos-negativos, âncora \"padrões de pensamento automático que costumam ampliar o desconforto\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:53:37.808Z"
+    },
+    {
+      "id": "hist-new-lnk-aa-art-medo-do-futuro__art-pausas-mente-acelerada-1798570417809-3",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-medo-do-futuro__art-pausas-mente-acelerada",
+      "contentId": "art-medo-do-futuro",
+      "nextStatus": "implemented",
+      "note": "Link contextual publicado no novo artigo art-medo-do-futuro (art-medo-do-futuro → art-pausas-mente-acelerada, âncora \"pequenas pausas para desacelerar a mente\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:53:37.808Z"
+    },
+    {
+      "id": "hist-new-lnk-aa-art-medo-do-futuro__art-autoconhecimento-escolhas-1798570417809-4",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-medo-do-futuro__art-autoconhecimento-escolhas",
+      "contentId": "art-medo-do-futuro",
+      "nextStatus": "implemented",
+      "note": "Link contextual publicado no novo artigo art-medo-do-futuro (art-medo-do-futuro → art-autoconhecimento-escolhas, âncora \"fazer escolhas mais alinhadas com seus próprios valores\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:53:37.808Z"
+    },
+    {
+      "id": "hist-new-lnk-ab-art-medo-do-futuro__book-ansiedade-1798570417809-5",
+      "action": "proposal_implemented",
+      "linkId": "lnk-ab-art-medo-do-futuro__book-ansiedade",
+      "contentId": "art-medo-do-futuro",
+      "nextStatus": "implemented",
+      "note": "Link contextual publicado no novo artigo art-medo-do-futuro (art-medo-do-futuro → book-ansiedade, âncora \"Acalme a Ansiedade\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:53:37.808Z"
+    },
+    {
+      "id": "hist-new-lnk-aa-art-pausas-mente-acelerada__art-medo-do-futuro-1798570417809-6",
+      "action": "proposal_created",
+      "linkId": "lnk-aa-art-pausas-mente-acelerada__art-medo-do-futuro",
+      "contentId": "art-pausas-mente-acelerada",
+      "nextStatus": "pending_review",
+      "note": "Oportunidade de link de entrada registrada para avaliação na Arquitetura Editorial (art-pausas-mente-acelerada → art-medo-do-futuro).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:53:37.808Z"
+    },
+    {
+      "id": "hist-new-lnk-aa-art-pensamentos-negativos__art-medo-do-futuro-1798570417809-7",
+      "action": "proposal_created",
+      "linkId": "lnk-aa-art-pensamentos-negativos__art-medo-do-futuro",
+      "contentId": "art-pensamentos-negativos",
+      "nextStatus": "pending_review",
+      "note": "Oportunidade de link de entrada registrada para avaliação na Arquitetura Editorial (art-pensamentos-negativos → art-medo-do-futuro).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:53:37.808Z"
+    },
+    {
+      "id": "hist-new-lnk-aa-art-autoconhecimento-escolhas__art-medo-do-futuro-1798570417809-8",
+      "action": "proposal_created",
+      "linkId": "lnk-aa-art-autoconhecimento-escolhas__art-medo-do-futuro",
+      "contentId": "art-autoconhecimento-escolhas",
+      "nextStatus": "pending_review",
+      "note": "Oportunidade de link de entrada registrada para avaliação na Arquitetura Editorial (art-autoconhecimento-escolhas → art-medo-do-futuro).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:53:37.808Z"
+    },
+    {
       "id": "hist-audit-l2l3-1798569306423",
       "action": "audit_executed",
       "note": "Auditoria pós-execução dos Lotes 2 e 3: 0 erro(s), 0 alerta(s), 0 artigo(s) isolado(s), 0 sem entrada, 0 sem saída, 18 implementado(s), 6 pendente(s).",
