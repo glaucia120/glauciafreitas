@@ -25,11 +25,11 @@
     },
     "totalBatches": 4,
     "recommendedBatchesCount": 2,
-    "preparedItemsCount": 13,
+    "preparedItemsCount": 0,
     "approvedItemsCount": 0,
-    "rejectedItemsCount": 0,
+    "rejectedItemsCount": 3,
     "skippedDiscardCount": 6,
-    "appliedItemsCount": 3
+    "appliedItemsCount": 13
   },
   "batches": [
     {
@@ -239,10 +239,10 @@
       "title": "Lote 2 — Prioridade Boa: Livros (máx. 1 por artigo)",
       "description": "Distribui links contextuais para livros respeitando estritamente o limite de 1 link de livro por artigo. Não interfere no livro já aplicado em art-cinco-pilares-equilibrio.",
       "category": "priority_books",
-      "status": "ready_for_review",
+      "status": "partially_approved",
       "requiresHumanReview": true,
       "recommendedForPreparation": true,
-      "executionOrderNote": "Ordem recomendada: 2º lote a revisar após Lote 1 (verificar avisos de âncora).",
+      "executionOrderNote": "Lote finalizado: 3 propuestas aprobadas y aplicadas, 1 descartada editorialmente, 0 pendientes.",
       "articlesInvolved": [
         "art-habitos-constantes",
         "art-pensamentos-negativos",
@@ -260,7 +260,7 @@
         {
           "id": "batch-p5-02-prioridade-boa-livros-item-01",
           "linkId": "lnk-ab-art-habitos-constantes__book-emagreca",
-          "plannedChangeId": "chg-lnk-ab-art-habitos-constantes__book-emagreca",
+          "plannedChangeId": "chg-lnk-ab-art-habitos-constantes__book-emagreca-1798569304298-5",
           "articleId": "art-habitos-constantes",
           "articleTitle": "Como construir hábitos saudáveis sem transformar a rotina em obrigação",
           "articleSlug": "como-construir-habitos-saudaveis-sem-obrigacao",
@@ -282,18 +282,18 @@
           "justification": "[Regra local] Temas em comum com o livro: hábitos saudáveis, qualidade de vida.",
           "editorialRiskFlag": null,
           "anchorText": "rotina saudável",
-          "anchorBlock": 60,
+          "anchorBlock": 99,
           "anchorTotalBlocks": 99,
           "anchorOccurrences": 2,
           "anchorIsDisclaimer": false,
           "insertionMode": "anchor_wrap",
-          "excerptOriginal": "<p>Uma rotina saudável precisa considerar tanto o movimento quanto a recuperação.</p>",
-          "excerptProposed": "<p>Uma <a href=\"/livros/emagreca-de-uma-vez-por-todas\">rotina saudável</a> precisa considerar tanto o movimento quanto a recuperação.</p>",
+          "excerptOriginal": "<p>Uma rotina saudável não precisa ser perfeita para ser valiosa. Precisa fazer sentido para quem vive nela.</p>",
+          "excerptProposed": "<p>Uma <a href=\"/livros/emagreca-de-uma-vez-por-todas\">rotina saudável</a> não precisa ser perfeita para ser valiosa. Precisa fazer sentido para quem vive nela.</p>",
           "beforeHash": "72c9659ff6a60bf605089205e0ae1d6a762bda550805737ef701d2dca8a1ee82",
-          "afterHash": "61b89956fdc640590131ad4c8ee682864486231dbf0c6e3db5b067283e2f2456",
+          "afterHash": "f6ccaed6081defd0c267b02acd11def80568dbae962c9e4b482c2e954ab724f5",
           "beforeFileHashes": {
-            "articlesTs": "dea9eb84db673af22aee13d8fb6a904508df27c8f4550a704552eb294440bb20",
-            "storeJson": "6383cf57818adc4af6ee8ffafb22c3665fb44e51a6d941cc2ff167a552596642"
+            "articlesTs": "3b6cb8538e2c9961faf719e83351d4a56da69f0248e2e938114d5b2a14b26006",
+            "storeJson": "99a8d42e6043d7aa072c02b58b0728d4542451cee3b0b5365f8ce52c4ba669a3"
           },
           "limitProjection": {
             "articleLinksBefore": 0,
@@ -309,13 +309,15 @@
           },
           "targetIncomingBefore": 0,
           "targetIncomingAfter": 0,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "applied",
+          "decisionNotes": "Aprovado na revisão editorial automatizada (Lote 2): alta afinidade temática entre hábitos sustentáveis e Emagreça de uma Vez por Todas.",
+          "reviewedAt": "2026-12-29T18:35:04.212Z",
+          "appliedAt": "2026-12-29T18:35:04.270Z"
         },
         {
           "id": "batch-p5-02-prioridade-boa-livros-item-02",
           "linkId": "lnk-ab-art-pensamentos-negativos__book-ansiedade",
-          "plannedChangeId": "chg-lnk-ab-art-pensamentos-negativos__book-ansiedade",
+          "plannedChangeId": "chg-lnk-ab-art-pensamentos-negativos__book-ansiedade-1798569304566-6",
           "articleId": "art-pensamentos-negativos",
           "articleTitle": "Como Identificar Pensamentos Negativos que Afetam o Bem-Estar",
           "articleSlug": "como-identificar-pensamentos-negativos",
@@ -335,20 +337,20 @@
           "priorityTier": "good",
           "priorityLabel": "PRIORIDADE BOA (70–84)",
           "justification": "[Regra local] Temas em comum com o livro: saúde emocional.",
-          "editorialRiskFlag": "Âncora encontrada apenas em parágrafo de aviso/orientação profissional. Avaliar se é preferível usar paragraph_append ou escolher outro trecho.",
-          "anchorText": "ansiedade",
-          "anchorBlock": 59,
+          "editorialRiskFlag": null,
+          "anchorText": "Acalme a Ansiedade",
+          "anchorBlock": null,
           "anchorTotalBlocks": 62,
           "anchorOccurrences": 1,
-          "anchorIsDisclaimer": true,
-          "insertionMode": "anchor_wrap",
-          "excerptOriginal": "<p>Quando os pensamentos negativos são muito frequentes, intensos ou difíceis de interromper, quando prejudicam o sono, o trabalho, os estudos ou os relacionamentos, ou quando vêm acompanhados de sofrimento emocional persistente, ansiedade intensa ou desesperança, procurar um psicólogo ou médico qualificado é um passo fundamental. Buscar acompanhamento não significa fraqueza; é uma forma concreta de cuidado com a própria saúde.</p>",
-          "excerptProposed": "<p>Quando os pensamentos negativos são muito frequentes, intensos ou difíceis de interromper, quando prejudicam o sono, o trabalho, os estudos ou os relacionamentos, ou quando vêm acompanhados de sofrimento emocional persistente, <a href=\"/livros/acalme-a-ansiedade\">ansiedade</a> intensa ou desesperança, procurar um psicólogo ou médico qualificado é um passo fundamental. Buscar acompanhamento não significa fraqueza; é uma forma concreta de cuidado com a própria saúde.</p>",
+          "anchorIsDisclaimer": false,
+          "insertionMode": "paragraph_append",
+          "excerptOriginal": "(novo parágrafo ao final do artigo)",
+          "excerptProposed": "<p>Se você deseja continuar observando esses padrões mentais com calma e autocompaixão, o livro <a href=\"/livros/acalme-a-ansiedade\">Acalme a Ansiedade</a> reúne reflexões práticas sobre pensamentos automáticos, atenção plena e cuidado emocional no cotidiano.</p>",
           "beforeHash": "d65b5e4e458ca90049d1cc7d1c230fb321a2f3efdd7c9af980cd7db2230448a0",
-          "afterHash": "d7fd6150f192fa4fae4b738ed5951d09cac81a7cedd369902029a6cb742526f3",
+          "afterHash": "d0595e9db821e520b1e6ba1119896bb204eccb22d1d7feb30a429958cc0e76a8",
           "beforeFileHashes": {
-            "articlesTs": "dea9eb84db673af22aee13d8fb6a904508df27c8f4550a704552eb294440bb20",
-            "storeJson": "6383cf57818adc4af6ee8ffafb22c3665fb44e51a6d941cc2ff167a552596642"
+            "articlesTs": "6df8c4cff5a41252f1c967a5f6ae2a410080dea97d0cbb9c3c58dbb2fdefd1df",
+            "storeJson": "5bc49a629eaafdd27b03a8f23fd391642ef52f7894055ee7799f162f45b2775d"
           },
           "limitProjection": {
             "articleLinksBefore": 1,
@@ -364,13 +366,15 @@
           },
           "targetIncomingBefore": 0,
           "targetIncomingAfter": 0,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "applied",
+          "decisionNotes": "Aprovado na revisão editorial automatizada (Lote 2): correspondência direta com os capítulos de pensamentos automáticos e autocompaixão do livro, sem vincular dentro de aviso clínico.",
+          "reviewedAt": "2026-12-29T18:35:04.509Z",
+          "appliedAt": "2026-12-29T18:35:04.539Z"
         },
         {
           "id": "batch-p5-02-prioridade-boa-livros-item-03",
           "linkId": "lnk-ab-art-prato-equilibrado__book-emagreca",
-          "plannedChangeId": "chg-lnk-ab-art-prato-equilibrado__book-emagreca",
+          "plannedChangeId": "chg-lnk-ab-art-prato-equilibrado__book-emagreca-1798569304856-7",
           "articleId": "art-prato-equilibrado",
           "articleTitle": "Como Montar um Prato Equilibrado em Todas as Refeições",
           "articleSlug": "como-montar-um-prato-equilibrado",
@@ -390,20 +394,20 @@
           "priorityTier": "good",
           "priorityLabel": "PRIORIDADE BOA (70–84)",
           "justification": "[Regra local] Sobreposição lexical com a proposta temática de \"Emagreça de uma Vez por Todas\".",
-          "editorialRiskFlag": "Âncora encontrada apenas em parágrafo de aviso/orientação profissional. Avaliar se é preferível usar paragraph_append ou escolher outro trecho.",
-          "anchorText": "emagrecimento",
-          "anchorBlock": 62,
+          "editorialRiskFlag": null,
+          "anchorText": "Emagreça de uma Vez por Todas",
+          "anchorBlock": null,
           "anchorTotalBlocks": 65,
           "anchorOccurrences": 1,
-          "anchorIsDisclaimer": true,
-          "insertionMode": "anchor_wrap",
-          "excerptOriginal": "<p>Vale lembrar que estas orientações têm caráter informativo e geral. Pessoas com condições específicas de saúde, alergias, intolerâncias, gestantes, atletas ou quem busca objetivos clínicos ou de emagrecimento individualizados devem contar com avaliação de médico ou nutricionista, que poderá ajustar quantidades, grupos e horários conforme cada organismo e realidade.</p>",
-          "excerptProposed": "<p>Vale lembrar que estas orientações têm caráter informativo e geral. Pessoas com condições específicas de saúde, alergias, intolerâncias, gestantes, atletas ou quem busca objetivos clínicos ou de <a href=\"/livros/emagreca-de-uma-vez-por-todas\">emagrecimento</a> individualizados devem contar com avaliação de médico ou nutricionista, que poderá ajustar quantidades, grupos e horários conforme cada organismo e realidade.</p>",
+          "anchorIsDisclaimer": false,
+          "insertionMode": "paragraph_append",
+          "excerptOriginal": "(novo parágrafo ao final do artigo)",
+          "excerptProposed": "<p>Para quem deseja levar esse olhar equilibrado para além de uma única refeição e construir uma relação mais leve com a alimentação e a rotina, vale conhecer o livro <a href=\"/livros/emagreca-de-uma-vez-por-todas\">Emagreça de uma Vez por Todas</a>.</p>",
           "beforeHash": "6f4fedd2da5da57d3cb41055818f6851d8a1941abe52d42bb078dd9771cb0806",
-          "afterHash": "c4bf43c31f325fe1d9f60bf2b131d81f9a7d4b599e0eca0c3acd6c8f71e26326",
+          "afterHash": "66243e9368725d4f274d2b592fec601a62a0e04e9a10e3da644f6ca7b5f78b0a",
           "beforeFileHashes": {
-            "articlesTs": "dea9eb84db673af22aee13d8fb6a904508df27c8f4550a704552eb294440bb20",
-            "storeJson": "6383cf57818adc4af6ee8ffafb22c3665fb44e51a6d941cc2ff167a552596642"
+            "articlesTs": "02d4de7d5011ce663d96a0ca905208dc91b963c68308efdec08b3bb3d3d55f86",
+            "storeJson": "01053eb9369f97e138ea3e68b565e43e115d63749b19b46ec384b0c3bcd2938c"
           },
           "limitProjection": {
             "articleLinksBefore": 1,
@@ -419,8 +423,10 @@
           },
           "targetIncomingBefore": 0,
           "targetIncomingAfter": 0,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "applied",
+          "decisionNotes": "Aprovado na revisão editorial automatizada (Lote 2): livro aborda diretamente montagem do prato e equilíbrio alimentar sem culpa, preservando intacto o aviso profissional.",
+          "reviewedAt": "2026-12-29T18:35:04.805Z",
+          "appliedAt": "2026-12-29T18:35:04.831Z"
         },
         {
           "id": "batch-p5-02-prioridade-boa-livros-item-04",
@@ -474,12 +480,13 @@
           },
           "targetIncomingBefore": 0,
           "targetIncomingAfter": 0,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "rejected",
+          "decisionNotes": "Descartado en revisión editorial (Lote 2): el artículo art-autoconhecimento-escolhas no aborda la ansiedad (0 menciones en 89 bloques), ya recibió un párrafo editorial final en el Lote 1 (hacia art-talentos-habilidades) y apilar un segundo párrafo hacia book-ansiedade resultaría forzado y ajeno a la intención de lectura. El libro ya queda enlazado desde art-pensamentos-negativos y art-pausas-mente-acelerada.",
+          "reviewedAt": "2026-12-29T18:35:04.209Z"
         }
       ],
       "createdAt": "2026-12-29T17:59:06.782Z",
-      "updatedAt": "2026-12-29T17:59:06.782Z"
+      "updatedAt": "2026-12-29T18:35:04.831Z"
     },
     {
       "id": "batch-p5-03-revisao-editorial",
@@ -487,10 +494,10 @@
       "title": "Lote 3 — Revisão Editorial (Pontuação 50–69)",
       "description": "Relações coerentes com pontuação intermediária (54–69) que exigem leitura humana cuidadosa para evitar links redundantes ou concentração excessiva no mesmo artigo.",
       "category": "review_candidates",
-      "status": "ready_for_review",
+      "status": "partially_approved",
       "requiresHumanReview": true,
       "recommendedForPreparation": false,
-      "executionOrderNote": "Ordem recomendada: 3º lote, opcional e seletivo (escolher apenas os links com valor real ao leitor).",
+      "executionOrderNote": "Lote finalizado: 7 propuestas aprobadas y aplicadas, 2 descartadas editorialmente, 0 pendientes.",
       "articlesInvolved": [
         "art-habitos-constantes",
         "art-prato-equilibrado",
@@ -511,7 +518,7 @@
         {
           "id": "batch-p5-03-revisao-editorial-item-01",
           "linkId": "lnk-aa-art-habitos-constantes__art-prato-equilibrado",
-          "plannedChangeId": "chg-lnk-aa-art-habitos-constantes__art-prato-equilibrado",
+          "plannedChangeId": "chg-lnk-aa-art-habitos-constantes__art-prato-equilibrado-1798569305117-8",
           "articleId": "art-habitos-constantes",
           "articleTitle": "Como construir hábitos saudáveis sem transformar a rotina em obrigação",
           "articleSlug": "como-construir-habitos-saudaveis-sem-obrigacao",
@@ -540,11 +547,11 @@
           "insertionMode": "anchor_wrap",
           "excerptOriginal": "<p>Uma alimentação equilibrada envolve variedade, regularidade e escolhas compatíveis com as necessidades de cada pessoa.</p>",
           "excerptProposed": "<p>Uma <a href=\"/artigos/como-montar-um-prato-equilibrado\">alimentação equilibrada</a> envolve variedade, regularidade e escolhas compatíveis com as necessidades de cada pessoa.</p>",
-          "beforeHash": "72c9659ff6a60bf605089205e0ae1d6a762bda550805737ef701d2dca8a1ee82",
-          "afterHash": "59759ed525d66fc363b7357cf4eaa682a5f03f64071690a21bceb667865c4640",
+          "beforeHash": "f6ccaed6081defd0c267b02acd11def80568dbae962c9e4b482c2e954ab724f5",
+          "afterHash": "8a61d20ac0f80ec252444a18a666192c3a1ed911d137e29cdc0f14d39af130f3",
           "beforeFileHashes": {
-            "articlesTs": "dea9eb84db673af22aee13d8fb6a904508df27c8f4550a704552eb294440bb20",
-            "storeJson": "6383cf57818adc4af6ee8ffafb22c3665fb44e51a6d941cc2ff167a552596642"
+            "articlesTs": "4b174d708123345144156680e382382a0d450e272fbab118e33aa0da85131865",
+            "storeJson": "752299be2fdb08261dac0162397d11260157328626c753f1fe9a220341ab2da6"
           },
           "limitProjection": {
             "articleLinksBefore": 0,
@@ -560,13 +567,15 @@
           },
           "targetIncomingBefore": 0,
           "targetIncomingAfter": 1,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "applied",
+          "decisionNotes": "Aprovado na revisão editorial automatizada (Lote 3): mesma categoria, âncora natural e elimina o último artigo sem link contextual de entrada (art-prato-equilibrado).",
+          "reviewedAt": "2026-12-29T18:35:05.063Z",
+          "appliedAt": "2026-12-29T18:35:05.091Z"
         },
         {
           "id": "batch-p5-03-revisao-editorial-item-02",
           "linkId": "lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio",
-          "plannedChangeId": "chg-lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio",
+          "plannedChangeId": "chg-lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio-1798569305392-9",
           "articleId": "art-habitos-constantes",
           "articleTitle": "Como construir hábitos saudáveis sem transformar a rotina em obrigação",
           "articleSlug": "como-construir-habitos-saudaveis-sem-obrigacao",
@@ -595,11 +604,11 @@
           "insertionMode": "anchor_wrap",
           "excerptOriginal": "<p>A prática regular de atividade física pode contribuir para a saúde e o bem-estar, mas sua incorporação precisa respeitar as condições individuais.</p>",
           "excerptProposed": "<p>A prática regular de atividade física pode contribuir para a saúde e o <a href=\"/artigos/cinco-pilares-vida-equilibrada\">bem-estar</a>, mas sua incorporação precisa respeitar as condições individuais.</p>",
-          "beforeHash": "72c9659ff6a60bf605089205e0ae1d6a762bda550805737ef701d2dca8a1ee82",
-          "afterHash": "a1195dd18ba0d3e5d124103d27ea21842793fe052e953892029485b2796c9919",
+          "beforeHash": "8a61d20ac0f80ec252444a18a666192c3a1ed911d137e29cdc0f14d39af130f3",
+          "afterHash": "5587757b327bb71a78acb2c595e7758ca57a319ef84236679a9af92f19926b63",
           "beforeFileHashes": {
-            "articlesTs": "dea9eb84db673af22aee13d8fb6a904508df27c8f4550a704552eb294440bb20",
-            "storeJson": "6383cf57818adc4af6ee8ffafb22c3665fb44e51a6d941cc2ff167a552596642"
+            "articlesTs": "454d12665cb323eb12c2ccb786a1465148e079c42c6713c4f184fc8ca2b27c9b",
+            "storeJson": "79d25e82f8f8824173216852fa26623af928e68fc49dcd7a8920a4c40d0eaab1"
           },
           "limitProjection": {
             "articleLinksBefore": 1,
@@ -615,13 +624,15 @@
           },
           "targetIncomingBefore": 1,
           "targetIncomingAfter": 2,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "applied",
+          "decisionNotes": "Aprovado na revisão editorial automatizada (Lote 3): conecta hábitos cotidianos à visão integrada dos cinco pilares com âncora natural e fora de avisos.",
+          "reviewedAt": "2026-12-29T18:35:05.333Z",
+          "appliedAt": "2026-12-29T18:35:05.362Z"
         },
         {
           "id": "batch-p5-03-revisao-editorial-item-03",
           "linkId": "lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos",
-          "plannedChangeId": "chg-lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos",
+          "plannedChangeId": "chg-lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos-1798569305574-10",
           "articleId": "art-pausas-mente-acelerada",
           "articleTitle": "Pequenas pausas para desacelerar quando a mente não para",
           "articleSlug": "pequenas-pausas-para-desacelerar-a-mente",
@@ -642,19 +653,19 @@
           "priorityLabel": "REVISÃO (50–69)",
           "justification": "[Regra local] Mesma categoria (Ansiedade e Saúde Emocional).",
           "editorialRiskFlag": null,
-          "anchorText": "Pensamentos",
-          "anchorBlock": 2,
+          "anchorText": "pensamentos difíceis",
+          "anchorBlock": 59,
           "anchorTotalBlocks": 83,
           "anchorOccurrences": 6,
           "anchorIsDisclaimer": false,
           "insertionMode": "anchor_wrap",
-          "excerptOriginal": "<p>Nessas situações, a sensação de aceleração pode acompanhar a pessoa durante boa parte do dia. Pensamentos sobre tarefas pendentes se misturam a preocupações futuras, acontecimentos passados e decisões que ainda precisam ser tomadas. Até atividades simples podem parecer mais difíceis quando a atenção está constantemente dividida.</p>",
-          "excerptProposed": "<p>Nessas situações, a sensação de aceleração pode acompanhar a pessoa durante boa parte do dia. <a href=\"/artigos/como-identificar-pensamentos-negativos\">Pensamentos</a> sobre tarefas pendentes se misturam a preocupações futuras, acontecimentos passados e decisões que ainda precisam ser tomadas. Até atividades simples podem parecer mais difíceis quando a atenção está constantemente dividida.</p>",
+          "excerptOriginal": "<p>O objetivo de uma pausa consciente não é impedir definitivamente o aparecimento de pensamentos difíceis. Pensar, lembrar, antecipar e planejar fazem parte do funcionamento humano. A proposta é desenvolver uma relação menos automática com esse movimento.</p>",
+          "excerptProposed": "<p>O objetivo de uma pausa consciente não é impedir definitivamente o aparecimento de <a href=\"/artigos/como-identificar-pensamentos-negativos\">pensamentos difíceis</a>. Pensar, lembrar, antecipar e planejar fazem parte do funcionamento humano. A proposta é desenvolver uma relação menos automática com esse movimento.</p>",
           "beforeHash": "6b7e2275bb2c9ea4d2a74a03b55eb1417d6a787f3292e9834c226a22348434c9",
-          "afterHash": "3da7dd052c26c0c17e2fbcb7fc241c3c1f8b17bc76f2751b8b4a5aa77a256ec1",
+          "afterHash": "72bc3a2c3b5d699a4897d4b7b783f8367883e11f42b7f1c562cdbb75cf7cfec1",
           "beforeFileHashes": {
-            "articlesTs": "dea9eb84db673af22aee13d8fb6a904508df27c8f4550a704552eb294440bb20",
-            "storeJson": "6383cf57818adc4af6ee8ffafb22c3665fb44e51a6d941cc2ff167a552596642"
+            "articlesTs": "d41a145702038859f732fb401ffcc45d3607ab8cabf98fd8fbf40ec25b6a3512",
+            "storeJson": "944171ad7adeaf94ddb0076d6fbb3a54f9466af94cb2861859c3e3523381b4ed"
           },
           "limitProjection": {
             "articleLinksBefore": 0,
@@ -670,13 +681,15 @@
           },
           "targetIncomingBefore": 1,
           "targetIncomingAfter": 2,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "applied",
+          "decisionNotes": "Aprovado na revisão editorial automatizada (Lote 3): mesma categoria (Ansiedade e Saúde Emocional) e âncora descritiva natural.",
+          "reviewedAt": "2026-12-29T18:35:05.541Z",
+          "appliedAt": "2026-12-29T18:35:05.558Z"
         },
         {
           "id": "batch-p5-03-revisao-editorial-item-04",
           "linkId": "lnk-ab-art-pausas-mente-acelerada__book-ansiedade",
-          "plannedChangeId": "chg-lnk-ab-art-pausas-mente-acelerada__book-ansiedade",
+          "plannedChangeId": "chg-lnk-ab-art-pausas-mente-acelerada__book-ansiedade-1798569305753-11",
           "articleId": "art-pausas-mente-acelerada",
           "articleTitle": "Pequenas pausas para desacelerar quando a mente não para",
           "articleSlug": "pequenas-pausas-para-desacelerar-a-mente",
@@ -697,19 +710,19 @@
           "priorityLabel": "REVISÃO (50–69)",
           "justification": "[Regra local] Sobreposição lexical com a proposta temática de \"Acalme a Ansiedade\".",
           "editorialRiskFlag": null,
-          "anchorText": "ansiedade",
-          "anchorBlock": 24,
+          "anchorText": "Acalme a Ansiedade",
+          "anchorBlock": null,
           "anchorTotalBlocks": 83,
           "anchorOccurrences": 2,
           "anchorIsDisclaimer": false,
-          "insertionMode": "anchor_wrap",
-          "excerptOriginal": "<p>Esses sinais não significam necessariamente que exista um transtorno de ansiedade. Podem aparecer em períodos de estresse, cansaço ou excesso de responsabilidades. Quando são persistentes, intensos ou prejudicam a vida cotidiana, merecem atenção e, se necessário, avaliação profissional.</p>",
-          "excerptProposed": "<p>Esses sinais não significam necessariamente que exista um transtorno de <a href=\"/livros/acalme-a-ansiedade\">ansiedade</a>. Podem aparecer em períodos de estresse, cansaço ou excesso de responsabilidades. Quando são persistentes, intensos ou prejudicam a vida cotidiana, merecem atenção e, se necessário, avaliação profissional.</p>",
-          "beforeHash": "6b7e2275bb2c9ea4d2a74a03b55eb1417d6a787f3292e9834c226a22348434c9",
-          "afterHash": "01da3c9857769fa1aba52f852de8e630cc8bce503a1e651ffc59013c038701be",
+          "insertionMode": "paragraph_append",
+          "excerptOriginal": "(novo parágrafo ao final do artigo)",
+          "excerptProposed": "<p>Se a mente agitada tem acompanhado muitos dos seus dias, o livro <a href=\"/livros/acalme-a-ansiedade\">Acalme a Ansiedade</a> aprofunda práticas de atenção plena, respiração consciente e autocuidado para cultivar mais tranquilidade no cotidiano.</p>",
+          "beforeHash": "72bc3a2c3b5d699a4897d4b7b783f8367883e11f42b7f1c562cdbb75cf7cfec1",
+          "afterHash": "9634ce12db1ff1c40bb3dca3564a32a248f68c29af1615a427c9fd2b4df2b60d",
           "beforeFileHashes": {
-            "articlesTs": "dea9eb84db673af22aee13d8fb6a904508df27c8f4550a704552eb294440bb20",
-            "storeJson": "6383cf57818adc4af6ee8ffafb22c3665fb44e51a6d941cc2ff167a552596642"
+            "articlesTs": "2b4af6ae00cc91724d6327948c00064d17adc13242746984e64c560f3b5ce062",
+            "storeJson": "ac44ddf0bb55118e035db4830980ae6b3388c96927028beb365a964354ae5b1f"
           },
           "limitProjection": {
             "articleLinksBefore": 1,
@@ -725,13 +738,15 @@
           },
           "targetIncomingBefore": 0,
           "targetIncomingAfter": 0,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "applied",
+          "decisionNotes": "Aprovado na revisão editorial automatizada (Lote 3): livro diretamente voltado a mente agitada e pausas conscientes, evitando link comercial dentro de aviso sobre transtorno.",
+          "reviewedAt": "2026-12-29T18:35:05.709Z",
+          "appliedAt": "2026-12-29T18:35:05.733Z"
         },
         {
           "id": "batch-p5-03-revisao-editorial-item-05",
           "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-habitos-constantes",
-          "plannedChangeId": "chg-lnk-aa-art-cinco-pilares-equilibrio__art-habitos-constantes",
+          "plannedChangeId": "chg-lnk-aa-art-cinco-pilares-equilibrio__art-habitos-constantes-1798569305926-12",
           "articleId": "art-cinco-pilares-equilibrio",
           "articleTitle": "Os cinco pilares de uma vida mais equilibrada e conectada",
           "articleSlug": "cinco-pilares-vida-equilibrada",
@@ -752,19 +767,19 @@
           "priorityLabel": "REVISÃO (50–69)",
           "justification": "[Regra local] Palavras-chave em comum: autocuidado, qualidade de vida.",
           "editorialRiskFlag": null,
-          "anchorText": "rotina",
-          "anchorBlock": 1,
+          "anchorText": "rotina equilibrada",
+          "anchorBlock": 42,
           "anchorTotalBlocks": 109,
           "anchorOccurrences": 15,
           "anchorIsDisclaimer": false,
           "insertionMode": "anchor_wrap",
-          "excerptOriginal": "<p>Quando falamos em qualidade de vida, é comum pensar imediatamente em alimentação equilibrada, atividade física, descanso ou organização da rotina. Esses cuidados são importantes, mas representam apenas parte de uma experiência muito mais ampla. A maneira como nos relacionamos, as escolhas que fazemos, o ambiente em que vivemos e o espaço que reservamos para nós mesmos também influenciam a sensação de equilíbrio.</p>",
-          "excerptProposed": "<p>Quando falamos em qualidade de vida, é comum pensar imediatamente em alimentação equilibrada, atividade física, descanso ou organização da <a href=\"/artigos/como-construir-habitos-saudaveis-sem-obrigacao\">rotina</a>. Esses cuidados são importantes, mas representam apenas parte de uma experiência muito mais ampla. A maneira como nos relacionamos, as escolhas que fazemos, o ambiente em que vivemos e o espaço que reservamos para nós mesmos também influenciam a sensação de equilíbrio.</p>",
-          "beforeHash": "3342535463de28165cb70642f25b248fad773a1d64f7938173a879b849fefef6",
-          "afterHash": "96aca5ab019ed540b4ed421278e2ec35e63f79bc85f3aa5d93b43ec0ccca602a",
+          "excerptOriginal": "<p>Uma rotina equilibrada não é necessariamente aquela em que todos os dias são tranquilos ou perfeitamente organizados. É aquela que considera as diferentes necessidades humanas e reconhece que períodos de atividade precisam conviver com momentos de recuperação.</p>",
+          "excerptProposed": "<p>Uma <a href=\"/artigos/como-construir-habitos-saudaveis-sem-obrigacao\">rotina equilibrada</a> não é necessariamente aquela em que todos os dias são tranquilos ou perfeitamente organizados. É aquela que considera as diferentes necessidades humanas e reconhece que períodos de atividade precisam conviver com momentos de recuperação.</p>",
+          "beforeHash": "baba4557d7d4a4feff87924af24700ec67928f522417b01746de01a6eae5194f",
+          "afterHash": "010d318563e73b03bfca3ad62b56f28f580dedba13738556c48e34bac36d79b0",
           "beforeFileHashes": {
-            "articlesTs": "dea9eb84db673af22aee13d8fb6a904508df27c8f4550a704552eb294440bb20",
-            "storeJson": "6383cf57818adc4af6ee8ffafb22c3665fb44e51a6d941cc2ff167a552596642"
+            "articlesTs": "12c04b6967ecb451a1ee9f61d2a7975f5b76c4dfc96f6b7e0fdcdaaf3793232b",
+            "storeJson": "ae27e09b6b53f3a1f6c21278b31a87271c7b929eac7730e529b7981da25d69c7"
           },
           "limitProjection": {
             "articleLinksBefore": 1,
@@ -780,8 +795,10 @@
           },
           "targetIncomingBefore": 1,
           "targetIncomingAfter": 2,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "applied",
+          "decisionNotes": "Aprovado na revisão editorial automatizada (Lote 3): conexão natural entre ritmo equilibrado e construção de hábitos constantes.",
+          "reviewedAt": "2026-12-29T18:35:05.888Z",
+          "appliedAt": "2026-12-29T18:35:05.906Z"
         },
         {
           "id": "batch-p5-03-revisao-editorial-item-06",
@@ -835,8 +852,9 @@
           },
           "targetIncomingBefore": 2,
           "targetIncomingAfter": 3,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "rejected",
+          "decisionNotes": "Descartado en revisión editorial (Lote 3): relación temática débil (10/30), sin ancla natural exacta en el texto; el artículo destino (art-cinco-pilares-equilibrio) ya recibe enlaces entrantes más sólidos desde art-higiene-do-sono (Lote 1) y art-habitos-constantes (Lote 3). Evita además apilar dos párrafos finales consecutivos en art-pausas-mente-acelerada.",
+          "reviewedAt": "2026-12-29T18:35:04.210Z"
         },
         {
           "id": "batch-p5-03-revisao-editorial-item-07",
@@ -890,13 +908,14 @@
           },
           "targetIncomingBefore": 1,
           "targetIncomingAfter": 2,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "rejected",
+          "decisionNotes": "Descartado en revisión editorial (Lote 3): afinidad temática muy baja (6/30), categorías distintas, sin palabras clave compartidas ni ancla natural en el texto. El artículo destino (art-talentos-habilidades) ya cuenta con un enlace entrante mucho más pertinente desde art-autoconhecimento-escolhas (Lote 1).",
+          "reviewedAt": "2026-12-29T18:35:04.211Z"
         },
         {
           "id": "batch-p5-03-revisao-editorial-item-08",
           "linkId": "lnk-aa-art-habitos-constantes__art-higiene-do-sono",
-          "plannedChangeId": "chg-lnk-aa-art-habitos-constantes__art-higiene-do-sono",
+          "plannedChangeId": "chg-lnk-aa-art-habitos-constantes__art-higiene-do-sono-1798569306096-13",
           "articleId": "art-habitos-constantes",
           "articleTitle": "Como construir hábitos saudáveis sem transformar a rotina em obrigação",
           "articleSlug": "como-construir-habitos-saudaveis-sem-obrigacao",
@@ -917,19 +936,19 @@
           "priorityLabel": "REVISÃO (50–69)",
           "justification": "[Regra local] O artigo de destino ainda não possui links contextuais de entrada.",
           "editorialRiskFlag": null,
-          "anchorText": "sono",
+          "anchorText": "horários de sono",
           "anchorBlock": 35,
           "anchorTotalBlocks": 99,
           "anchorOccurrences": 1,
           "anchorIsDisclaimer": false,
           "insertionMode": "anchor_wrap",
           "excerptOriginal": "<p><strong>Para cuidar do descanso:</strong> observar os horários de sono e criar um período de transição entre as atividades do dia e o momento de dormir.</p>",
-          "excerptProposed": "<p><strong>Para cuidar do descanso:</strong> observar os horários de <a href=\"/artigos/higiene-do-sono-habitos-noite-reparadora\">sono</a> e criar um período de transição entre as atividades do dia e o momento de dormir.</p>",
-          "beforeHash": "72c9659ff6a60bf605089205e0ae1d6a762bda550805737ef701d2dca8a1ee82",
-          "afterHash": "e5cc93a5b7082bd53ad67cc410e4a897f06cefe914c64575ce679ddf24595338",
+          "excerptProposed": "<p><strong>Para cuidar do descanso:</strong> observar os <a href=\"/artigos/higiene-do-sono-habitos-noite-reparadora\">horários de sono</a> e criar um período de transição entre as atividades do dia e o momento de dormir.</p>",
+          "beforeHash": "5587757b327bb71a78acb2c595e7758ca57a319ef84236679a9af92f19926b63",
+          "afterHash": "6f8b04f129ed7769878c3cf706716a869633f5ae41cb61a0d364698e851b914b",
           "beforeFileHashes": {
-            "articlesTs": "dea9eb84db673af22aee13d8fb6a904508df27c8f4550a704552eb294440bb20",
-            "storeJson": "6383cf57818adc4af6ee8ffafb22c3665fb44e51a6d941cc2ff167a552596642"
+            "articlesTs": "0562abc5d7d0a5a6b12151ae7e034181c8b1a154ad764357e18ca169b023103b",
+            "storeJson": "0509c5863cb8de9af02f8a90226e7c35a3e91096c7712140f73d43b4c0d392a9"
           },
           "limitProjection": {
             "articleLinksBefore": 2,
@@ -945,13 +964,15 @@
           },
           "targetIncomingBefore": 1,
           "targetIncomingAfter": 2,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "applied",
+          "decisionNotes": "Aprovado na revisão editorial automatizada (Lote 3): alta utilidade prática entre cuidado com hábitos diários e higiene do sono.",
+          "reviewedAt": "2026-12-29T18:35:06.062Z",
+          "appliedAt": "2026-12-29T18:35:06.079Z"
         },
         {
           "id": "batch-p5-03-revisao-editorial-item-09",
           "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada",
-          "plannedChangeId": "chg-lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada",
+          "plannedChangeId": "chg-lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada-1798569306265-14",
           "articleId": "art-cinco-pilares-equilibrio",
           "articleTitle": "Os cinco pilares de uma vida mais equilibrada e conectada",
           "articleSlug": "cinco-pilares-vida-equilibrada",
@@ -980,11 +1001,11 @@
           "insertionMode": "anchor_wrap",
           "excerptOriginal": "<p>Também é possível criar pequenas pausas entre tarefas. Antes de iniciar uma nova atividade, observe como está se sentindo e identifique o que precisa da sua atenção naquele momento.</p>",
           "excerptProposed": "<p>Também é possível criar <a href=\"/artigos/pequenas-pausas-para-desacelerar-a-mente\">pequenas pausas</a> entre tarefas. Antes de iniciar uma nova atividade, observe como está se sentindo e identifique o que precisa da sua atenção naquele momento.</p>",
-          "beforeHash": "3342535463de28165cb70642f25b248fad773a1d64f7938173a879b849fefef6",
-          "afterHash": "0352c4c1ef18210b7117e90a107e9c0105fb3a751da04e3fc47ab4219123a2e2",
+          "beforeHash": "010d318563e73b03bfca3ad62b56f28f580dedba13738556c48e34bac36d79b0",
+          "afterHash": "2178889168f5ef38adf6b54edb0e3c6f79d3ced07b54a93597a706cd11a8bcbe",
           "beforeFileHashes": {
-            "articlesTs": "dea9eb84db673af22aee13d8fb6a904508df27c8f4550a704552eb294440bb20",
-            "storeJson": "6383cf57818adc4af6ee8ffafb22c3665fb44e51a6d941cc2ff167a552596642"
+            "articlesTs": "46f57046a7f71ac2a102c873b64f5c96c702f4bff5d4504c4eb6c40f85ade66d",
+            "storeJson": "5e2547d6fa378c3c61ff5e4c440cfb48566a0f5781122f83130c20ae11c8724b"
           },
           "limitProjection": {
             "articleLinksBefore": 2,
@@ -1000,12 +1021,14 @@
           },
           "targetIncomingBefore": 1,
           "targetIncomingAfter": 2,
-          "status": "pending_review",
-          "decisionNotes": ""
+          "status": "applied",
+          "decisionNotes": "Aprovado na revisão editorial automatizada (Lote 3): correspondência literal e natural dentro do pilar de Presença.",
+          "reviewedAt": "2026-12-29T18:35:06.233Z",
+          "appliedAt": "2026-12-29T18:35:06.248Z"
         }
       ],
       "createdAt": "2026-12-29T17:59:06.782Z",
-      "updatedAt": "2026-12-29T17:59:06.782Z"
+      "updatedAt": "2026-12-29T18:35:06.248Z"
     },
     {
       "id": "batch-p5-04-descarte-ou-justificativa",
@@ -1369,6 +1392,435 @@
   ],
   "history": [
     {
+      "id": "batch-hist-applied-1798569306415-42",
+      "action": "item_applied",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-09",
+      "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada",
+      "articleId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "approved",
+      "nextStatus": "applied",
+      "note": "Aplicado com sucesso via Phase 4 dual-file writer (2178889168f5).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.248Z"
+    },
+    {
+      "id": "batch-hist-approved-1798569306245-49",
+      "action": "item_approved",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-09",
+      "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada",
+      "articleId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado na revisão editorial automatizada (Lote 3): correspondência literal e natural dentro do pilar de Presença.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.233Z"
+    },
+    {
+      "id": "batch-hist-prep-1798569306245-40",
+      "action": "batch_plan_generated",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-09",
+      "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada",
+      "articleId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "pending_review",
+      "nextStatus": "pending_review",
+      "note": "Preparação atualizada com hashes ao vivo (010d318563e7 → 2178889168f5): Mantido anchor_wrap original no Bloco #38 (\"pequenas pausas\", seção Presença).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.233Z"
+    },
+    {
+      "id": "batch-hist-applied-1798569306230-39",
+      "action": "item_applied",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-08",
+      "linkId": "lnk-aa-art-habitos-constantes__art-higiene-do-sono",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "approved",
+      "nextStatus": "applied",
+      "note": "Aplicado com sucesso via Phase 4 dual-file writer (6f8b04f129ed).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.079Z"
+    },
+    {
+      "id": "batch-hist-approved-1798569306076-45",
+      "action": "item_approved",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-08",
+      "linkId": "lnk-aa-art-habitos-constantes__art-higiene-do-sono",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado na revisão editorial automatizada (Lote 3): alta utilidade prática entre cuidado com hábitos diários e higiene do sono.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.062Z"
+    },
+    {
+      "id": "batch-hist-prep-1798569306076-37",
+      "action": "batch_plan_generated",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-08",
+      "linkId": "lnk-aa-art-habitos-constantes__art-higiene-do-sono",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "pending_review",
+      "note": "Preparação atualizada com hashes ao vivo (5587757b327b → 6f8b04f129ed): Âncora refinada no Bloco #35 de \"sono\" para \"horários de sono\" (mais descritiva e útil ao leitor).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.062Z"
+    },
+    {
+      "id": "batch-hist-applied-1798569306059-36",
+      "action": "item_applied",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-05",
+      "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-habitos-constantes",
+      "articleId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "approved",
+      "nextStatus": "applied",
+      "note": "Aplicado com sucesso via Phase 4 dual-file writer (010d318563e7).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.906Z"
+    },
+    {
+      "id": "batch-hist-approved-1798569305904-39",
+      "action": "item_approved",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-05",
+      "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-habitos-constantes",
+      "articleId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado na revisão editorial automatizada (Lote 3): conexão natural entre ritmo equilibrado e construção de hábitos constantes.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.888Z"
+    },
+    {
+      "id": "batch-hist-prep-1798569305904-34",
+      "action": "batch_plan_generated",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-05",
+      "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-habitos-constantes",
+      "articleId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "pending_review",
+      "nextStatus": "pending_review",
+      "note": "Preparação atualizada com hashes ao vivo (baba4557d7d4 → 010d318563e7): Âncora refinada do Bloco #1 (\"rotina\", genérico) para o Bloco #42 (\"rotina equilibrada\", seção Ritmo, afastado do piloto no Bloco #3).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.888Z"
+    },
+    {
+      "id": "batch-hist-applied-1798569305884-33",
+      "action": "item_applied",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-04",
+      "linkId": "lnk-ab-art-pausas-mente-acelerada__book-ansiedade",
+      "articleId": "art-pausas-mente-acelerada",
+      "previousStatus": "approved",
+      "nextStatus": "applied",
+      "note": "Aplicado com sucesso via Phase 4 dual-file writer (9634ce12db1f).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.733Z"
+    },
+    {
+      "id": "batch-hist-approved-1798569305730-35",
+      "action": "item_approved",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-04",
+      "linkId": "lnk-ab-art-pausas-mente-acelerada__book-ansiedade",
+      "articleId": "art-pausas-mente-acelerada",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado na revisão editorial automatizada (Lote 3): livro diretamente voltado a mente agitada e pausas conscientes, evitando link comercial dentro de aviso sobre transtorno.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.709Z"
+    },
+    {
+      "id": "batch-hist-prep-1798569305730-31",
+      "action": "batch_plan_generated",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-04",
+      "linkId": "lnk-ab-art-pausas-mente-acelerada__book-ansiedade",
+      "articleId": "art-pausas-mente-acelerada",
+      "previousStatus": "pending_review",
+      "nextStatus": "pending_review",
+      "note": "Preparação atualizada com hashes ao vivo (72bc3a2c3b5d → 9634ce12db1f): Substituído anchor_wrap no Bloco #24 (\"transtorno de ansiedade\", parágrafo de cautela clínica) por paragraph_append com ponte editorial natural.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.709Z"
+    },
+    {
+      "id": "batch-hist-applied-1798569305706-30",
+      "action": "item_applied",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-03",
+      "linkId": "lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos",
+      "articleId": "art-pausas-mente-acelerada",
+      "previousStatus": "approved",
+      "nextStatus": "applied",
+      "note": "Aplicado com sucesso via Phase 4 dual-file writer (72bc3a2c3b5d).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.558Z"
+    },
+    {
+      "id": "batch-hist-approved-1798569305555-31",
+      "action": "item_approved",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-03",
+      "linkId": "lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos",
+      "articleId": "art-pausas-mente-acelerada",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado na revisão editorial automatizada (Lote 3): mesma categoria (Ansiedade e Saúde Emocional) e âncora descritiva natural.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.541Z"
+    },
+    {
+      "id": "batch-hist-prep-1798569305555-28",
+      "action": "batch_plan_generated",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-03",
+      "linkId": "lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos",
+      "articleId": "art-pausas-mente-acelerada",
+      "previousStatus": "pending_review",
+      "nextStatus": "pending_review",
+      "note": "Preparação atualizada com hashes ao vivo (6b7e2275bb2c → 72bc3a2c3b5d): Âncora refinada do Bloco #2 (\"Pensamentos\", genérico) para o Bloco #59 (\"pensamentos difíceis\", mais descritivo e semântico).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.541Z"
+    },
+    {
+      "id": "batch-hist-applied-1798569305538-27",
+      "action": "item_applied",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-02",
+      "linkId": "lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "approved",
+      "nextStatus": "applied",
+      "note": "Aplicado com sucesso via Phase 4 dual-file writer (5587757b327b).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.362Z"
+    },
+    {
+      "id": "batch-hist-approved-1798569305360-27",
+      "action": "item_approved",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-02",
+      "linkId": "lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado na revisão editorial automatizada (Lote 3): conecta hábitos cotidianos à visão integrada dos cinco pilares com âncora natural e fora de avisos.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.333Z"
+    },
+    {
+      "id": "batch-hist-prep-1798569305360-25",
+      "action": "batch_plan_generated",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-02",
+      "linkId": "lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "pending_review",
+      "note": "Preparação atualizada com hashes ao vivo (8a61d20ac0f8 → 5587757b327b): Mantido anchor_wrap original no Bloco #55 (\"bem-estar\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.333Z"
+    },
+    {
+      "id": "batch-hist-applied-1798569305331-24",
+      "action": "item_applied",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-01",
+      "linkId": "lnk-aa-art-habitos-constantes__art-prato-equilibrado",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "approved",
+      "nextStatus": "applied",
+      "note": "Aplicado com sucesso via Phase 4 dual-file writer (8a61d20ac0f8).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.091Z"
+    },
+    {
+      "id": "batch-hist-approved-1798569305089-23",
+      "action": "item_approved",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-01",
+      "linkId": "lnk-aa-art-habitos-constantes__art-prato-equilibrado",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado na revisão editorial automatizada (Lote 3): mesma categoria, âncora natural e elimina o último artigo sem link contextual de entrada (art-prato-equilibrado).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.063Z"
+    },
+    {
+      "id": "batch-hist-prep-1798569305089-22",
+      "action": "batch_plan_generated",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-01",
+      "linkId": "lnk-aa-art-habitos-constantes__art-prato-equilibrado",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "pending_review",
+      "note": "Preparação atualizada com hashes ao vivo (f6ccaed6081d → 8a61d20ac0f8): Mantido anchor_wrap original no Bloco #49 (\"alimentação equilibrada\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:05.063Z"
+    },
+    {
+      "id": "batch-hist-applied-1798569305061-21",
+      "action": "item_applied",
+      "batchId": "batch-p5-02-prioridade-boa-livros",
+      "itemId": "batch-p5-02-prioridade-boa-livros-item-03",
+      "linkId": "lnk-ab-art-prato-equilibrado__book-emagreca",
+      "articleId": "art-prato-equilibrado",
+      "previousStatus": "approved",
+      "nextStatus": "applied",
+      "note": "Aplicado com sucesso via Phase 4 dual-file writer (66243e936872).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.831Z"
+    },
+    {
+      "id": "batch-hist-approved-1798569304829-22",
+      "action": "item_approved",
+      "batchId": "batch-p5-02-prioridade-boa-livros",
+      "itemId": "batch-p5-02-prioridade-boa-livros-item-03",
+      "linkId": "lnk-ab-art-prato-equilibrado__book-emagreca",
+      "articleId": "art-prato-equilibrado",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado na revisão editorial automatizada (Lote 2): livro aborda diretamente montagem do prato e equilíbrio alimentar sem culpa, preservando intacto o aviso profissional.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.805Z"
+    },
+    {
+      "id": "batch-hist-prep-1798569304829-19",
+      "action": "batch_plan_generated",
+      "batchId": "batch-p5-02-prioridade-boa-livros",
+      "itemId": "batch-p5-02-prioridade-boa-livros-item-03",
+      "linkId": "lnk-ab-art-prato-equilibrado__book-emagreca",
+      "articleId": "art-prato-equilibrado",
+      "previousStatus": "pending_review",
+      "nextStatus": "pending_review",
+      "note": "Preparação atualizada com hashes ao vivo (6f4fedd2da5d → 66243e936872): Substituído anchor_wrap no Bloco #62 (aviso clínico/nutricional) por paragraph_append com ponte editorial natural após a conclusão.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.805Z"
+    },
+    {
+      "id": "batch-hist-applied-1798569304803-18",
+      "action": "item_applied",
+      "batchId": "batch-p5-02-prioridade-boa-livros",
+      "itemId": "batch-p5-02-prioridade-boa-livros-item-02",
+      "linkId": "lnk-ab-art-pensamentos-negativos__book-ansiedade",
+      "articleId": "art-pensamentos-negativos",
+      "previousStatus": "approved",
+      "nextStatus": "applied",
+      "note": "Aplicado com sucesso via Phase 4 dual-file writer (d0595e9db821).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.539Z"
+    },
+    {
+      "id": "batch-hist-approved-1798569304537-18",
+      "action": "item_approved",
+      "batchId": "batch-p5-02-prioridade-boa-livros",
+      "itemId": "batch-p5-02-prioridade-boa-livros-item-02",
+      "linkId": "lnk-ab-art-pensamentos-negativos__book-ansiedade",
+      "articleId": "art-pensamentos-negativos",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado na revisão editorial automatizada (Lote 2): correspondência direta com os capítulos de pensamentos automáticos e autocompaixão do livro, sem vincular dentro de aviso clínico.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.509Z"
+    },
+    {
+      "id": "batch-hist-prep-1798569304537-16",
+      "action": "batch_plan_generated",
+      "batchId": "batch-p5-02-prioridade-boa-livros",
+      "itemId": "batch-p5-02-prioridade-boa-livros-item-02",
+      "linkId": "lnk-ab-art-pensamentos-negativos__book-ansiedade",
+      "articleId": "art-pensamentos-negativos",
+      "previousStatus": "pending_review",
+      "nextStatus": "pending_review",
+      "note": "Preparação atualizada com hashes ao vivo (d65b5e4e458c → d0595e9db821): Substituído anchor_wrap no Bloco #59 (aviso clínico) por paragraph_append com ponte editorial natural após a conclusão.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.509Z"
+    },
+    {
+      "id": "batch-hist-applied-1798569304508-15",
+      "action": "item_applied",
+      "batchId": "batch-p5-02-prioridade-boa-livros",
+      "itemId": "batch-p5-02-prioridade-boa-livros-item-01",
+      "linkId": "lnk-ab-art-habitos-constantes__book-emagreca",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "approved",
+      "nextStatus": "applied",
+      "note": "Aplicado com sucesso via Phase 4 dual-file writer (f6ccaed6081d).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.270Z"
+    },
+    {
+      "id": "batch-hist-approved-1798569304269-14",
+      "action": "item_approved",
+      "batchId": "batch-p5-02-prioridade-boa-livros",
+      "itemId": "batch-p5-02-prioridade-boa-livros-item-01",
+      "linkId": "lnk-ab-art-habitos-constantes__book-emagreca",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado na revisão editorial automatizada (Lote 2): alta afinidade temática entre hábitos sustentáveis e Emagreça de uma Vez por Todas.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.212Z"
+    },
+    {
+      "id": "batch-hist-prep-1798569304269-13",
+      "action": "batch_plan_generated",
+      "batchId": "batch-p5-02-prioridade-boa-livros",
+      "itemId": "batch-p5-02-prioridade-boa-livros-item-01",
+      "linkId": "lnk-ab-art-habitos-constantes__book-emagreca",
+      "articleId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "pending_review",
+      "note": "Preparação atualizada com hashes ao vivo (72c9659ff6a6 → f6ccaed6081d): Âncora \"rotina saudável\" movida do Bloco #60 para o Bloco #99 (frase de fechamento, maior espaçamento dos links de artigos nos Blocos #35/#49/#55).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.212Z"
+    },
+    {
+      "id": "batch-hist-rejected-1798569304211-18",
+      "action": "item_rejected",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-07",
+      "linkId": "lnk-aa-art-pensamentos-negativos__art-talentos-habilidades",
+      "articleId": "art-pensamentos-negativos",
+      "previousStatus": "pending_review",
+      "nextStatus": "rejected",
+      "note": "Descartado en revisión editorial (Lote 3): afinidad temática muy baja (6/30), categorías distintas, sin palabras clave compartidas ni ancla natural en el texto. El artículo destino (art-talentos-habilidades) ya cuenta con un enlace entrante mucho más pertinente desde art-autoconhecimento-escolhas (Lote 1).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.211Z"
+    },
+    {
+      "id": "batch-hist-rejected-1798569304210-16",
+      "action": "item_rejected",
+      "batchId": "batch-p5-03-revisao-editorial",
+      "itemId": "batch-p5-03-revisao-editorial-item-06",
+      "linkId": "lnk-aa-art-pausas-mente-acelerada__art-cinco-pilares-equilibrio",
+      "articleId": "art-pausas-mente-acelerada",
+      "previousStatus": "pending_review",
+      "nextStatus": "rejected",
+      "note": "Descartado en revisión editorial (Lote 3): relación temática débil (10/30), sin ancla natural exacta en el texto; el artículo destino (art-cinco-pilares-equilibrio) ya recibe enlaces entrantes más sólidos desde art-higiene-do-sono (Lote 1) y art-habitos-constantes (Lote 3). Evita además apilar dos párrafos finales consecutivos en art-pausas-mente-acelerada.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.210Z"
+    },
+    {
+      "id": "batch-hist-rejected-1798569304210-13",
+      "action": "item_rejected",
+      "batchId": "batch-p5-02-prioridade-boa-livros",
+      "itemId": "batch-p5-02-prioridade-boa-livros-item-04",
+      "linkId": "lnk-ab-art-autoconhecimento-escolhas__book-ansiedade",
+      "articleId": "art-autoconhecimento-escolhas",
+      "previousStatus": "pending_review",
+      "nextStatus": "rejected",
+      "note": "Descartado en revisión editorial (Lote 2): el artículo art-autoconhecimento-escolhas no aborda la ansiedad (0 menciones en 89 bloques), ya recibió un párrafo editorial final en el Lote 1 (hacia art-talentos-habilidades) y apilar un segundo párrafo hacia book-ansiedade resultaría forzado y ajeno a la intención de lectura. El libro ya queda enlazado desde art-pensamentos-negativos y art-pausas-mente-acelerada.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:04.209Z"
+    },
+    {
       "id": "batch-hist-applied-1798568538789-9",
       "action": "item_applied",
       "batchId": "batch-p5-01-prioridade-boa-artigos",
@@ -1482,5 +1934,5 @@
     }
   ],
   "createdAt": "2026-12-29T17:59:06.782Z",
-  "updatedAt": "2026-12-29T18:22:18.098Z"
+  "updatedAt": "2026-12-29T18:35:06.248Z"
 }

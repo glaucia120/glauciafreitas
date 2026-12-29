@@ -43,7 +43,7 @@ export const INITIAL_ARTICLES: Article[] = [
 <p>Considere estas possibilidades:</p>
 <p><strong>Para melhorar a alimentação:</strong> planejar algumas refeições, incluir alimentos variados e evitar depender exclusivamente de opções improvisadas quando a rotina fica corrida.</p>
 <p><strong>Para movimentar o corpo:</strong> escolher uma atividade compatível com suas condições, seus interesses e seu nível de preparo físico.</p>
-<p><strong>Para cuidar do descanso:</strong> observar os horários de sono e criar um período de transição entre as atividades do dia e o momento de dormir.</p>
+<p><strong>Para cuidar do descanso:</strong> observar os <a href="/artigos/higiene-do-sono-habitos-noite-reparadora">horários de sono</a> e criar um período de transição entre as atividades do dia e o momento de dormir.</p>
 <p><strong>Para organizar melhor a rotina:</strong> reservar pequenos intervalos entre compromissos e evitar preencher todos os horários disponíveis.</p>
 <p>Essas ações não precisam ser implementadas simultaneamente. A prioridade deve ser aquela que faz mais sentido para sua realidade.</p>
 <h2>Como manter a constância quando a motivação diminui?</h2>
@@ -57,13 +57,13 @@ export const INITIAL_ARTICLES: Article[] = [
 <h2>Alimentação saudável não precisa significar restrição constante</h2>
 <p>A relação com a alimentação merece atenção especial quando falamos de hábitos saudáveis.</p>
 <p>Muitas pessoas começam tentando eliminar diversos alimentos, seguir regras rígidas ou reproduzir planos alimentares encontrados na internet. Esse tipo de abordagem pode gerar frustração quando não considera preferências, condições de saúde, orçamento, cultura alimentar e necessidades individuais.</p>
-<p>Uma alimentação equilibrada envolve variedade, regularidade e escolhas compatíveis com as necessidades de cada pessoa.</p>
+<p>Uma <a href="/artigos/como-montar-um-prato-equilibrado">alimentação equilibrada</a> envolve variedade, regularidade e escolhas compatíveis com as necessidades de cada pessoa.</p>
 <p>Planejar refeições com antecedência pode ajudar a evitar decisões tomadas exclusivamente pela pressa. Também é possível observar a presença de diferentes grupos alimentares, incluir frutas, verduras e legumes e considerar fontes variadas de proteínas e outros nutrientes.</p>
 <p>Isso não significa que todas as refeições precisam seguir um padrão rígido. A alimentação também está relacionada à convivência, à cultura e ao prazer.</p>
 <p>Quando existe uma necessidade nutricional específica, restrições alimentares ou uma condição de saúde, a orientação de um nutricionista ou outro profissional habilitado pode ajudar a encontrar uma estratégia adequada.</p>
 <p>O cuidado alimentar deve contribuir para a saúde, não se transformar em uma fonte permanente de culpa.</p>
 <h2>Movimento e descanso precisam fazer parte da mesma rotina</h2>
-<p>A prática regular de atividade física pode contribuir para a saúde e o bem-estar, mas sua incorporação precisa respeitar as condições individuais.</p>
+<p>A prática regular de atividade física pode contribuir para a saúde e o <a href="/artigos/cinco-pilares-vida-equilibrada">bem-estar</a>, mas sua incorporação precisa respeitar as condições individuais.</p>
 <p>Não é necessário começar com exercícios intensos ou estabelecer uma frequência incompatível com a experiência atual. Caminhadas, atividades recreativas, exercícios orientados e outras formas de movimento podem fazer parte de uma rotina mais ativa, conforme as possibilidades de cada pessoa.</p>
 <p>O mais importante é escolher uma atividade que possa ser realizada com segurança e que tenha alguma conexão com seus interesses.</p>
 <p>O descanso também merece atenção. Ele não representa uma interrupção improdutiva, mas uma necessidade importante para a recuperação física e mental.</p>
@@ -107,7 +107,7 @@ export const INITIAL_ARTICLES: Article[] = [
 <p>Algumas mudanças exigirão mais planejamento. Outras poderão ser incorporadas naturalmente. Haverá períodos de maior disposição e momentos em que será necessário simplificar as expectativas.</p>
 <p>O importante é compreender que cuidar da saúde não depende de recomeços constantes nem de decisões radicais. A continuidade costuma ser construída por meio de escolhas concretas, ajustadas à realidade e sustentadas por uma relação mais consciente com o próprio corpo e com o cotidiano.</p>
 <p>Em vez de tentar transformar sua vida inteira de uma vez, comece observando o que realmente precisa de atenção. Escolha uma mudança possível, experimente-a e aprenda com os resultados.</p>
-<p>Uma rotina saudável não precisa ser perfeita para ser valiosa. Precisa fazer sentido para quem vive nela.</p>`,
+<p>Uma <a href="/livros/emagreca-de-uma-vez-por-todas">rotina saudável</a> não precisa ser perfeita para ser valiosa. Precisa fazer sentido para quem vive nela.</p>`,
     featured_image_url: '/src/assets/images/category_healthy_habits_1798147553737.jpg',
     category_id: 'cat-emagrecimento',
     author_name: 'Glaucia Freitas',
@@ -195,7 +195,7 @@ export const INITIAL_ARTICLES: Article[] = [
 <h2>O que fazer quando as preocupações voltam logo depois da pausa?</h2>
 <p>É possível realizar um exercício de respiração, observar o ambiente ou escrever os pensamentos e, pouco depois, perceber que a mente voltou a se ocupar com as mesmas preocupações.</p>
 <p>Isso não significa que a prática não funcionou.</p>
-<p>O objetivo de uma pausa consciente não é impedir definitivamente o aparecimento de pensamentos difíceis. Pensar, lembrar, antecipar e planejar fazem parte do funcionamento humano. A proposta é desenvolver uma relação menos automática com esse movimento.</p>
+<p>O objetivo de uma pausa consciente não é impedir definitivamente o aparecimento de <a href="/artigos/como-identificar-pensamentos-negativos">pensamentos difíceis</a>. Pensar, lembrar, antecipar e planejar fazem parte do funcionamento humano. A proposta é desenvolver uma relação menos automática com esse movimento.</p>
 <p>Quando uma preocupação retornar, procure reconhecer sua presença sem transformar esse acontecimento em motivo de cobrança.</p>
 <p>Se houver uma ação possível, identifique o próximo passo concreto. Se não existir uma solução imediata, reconheça que aquela questão poderá ser retomada em outro momento.</p>
 <p>Também é importante compreender que algumas situações exigem mais do que pausas breves. Preocupações persistentes, crises de ansiedade, dificuldades importantes de sono ou sofrimento emocional que interfere na rotina merecem atenção especializada.</p>
@@ -219,7 +219,8 @@ export const INITIAL_ARTICLES: Article[] = [
 <p>Não é necessário esperar pelas férias, por uma mudança de trabalho ou por um período sem problemas para começar a cuidar da relação com o próprio ritmo.</p>
 <p>Uma respiração observada com atenção, alguns instantes de contato com o ambiente ou uma preocupação colocada no papel podem ser pontos de partida para uma rotina mais consciente.</p>
 <p>Essas práticas não substituem acompanhamento profissional quando necessário, mas oferecem um ponto de apoio gentil para cultivar presença e cuidado emocional no cotidiano.</p>
-<p>Desacelerar não significa fazer menos do que é importante. Significa reconhecer que você também precisa fazer parte das prioridades da sua própria vida.</p>`,
+<p>Desacelerar não significa fazer menos do que é importante. Significa reconhecer que você também precisa fazer parte das prioridades da sua própria vida.</p>
+<p>Se a mente agitada tem acompanhado muitos dos seus dias, o livro <a href="/livros/acalme-a-ansiedade">Acalme a Ansiedade</a> aprofunda práticas de atenção plena, respiração consciente e autocuidado para cultivar mais tranquilidade no cotidiano.</p>`,
     featured_image_url: '/src/assets/images/category_emotional_health_1798147554056.jpg',
     category_id: 'cat-ansiedade',
     author_name: 'Glaucia Freitas',
@@ -286,11 +287,11 @@ export const INITIAL_ARTICLES: Article[] = [
 <p>Desenvolver presença não significa impedir pensamentos sobre o passado ou o futuro. Planejar, lembrar e antecipar são capacidades necessárias. A proposta é reconhecer quando a atenção está distante da atividade atual e, quando possível, trazê-la de volta.</p>
 <p>Uma maneira de praticar é escolher uma atividade cotidiana e realizá-la com um pouco mais de atenção.</p>
 <p>Durante uma refeição, observe os sabores e a textura dos alimentos. Ao caminhar, perceba os sons, a temperatura e os movimentos do corpo. Em uma conversa, procure escutar sem preparar imediatamente uma resposta.</p>
-<p>Também é possível criar pequenas pausas entre tarefas. Antes de iniciar uma nova atividade, observe como está se sentindo e identifique o que precisa da sua atenção naquele momento.</p>
+<p>Também é possível criar <a href="/artigos/pequenas-pausas-para-desacelerar-a-mente">pequenas pausas</a> entre tarefas. Antes de iniciar uma nova atividade, observe como está se sentindo e identifique o que precisa da sua atenção naquele momento.</p>
 <p>A presença inclui ainda a capacidade de reconhecer emoções sem reagir automaticamente a todas elas. Perceber irritação, tristeza, ansiedade ou entusiasmo pode ajudar a compreender melhor as próprias necessidades.</p>
 <p>Não é necessário transformar cada momento em um exercício formal. Pequenas oportunidades de atenção consciente já permitem desenvolver uma relação mais próxima com as experiências cotidianas.</p>
 <h2>4. Ritmo: equilibrar responsabilidades, ação e descanso</h2>
-<p>Uma rotina equilibrada não é necessariamente aquela em que todos os dias são tranquilos ou perfeitamente organizados. É aquela que considera as diferentes necessidades humanas e reconhece que períodos de atividade precisam conviver com momentos de recuperação.</p>
+<p>Uma <a href="/artigos/como-construir-habitos-saudaveis-sem-obrigacao">rotina equilibrada</a> não é necessariamente aquela em que todos os dias são tranquilos ou perfeitamente organizados. É aquela que considera as diferentes necessidades humanas e reconhece que períodos de atividade precisam conviver com momentos de recuperação.</p>
 <p>O problema surge quando a aceleração se torna permanente. Compromissos são acumulados, intervalos desaparecem e o descanso passa a ser tratado como algo que só pode acontecer depois que todas as tarefas forem concluídas.</p>
 <p>Como sempre existe alguma responsabilidade esperando atenção, essa condição pode fazer com que o descanso seja continuamente adiado.</p>
 <p>Respeitar o próprio ritmo começa com a observação dos limites reais. Isso inclui reconhecer horários de maior disposição, identificar atividades que provocam desgaste e perceber quando a agenda está exigindo mais do que é possível sustentar.</p>
@@ -572,7 +573,8 @@ export const INITIAL_ARTICLES: Article[] = [
 <p>Vale lembrar que estas orientações têm caráter informativo e geral. Pessoas com condições específicas de saúde, alergias, intolerâncias, gestantes, atletas ou quem busca objetivos clínicos ou de emagrecimento individualizados devem contar com avaliação de médico ou nutricionista, que poderá ajustar quantidades, grupos e horários conforme cada organismo e realidade.</p>
 <h2>Conclusão</h2>
 <p>Aprender como montar um prato equilibrado é uma das habilidades mais práticas e libertadoras para cuidar da alimentação no dia a dia. Em vez de depender de regras temporárias ou listas intermináveis de proibições, você passa a contar com um mapa simples que funciona na cozinha de casa, no restaurante, nos dias tranquilos e nas semanas cheias.</p>
-<p>Quando vegetais, proteínas, carboidratos de qualidade e pequenas porções de gorduras boas ocupam seu espaço de forma harmoniosa, comer deixa de ser uma fonte constante de culpa e volta a cumprir seu papel natural: nutrir, sustentar e proporcionar prazer. Não é preciso acertar perfeitamente em cada refeição para colher os benefícios dessa consciência; basta observar seu próximo prato com um pouco mais de cuidado e escolher o próximo ajuste possível.</p>`,
+<p>Quando vegetais, proteínas, carboidratos de qualidade e pequenas porções de gorduras boas ocupam seu espaço de forma harmoniosa, comer deixa de ser uma fonte constante de culpa e volta a cumprir seu papel natural: nutrir, sustentar e proporcionar prazer. Não é preciso acertar perfeitamente em cada refeição para colher os benefícios dessa consciência; basta observar seu próximo prato com um pouco mais de cuidado e escolher o próximo ajuste possível.</p>
+<p>Para quem deseja levar esse olhar equilibrado para além de uma única refeição e construir uma relação mais leve com a alimentação e a rotina, vale conhecer o livro <a href="/livros/emagreca-de-uma-vez-por-todas">Emagreça de uma Vez por Todas</a>.</p>`,
     featured_image_url: '/src/assets/images/article_prato_equilibrado_1798317088189.jpg',
     featured_image_alt:
       'Prato equilibrado servido à mesa com metade de salada de folhas e legumes coloridos, arroz com feijão, peito de frango grelhado e azeite de oliva.',
@@ -667,7 +669,8 @@ export const INITIAL_ARTICLES: Article[] = [
 <p>Quando os pensamentos negativos são muito frequentes, intensos ou difíceis de interromper, quando prejudicam o sono, o trabalho, os estudos ou os relacionamentos, ou quando vêm acompanhados de sofrimento emocional persistente, ansiedade intensa ou desesperança, procurar um psicólogo ou médico qualificado é um passo fundamental. Buscar acompanhamento não significa fraqueza; é uma forma concreta de cuidado com a própria saúde.</p>
 <h2>Conclusão</h2>
 <p>Aprender <strong>como lidar com pensamentos negativos</strong> começa muito antes de tentar modificá-los: começa pela capacidade de reconhecê-los enquanto acontecem. Quando você entende que uma ideia automática não é uma verdade definitiva — e sim uma hipótese moldada pelo momento, pelo cansaço ou por padrões antigos —, recupera espaço para escolher como responder.</p>
-<p>Não é necessário silenciar cada dúvida nem transformar todos os dias em uma experiência leve e positiva. Ao praticar a observação paciente, diferenciar fatos de suposições e tratar a si mesmo com mais honestidade e respeito, o diálogo interno tende a se tornar menos rígido e mais favorável ao seu bem-estar emocional. O primeiro passo pode ser simples: da próxima vez que uma frase dura surgir na sua mente, faça uma pausa e pergunte se ela é mesmo um fato ou apenas mais um pensamento pedindo olhar atento.</p>`,
+<p>Não é necessário silenciar cada dúvida nem transformar todos os dias em uma experiência leve e positiva. Ao praticar a observação paciente, diferenciar fatos de suposições e tratar a si mesmo com mais honestidade e respeito, o diálogo interno tende a se tornar menos rígido e mais favorável ao seu bem-estar emocional. O primeiro passo pode ser simples: da próxima vez que uma frase dura surgir na sua mente, faça uma pausa e pergunte se ela é mesmo um fato ou apenas mais um pensamento pedindo olhar atento.</p>
+<p>Se você deseja continuar observando esses padrões mentais com calma e autocompaixão, o livro <a href="/livros/acalme-a-ansiedade">Acalme a Ansiedade</a> reúne reflexões práticas sobre pensamentos automáticos, atenção plena e cuidado emocional no cotidiano.</p>`,
     featured_image_url: '/src/assets/images/article_pensamentos_negativos_1798460502136.jpg',
     featured_image_alt:
       'Pessoa em um ambiente tranquilo e iluminado pela luz natural, escrevendo reflexões em um caderno aberto próximo a uma janela com plantas verdes.',

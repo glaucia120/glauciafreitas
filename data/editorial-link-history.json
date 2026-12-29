@@ -2,6 +2,156 @@
   "schemaVersion": 1,
   "events": [
     {
+      "id": "hist-audit-l2l3-1798569306423",
+      "action": "audit_executed",
+      "note": "Auditoria pós-execução dos Lotes 2 e 3: 0 erro(s), 0 alerta(s), 0 artigo(s) isolado(s), 0 sem entrada, 0 sem saída, 18 implementado(s), 6 pendente(s).",
+      "actor": "local_script",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada-1798569306423-13",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada",
+      "contentId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Aplicada e verificada (batch-p5-03-revisao-editorial): chg-lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada-1798569306265-14 (art-cinco-pilares-equilibrio → art-pausas-mente-acelerada, modo anchor_wrap, âncora \"pequenas pausas\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-habitos-constantes__art-higiene-do-sono-1798569306423-12",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-habitos-constantes__art-higiene-do-sono",
+      "contentId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Aplicada e verificada (batch-p5-03-revisao-editorial): chg-lnk-aa-art-habitos-constantes__art-higiene-do-sono-1798569306096-13 (art-habitos-constantes → art-higiene-do-sono, modo anchor_wrap, âncora \"horários de sono\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-rej-lnk-aa-art-pensamentos-negativos__art-talentos-habilidades-1798569306423-11",
+      "action": "proposal_rejected",
+      "linkId": "lnk-aa-art-pensamentos-negativos__art-talentos-habilidades",
+      "contentId": "art-pensamentos-negativos",
+      "previousStatus": "pending_review",
+      "nextStatus": "rejected",
+      "note": "Descartado en revisión editorial (Lote 3): afinidad temática muy baja (6/30), categorías distintas, sin palabras clave compartidas ni ancla natural en el texto. El artículo destino (art-talentos-habilidades) ya cuenta con un enlace entrante mucho más pertinente desde art-autoconhecimento-escolhas (Lote 1).",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-rej-lnk-aa-art-pausas-mente-acelerada__art-cinco-pilares-equilibrio-1798569306423-10",
+      "action": "proposal_rejected",
+      "linkId": "lnk-aa-art-pausas-mente-acelerada__art-cinco-pilares-equilibrio",
+      "contentId": "art-pausas-mente-acelerada",
+      "previousStatus": "pending_review",
+      "nextStatus": "rejected",
+      "note": "Descartado en revisión editorial (Lote 3): relación temática débil (10/30), sin ancla natural exacta en el texto; el artículo destino (art-cinco-pilares-equilibrio) ya recibe enlaces entrantes más sólidos desde art-higiene-do-sono (Lote 1) y art-habitos-constantes (Lote 3). Evita además apilar dos párrafos finales consecutivos en art-pausas-mente-acelerada.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-cinco-pilares-equilibrio__art-habitos-constantes-1798569306423-9",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-habitos-constantes",
+      "contentId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Aplicada e verificada (batch-p5-03-revisao-editorial): chg-lnk-aa-art-cinco-pilares-equilibrio__art-habitos-constantes-1798569305926-12 (art-cinco-pilares-equilibrio → art-habitos-constantes, modo anchor_wrap, âncora \"rotina equilibrada\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-impl-lnk-ab-art-pausas-mente-acelerada__book-ansiedade-1798569306423-8",
+      "action": "proposal_implemented",
+      "linkId": "lnk-ab-art-pausas-mente-acelerada__book-ansiedade",
+      "contentId": "art-pausas-mente-acelerada",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Aplicada e verificada (batch-p5-03-revisao-editorial): chg-lnk-ab-art-pausas-mente-acelerada__book-ansiedade-1798569305753-11 (art-pausas-mente-acelerada → book-ansiedade, modo paragraph_append, âncora \"Acalme a Ansiedade\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos-1798569306423-7",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos",
+      "contentId": "art-pausas-mente-acelerada",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Aplicada e verificada (batch-p5-03-revisao-editorial): chg-lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos-1798569305574-10 (art-pausas-mente-acelerada → art-pensamentos-negativos, modo anchor_wrap, âncora \"pensamentos difíceis\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio-1798569306423-6",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio",
+      "contentId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Aplicada e verificada (batch-p5-03-revisao-editorial): chg-lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio-1798569305392-9 (art-habitos-constantes → art-cinco-pilares-equilibrio, modo anchor_wrap, âncora \"bem-estar\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-habitos-constantes__art-prato-equilibrado-1798569306423-5",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-habitos-constantes__art-prato-equilibrado",
+      "contentId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Aplicada e verificada (batch-p5-03-revisao-editorial): chg-lnk-aa-art-habitos-constantes__art-prato-equilibrado-1798569305117-8 (art-habitos-constantes → art-prato-equilibrado, modo anchor_wrap, âncora \"alimentação equilibrada\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-rej-lnk-ab-art-autoconhecimento-escolhas__book-ansiedade-1798569306423-4",
+      "action": "proposal_rejected",
+      "linkId": "lnk-ab-art-autoconhecimento-escolhas__book-ansiedade",
+      "contentId": "art-autoconhecimento-escolhas",
+      "previousStatus": "pending_review",
+      "nextStatus": "rejected",
+      "note": "Descartado en revisión editorial (Lote 2): el artículo art-autoconhecimento-escolhas no aborda la ansiedad (0 menciones en 89 bloques), ya recibió un párrafo editorial final en el Lote 1 (hacia art-talentos-habilidades) y apilar un segundo párrafo hacia book-ansiedade resultaría forzado y ajeno a la intención de lectura. El libro ya queda enlazado desde art-pensamentos-negativos y art-pausas-mente-acelerada.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-impl-lnk-ab-art-prato-equilibrado__book-emagreca-1798569306423-3",
+      "action": "proposal_implemented",
+      "linkId": "lnk-ab-art-prato-equilibrado__book-emagreca",
+      "contentId": "art-prato-equilibrado",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Aplicada e verificada (batch-p5-02-prioridade-boa-livros): chg-lnk-ab-art-prato-equilibrado__book-emagreca-1798569304856-7 (art-prato-equilibrado → book-emagreca, modo paragraph_append, âncora \"Emagreça de uma Vez por Todas\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-impl-lnk-ab-art-pensamentos-negativos__book-ansiedade-1798569306423-2",
+      "action": "proposal_implemented",
+      "linkId": "lnk-ab-art-pensamentos-negativos__book-ansiedade",
+      "contentId": "art-pensamentos-negativos",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Aplicada e verificada (batch-p5-02-prioridade-boa-livros): chg-lnk-ab-art-pensamentos-negativos__book-ansiedade-1798569304566-6 (art-pensamentos-negativos → book-ansiedade, modo paragraph_append, âncora \"Acalme a Ansiedade\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
+      "id": "hist-impl-lnk-ab-art-habitos-constantes__book-emagreca-1798569306423-1",
+      "action": "proposal_implemented",
+      "linkId": "lnk-ab-art-habitos-constantes__book-emagreca",
+      "contentId": "art-habitos-constantes",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Aplicada e verificada (batch-p5-02-prioridade-boa-livros): chg-lnk-ab-art-habitos-constantes__book-emagreca-1798569304298-5 (art-habitos-constantes → book-emagreca, modo anchor_wrap, âncora \"rotina saudável\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:35:06.423Z"
+    },
+    {
       "id": "hist-audit-sync-1798568831233",
       "action": "audit_executed",
       "note": "Auditoria pós-sincronização (Fases 1–6): 0 erro(s), 0 alerta(s), 22 oportunidade(s), 0 artigo(s) isolado(s), 8 link(s) implementado(s), 19 proposta(s) pendente(s).",

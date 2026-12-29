@@ -89,8 +89,8 @@
       "sourceId": "art-habitos-constantes",
       "targetId": "book-emagreca",
       "type": "article_to_book",
-      "anchorText": "Emagreça de uma Vez por Todas",
-      "location": "A definir na revisão humana (trecho de aprofundamento ou encerramento)",
+      "anchorText": "rotina saudável",
+      "location": "Bloco #99 do corpo publicado",
       "justification": "[Regra local] Temas em comum com o livro: hábitos saudáveis, qualidade de vida.",
       "relevanceScore": 83,
       "scoreBreakdown": {
@@ -101,10 +101,12 @@
         "architectureBalance": 7
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Sugestão opcional (até 1 link contextual para livro por artigo). Exige revisão humana.",
+      "status": "implemented",
+      "notes": "Aplicada no lote batch-p5-02-prioridade-boa-livros (chg-lnk-ab-art-habitos-constantes__book-emagreca-1798569304298-5) em 2026-12-29T18:35:04.270Z e verificada no HTML publicado.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "approvedAt": "2026-12-29T18:35:04.212Z",
+      "implementedAt": "2026-12-29T18:35:04.270Z"
     },
     {
       "id": "lnk-aa-art-autoconhecimento-escolhas__art-talentos-habilidades",
@@ -208,7 +210,7 @@
       "targetId": "book-ansiedade",
       "type": "article_to_book",
       "anchorText": "Acalme a Ansiedade",
-      "location": "A definir na revisão humana (trecho de aprofundamento ou encerramento)",
+      "location": "Parágrafo de ponte editorial ao final do artigo",
       "justification": "[Regra local] Temas em comum com o livro: saúde emocional.",
       "relevanceScore": 77,
       "scoreBreakdown": {
@@ -219,10 +221,12 @@
         "architectureBalance": 7
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Sugestão opcional (até 1 link contextual para livro por artigo). Exige revisão humana.",
+      "status": "implemented",
+      "notes": "Aplicada no lote batch-p5-02-prioridade-boa-livros (chg-lnk-ab-art-pensamentos-negativos__book-ansiedade-1798569304566-6) em 2026-12-29T18:35:04.539Z e verificada no HTML publicado.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "approvedAt": "2026-12-29T18:35:04.509Z",
+      "implementedAt": "2026-12-29T18:35:04.539Z"
     },
     {
       "id": "lnk-ab-art-prato-equilibrado__book-emagreca",
@@ -230,7 +234,7 @@
       "targetId": "book-emagreca",
       "type": "article_to_book",
       "anchorText": "Emagreça de uma Vez por Todas",
-      "location": "A definir na revisão humana (trecho de aprofundamento ou encerramento)",
+      "location": "Parágrafo de ponte editorial ao final do artigo",
       "justification": "[Regra local] Sobreposição lexical com a proposta temática de \"Emagreça de uma Vez por Todas\".",
       "relevanceScore": 71,
       "scoreBreakdown": {
@@ -241,10 +245,12 @@
         "architectureBalance": 7
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Sugestão opcional (até 1 link contextual para livro por artigo). Exige revisão humana.",
+      "status": "implemented",
+      "notes": "Aplicada no lote batch-p5-02-prioridade-boa-livros (chg-lnk-ab-art-prato-equilibrado__book-emagreca-1798569304856-7) em 2026-12-29T18:35:04.831Z e verificada no HTML publicado.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "approvedAt": "2026-12-29T18:35:04.805Z",
+      "implementedAt": "2026-12-29T18:35:04.831Z"
     },
     {
       "id": "lnk-ab-art-autoconhecimento-escolhas__book-ansiedade",
@@ -263,18 +269,19 @@
         "architectureBalance": 7
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Sugestão opcional (até 1 link contextual para livro por artigo). Exige revisão humana.",
+      "status": "rejected",
+      "notes": "Descartado en revisión editorial (Lote 2): el artículo art-autoconhecimento-escolhas no aborda la ansiedad (0 menciones en 89 bloques), ya recibió un párrafo editorial final en el Lote 1 (hacia art-talentos-habilidades) y apilar un segundo párrafo hacia book-ansiedade resultaría forzado y ajeno a la intención de lectura. El libro ya queda enlazado desde art-pensamentos-negativos y art-pausas-mente-acelerada.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "rejectedAt": "2026-12-29T18:35:06.423Z"
     },
     {
       "id": "lnk-aa-art-habitos-constantes__art-prato-equilibrado",
       "sourceId": "art-habitos-constantes",
       "targetId": "art-prato-equilibrado",
       "type": "article_to_article",
-      "anchorText": "Como Montar um Prato Equilibrado em Todas as Refeições",
-      "location": "A definir na revisão humana (corpo do artigo)",
+      "anchorText": "alimentação equilibrada",
+      "location": "Bloco #49 do corpo publicado",
       "justification": "[Regra local] Mesma categoria (Emagrecimento e Hábitos Saudáveis). O artigo de destino ainda não possui links contextuais de entrada.",
       "relevanceScore": 69,
       "scoreBreakdown": {
@@ -285,18 +292,20 @@
         "architectureBalance": 10
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Pontuação heurística determinística baseada em categoria, palavras-chave e equilíbrio de links (não é avaliação semântica por IA).",
+      "status": "implemented",
+      "notes": "Aplicada no lote batch-p5-03-revisao-editorial (chg-lnk-aa-art-habitos-constantes__art-prato-equilibrado-1798569305117-8) em 2026-12-29T18:35:05.091Z e verificada no HTML publicado.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "approvedAt": "2026-12-29T18:35:05.063Z",
+      "implementedAt": "2026-12-29T18:35:05.091Z"
     },
     {
       "id": "lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio",
       "sourceId": "art-habitos-constantes",
       "targetId": "art-cinco-pilares-equilibrio",
       "type": "article_to_article",
-      "anchorText": "Os cinco pilares de uma vida mais equilibrada e conectada",
-      "location": "A definir na revisão humana (corpo do artigo)",
+      "anchorText": "bem-estar",
+      "location": "Bloco #55 do corpo publicado",
       "justification": "[Regra local] Palavras-chave em comum: qualidade de vida, autocuidado. O artigo de destino ainda não possui links contextuais de entrada.",
       "relevanceScore": 68,
       "scoreBreakdown": {
@@ -307,18 +316,20 @@
         "architectureBalance": 10
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Pontuação heurística determinística baseada em categoria, palavras-chave e equilíbrio de links (não é avaliação semântica por IA).",
+      "status": "implemented",
+      "notes": "Aplicada no lote batch-p5-03-revisao-editorial (chg-lnk-aa-art-habitos-constantes__art-cinco-pilares-equilibrio-1798569305392-9) em 2026-12-29T18:35:05.362Z e verificada no HTML publicado.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "approvedAt": "2026-12-29T18:35:05.333Z",
+      "implementedAt": "2026-12-29T18:35:05.362Z"
     },
     {
       "id": "lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos",
       "sourceId": "art-pausas-mente-acelerada",
       "targetId": "art-pensamentos-negativos",
       "type": "article_to_article",
-      "anchorText": "Como Identificar Pensamentos Negativos que Afetam o Bem-Estar",
-      "location": "A definir na revisão humana (corpo do artigo)",
+      "anchorText": "pensamentos difíceis",
+      "location": "Bloco #59 do corpo publicado",
       "justification": "[Regra local] Mesma categoria (Ansiedade e Saúde Emocional).",
       "relevanceScore": 67,
       "scoreBreakdown": {
@@ -329,10 +340,12 @@
         "architectureBalance": 5
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Pontuação heurística determinística baseada em categoria, palavras-chave e equilíbrio de links (não é avaliação semântica por IA).",
+      "status": "implemented",
+      "notes": "Aplicada no lote batch-p5-03-revisao-editorial (chg-lnk-aa-art-pausas-mente-acelerada__art-pensamentos-negativos-1798569305574-10) em 2026-12-29T18:35:05.558Z e verificada no HTML publicado.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "approvedAt": "2026-12-29T18:35:05.541Z",
+      "implementedAt": "2026-12-29T18:35:05.558Z"
     },
     {
       "id": "lnk-ab-art-higiene-do-sono__book-emagreca",
@@ -362,7 +375,7 @@
       "targetId": "book-ansiedade",
       "type": "article_to_book",
       "anchorText": "Acalme a Ansiedade",
-      "location": "A definir na revisão humana (trecho de aprofundamento ou encerramento)",
+      "location": "Parágrafo de ponte editorial ao final do artigo",
       "justification": "[Regra local] Sobreposição lexical com a proposta temática de \"Acalme a Ansiedade\".",
       "relevanceScore": 67,
       "scoreBreakdown": {
@@ -373,10 +386,12 @@
         "architectureBalance": 7
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Sugestão opcional (até 1 link contextual para livro por artigo). Exige revisão humana.",
+      "status": "implemented",
+      "notes": "Aplicada no lote batch-p5-03-revisao-editorial (chg-lnk-ab-art-pausas-mente-acelerada__book-ansiedade-1798569305753-11) em 2026-12-29T18:35:05.733Z e verificada no HTML publicado.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "approvedAt": "2026-12-29T18:35:05.709Z",
+      "implementedAt": "2026-12-29T18:35:05.733Z"
     },
     {
       "id": "lnk-ab-art-talentos-habilidades__book-ansiedade",
@@ -405,8 +420,8 @@
       "sourceId": "art-cinco-pilares-equilibrio",
       "targetId": "art-habitos-constantes",
       "type": "article_to_article",
-      "anchorText": "Como construir hábitos saudáveis sem transformar a rotina em obrigação",
-      "location": "A definir na revisão humana (corpo do artigo)",
+      "anchorText": "rotina equilibrada",
+      "location": "Bloco #42 do corpo publicado",
       "justification": "[Regra local] Palavras-chave em comum: autocuidado, qualidade de vida.",
       "relevanceScore": 63,
       "scoreBreakdown": {
@@ -417,10 +432,12 @@
         "architectureBalance": 5
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Pontuação heurística determinística baseada em categoria, palavras-chave e equilíbrio de links (não é avaliação semântica por IA).",
+      "status": "implemented",
+      "notes": "Aplicada no lote batch-p5-03-revisao-editorial (chg-lnk-aa-art-cinco-pilares-equilibrio__art-habitos-constantes-1798569305926-12) em 2026-12-29T18:35:05.906Z e verificada no HTML publicado.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "approvedAt": "2026-12-29T18:35:05.888Z",
+      "implementedAt": "2026-12-29T18:35:05.906Z"
     },
     {
       "id": "lnk-aa-art-pausas-mente-acelerada__art-cinco-pilares-equilibrio",
@@ -439,10 +456,11 @@
         "architectureBalance": 10
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Pontuação heurística determinística baseada em categoria, palavras-chave e equilíbrio de links (não é avaliação semântica por IA).",
+      "status": "rejected",
+      "notes": "Descartado en revisión editorial (Lote 3): relación temática débil (10/30), sin ancla natural exacta en el texto; el artículo destino (art-cinco-pilares-equilibrio) ya recibe enlaces entrantes más sólidos desde art-higiene-do-sono (Lote 1) y art-habitos-constantes (Lote 3). Evita además apilar dos párrafos finales consecutivos en art-pausas-mente-acelerada.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "rejectedAt": "2026-12-29T18:35:06.423Z"
     },
     {
       "id": "lnk-aa-art-pensamentos-negativos__art-talentos-habilidades",
@@ -461,18 +479,19 @@
         "architectureBalance": 10
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Pontuação heurística determinística baseada em categoria, palavras-chave e equilíbrio de links (não é avaliação semântica por IA).",
+      "status": "rejected",
+      "notes": "Descartado en revisión editorial (Lote 3): afinidad temática muy baja (6/30), categorías distintas, sin palabras clave compartidas ni ancla natural en el texto. El artículo destino (art-talentos-habilidades) ya cuenta con un enlace entrante mucho más pertinente desde art-autoconhecimento-escolhas (Lote 1).",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "rejectedAt": "2026-12-29T18:35:06.423Z"
     },
     {
       "id": "lnk-aa-art-habitos-constantes__art-higiene-do-sono",
       "sourceId": "art-habitos-constantes",
       "targetId": "art-higiene-do-sono",
       "type": "article_to_article",
-      "anchorText": "Higiene do Sono: Hábitos que Favorecem uma Noite Mais Reparadora",
-      "location": "A definir na revisão humana (corpo do artigo)",
+      "anchorText": "horários de sono",
+      "location": "Bloco #35 do corpo publicado",
       "justification": "[Regra local] O artigo de destino ainda não possui links contextuais de entrada.",
       "relevanceScore": 55,
       "scoreBreakdown": {
@@ -483,18 +502,20 @@
         "architectureBalance": 10
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Pontuação heurística determinística baseada em categoria, palavras-chave e equilíbrio de links (não é avaliação semântica por IA).",
+      "status": "implemented",
+      "notes": "Aplicada no lote batch-p5-03-revisao-editorial (chg-lnk-aa-art-habitos-constantes__art-higiene-do-sono-1798569306096-13) em 2026-12-29T18:35:06.079Z e verificada no HTML publicado.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "approvedAt": "2026-12-29T18:35:06.062Z",
+      "implementedAt": "2026-12-29T18:35:06.079Z"
     },
     {
       "id": "lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada",
       "sourceId": "art-cinco-pilares-equilibrio",
       "targetId": "art-pausas-mente-acelerada",
       "type": "article_to_article",
-      "anchorText": "Pequenas pausas para desacelerar quando a mente não para",
-      "location": "A definir na revisão humana (corpo do artigo)",
+      "anchorText": "pequenas pausas",
+      "location": "Bloco #38 do corpo publicado",
       "justification": "[Regra local] Palavras-chave em comum: atenção plena.",
       "relevanceScore": 54,
       "scoreBreakdown": {
@@ -505,10 +526,12 @@
         "architectureBalance": 5
       },
       "analysisSource": "local_rules",
-      "status": "pending_review",
-      "notes": "Pontuação heurística determinística baseada em categoria, palavras-chave e equilíbrio de links (não é avaliação semântica por IA).",
+      "status": "implemented",
+      "notes": "Aplicada no lote batch-p5-03-revisao-editorial (chg-lnk-aa-art-cinco-pilares-equilibrio__art-pausas-mente-acelerada-1798569306265-14) em 2026-12-29T18:35:06.248Z e verificada no HTML publicado.",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-29T18:35:06.423Z",
+      "approvedAt": "2026-12-29T18:35:06.233Z",
+      "implementedAt": "2026-12-29T18:35:06.248Z"
     },
     {
       "id": "lnk-aa-art-talentos-habilidades__art-pensamentos-negativos",
@@ -599,15 +622,15 @@
       "updatedAt": "2026-12-28T13:54:17.861Z"
     }
   ],
-  "lastAuditAt": "2026-12-29T18:27:11.232Z",
+  "lastAuditAt": "2026-12-29T18:35:06.423Z",
   "lastAuditSummary": {
     "errors": 0,
     "warnings": 0,
-    "opportunities": 22,
+    "opportunities": 6,
     "isolatedArticles": 0,
-    "missingIncomingLinks": 1,
-    "missingOutgoingLinks": 2,
-    "implementedLinks": 8,
-    "pendingProposals": 19
+    "missingIncomingLinks": 0,
+    "missingOutgoingLinks": 0,
+    "implementedLinks": 18,
+    "pendingProposals": 6
   }
 }
