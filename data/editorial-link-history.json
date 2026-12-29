@@ -2,6 +2,57 @@
   "schemaVersion": 1,
   "events": [
     {
+      "id": "hist-audit-sync-1798568831233",
+      "action": "audit_executed",
+      "note": "Auditoria pós-sincronização (Fases 1–6): 0 erro(s), 0 alerta(s), 22 oportunidade(s), 0 artigo(s) isolado(s), 8 link(s) implementado(s), 19 proposta(s) pendente(s).",
+      "actor": "local_script",
+      "createdAt": "2026-12-29T18:27:11.232Z"
+    },
+    {
+      "id": "hist-impl-lnk-ab-art-cinco-pilares-equilibrio__book-bem-estar-1798568831233-4",
+      "action": "proposal_implemented",
+      "linkId": "lnk-ab-art-cinco-pilares-equilibrio__book-bem-estar",
+      "contentId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "approved",
+      "nextStatus": "implemented",
+      "note": "Sincronização pós-aplicação (Piloto Fase 4): alteração chg-lnk-ab-art-cinco-pilares-equilibrio__book-bem-estar-1798566024016-1 aplicada em 2026-12-29T17:48:59.444Z (art-cinco-pilares-equilibrio → book-bem-estar, âncora \"bem-estar\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:27:11.232Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-higiene-do-sono__art-cinco-pilares-equilibrio-1798568831233-3",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-higiene-do-sono__art-cinco-pilares-equilibrio",
+      "contentId": "art-higiene-do-sono",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Sincronização pós-aplicação (Lote 1 Fase 5): alteração chg-lnk-aa-art-higiene-do-sono__art-cinco-pilares-equilibrio-1798568538583-4 aplicada em 2026-12-29T18:22:18.098Z (art-higiene-do-sono → art-cinco-pilares-equilibrio, âncora \"vida equilibrada\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:27:11.232Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-cinco-pilares-equilibrio__art-higiene-do-sono-1798568831233-2",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-cinco-pilares-equilibrio__art-higiene-do-sono",
+      "contentId": "art-cinco-pilares-equilibrio",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Sincronização pós-aplicação (Lote 1 Fase 5): alteração chg-lnk-aa-art-cinco-pilares-equilibrio__art-higiene-do-sono-1798568538364-3 aplicada em 2026-12-29T18:22:18.098Z (art-cinco-pilares-equilibrio → art-higiene-do-sono, âncora \"descanso\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:27:11.232Z"
+    },
+    {
+      "id": "hist-impl-lnk-aa-art-autoconhecimento-escolhas__art-talentos-habilidades-1798568831233-1",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-autoconhecimento-escolhas__art-talentos-habilidades",
+      "contentId": "art-autoconhecimento-escolhas",
+      "previousStatus": "pending_review",
+      "nextStatus": "implemented",
+      "note": "Sincronização pós-aplicação (Lote 1 Fase 5): alteração chg-lnk-aa-art-autoconhecimento-escolhas__art-talentos-habilidades-1798568538151-2 aplicada em 2026-12-29T18:22:18.098Z (art-autoconhecimento-escolhas → art-talentos-habilidades, âncora \"identificar seus talentos e desenvolver suas habilidades\").",
+      "actor": "human_admin",
+      "createdAt": "2026-12-29T18:27:11.232Z"
+    },
+    {
       "id": "hist-lnk-ab-art-cinco-pilares-equilibrio__book-bem-estar-1798566023992",
       "action": "proposal_approved",
       "linkId": "lnk-ab-art-cinco-pilares-equilibrio__book-bem-estar",

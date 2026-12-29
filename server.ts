@@ -79,6 +79,13 @@ import {
   revertPublishedLinkChangeDualFile,
 } from './server/publishedLinkWriter.ts';
 import {
+  EDITORIAL_BATCHES_SCHEMA_VERSION,
+  applyBatchSelectionDecision,
+  validateEditorialBatchesStore,
+  type EditorialBatchesStore,
+} from './shared/editorialBatches.ts';
+import { executeApprovedBatchSequentially } from './server/publishedBatchRunner.ts';
+import {
   invalidateStoreCache,
   isArticlePubliclyVisible,
   loadStore,
@@ -2011,6 +2018,197 @@ app.post(
           err instanceof Error
             ? `Erro ao importar análise assistida: ${err.message}`
             : 'Erro ao importar análise assistida.',
+      });
+    }
+  }
+);
+
+// ========================
+// CONSOLIDATED EDITORIAL BATCHES (Phase 5 — Protected, Zero Auto-Apply)
+// ========================
+const ARCH_BATCHES_PATH = path.resolve(ARCH_DATA_DIR, 'editorial-batches.json');
+
+function buildPhase5BatchesPayload(store: ReturnType<typeof loadStore>) {
+  const { state: registry } = readVersionedEditorialRegistry(store);
+  const batchesStore = readArchJson<EditorialBatchesStore>(ARCH_BATCHES_PATH, {
+    schemaVersion: EDITORIAL_BATCHES_SCHEMA_VERSION,
+    baselineHashes: {
+      articlesTs: '',
+      storeJson: '',
+      editorialRegistryJson: '',
+      editorialLinksJson: '',
+      editorialLinkChangesJson: '',
+    },
+    appliedPilotReference: null,
+    summary: {
+      totalPendingProposals: 0,
+      byPriority: { high: 0, good: 0, review: 0, discard: 0 },
+      totalBatches: 0,
+      recommendedBatchesCount: 0,
+      preparedItemsCount: 0,
+      approvedItemsCount: 0,
+      rejectedItemsCount: 0,
+      skippedDiscardCount: 0,
+      appliedItemsCount: 0,
+    },
+    batches: [],
+    history: [],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  });
+  const validation = validateEditorialBatchesStore(batchesStore, registry);
+  return {
+    batchesStore,
+    publishedPolicy: getActivePublishedWritePolicy(),
+    validation,
+    sourceFiles: {
+      batches: 'data/editorial-batches.json',
+      links: 'data/editorial-links.json',
+      changes: 'data/editorial-link-changes.json',
+      publishedSource: 'src/data/articles.ts',
+      localStoreMirror: 'data/store.json',
+    },
+  };
+}
+
+app.get(
+  '/api/admin/editorial-architecture/batches',
+  requireAdmin,
+  (_req: AuthedRequest, res: Response) => {
+    try {
+      const store = loadStore();
+      res.json(buildPhase5BatchesPayload(store));
+    } catch (err) {
+      res.status(500).json({
+        error:
+          err instanceof Error
+            ? `Erro ao carregar lotes editoriais: ${err.message}`
+            : 'Erro ao carregar lotes editoriais.',
+      });
+    }
+  }
+);
+
+app.post(
+  '/api/admin/editorial-architecture/batches/:id/decision',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const batchId = cleanText(req.params.id, 160);
+    const rawDecision = cleanText(req.body?.decision, 30);
+    const rawItemIds = Array.isArray(req.body?.itemIds) ? req.body.itemIds : [];
+    const itemIds = rawItemIds
+      .filter((id: unknown): id is string => typeof id === 'string')
+      .map((id: string) => cleanText(id, 200))
+      .filter(Boolean);
+    const notes = typeof req.body?.notes === 'string' ? cleanText(req.body.notes, 600) : undefined;
+
+    if (!batchId) {
+      res.status(400).json({ error: 'Identificador de lote inválido.' });
+      return;
+    }
+    if (
+      rawDecision !== 'approved' &&
+      rawDecision !== 'rejected' &&
+      rawDecision !== 'pending_review'
+    ) {
+      res.status(400).json({
+        error: 'Decisão inválida (use approved, rejected ou pending_review).',
+      });
+      return;
+    }
+
+    try {
+      const store = loadStore();
+      const { state: registry } = readVersionedEditorialRegistry(store);
+      const currentBatches = readArchJson<EditorialBatchesStore>(ARCH_BATCHES_PATH, null as unknown as EditorialBatchesStore);
+      if (!currentBatches) {
+        res.status(404).json({ error: 'Arquivo data/editorial-batches.json não encontrado.' });
+        return;
+      }
+
+      const applied = applyBatchSelectionDecision({
+        store: currentBatches,
+        batchId,
+        itemIds,
+        decision: rawDecision,
+        notes,
+      });
+
+      const validation = validateEditorialBatchesStore(applied.store, registry);
+      if (!validation.valid) {
+        res.status(400).json({
+          error: 'Validação dos lotes falhou antes da gravação.',
+          details: validation.errors,
+        });
+        return;
+      }
+
+      writeArchJsonAtomic(ARCH_BATCHES_PATH, applied.store);
+      res.json({
+        updatedItemsCount: applied.updatedItems.length,
+        updatedBatchId: applied.updatedBatch.id,
+        ...buildPhase5BatchesPayload(store),
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Erro ao registrar decisão no lote.';
+      res.status(msg.includes('não encontrado') ? 404 : 400).json({ error: msg });
+    }
+  }
+);
+
+app.post(
+  '/api/admin/editorial-architecture/batches/:id/apply',
+  requireAdmin,
+  (req: AuthedRequest, res: Response) => {
+    const batchId = cleanText(req.params.id, 160);
+    if (!batchId) {
+      res.status(400).json({ error: 'Identificador de lote inválido.' });
+      return;
+    }
+
+    const writesEnabled =
+      (process.env.ENABLE_PUBLISHED_ARTICLE_LINK_WRITES || '').trim().toLowerCase() === 'true';
+    const batchWritesEnabled =
+      (process.env.ALLOW_PUBLISHED_BATCH_WRITES || '').trim().toLowerCase() === 'true';
+
+    if (!writesEnabled || !batchWritesEnabled) {
+      res.status(403).json({
+        error:
+          'Execução real de lotes bloqueada por padrão. Requer autorização explícita com ENABLE_PUBLISHED_ARTICLE_LINK_WRITES=true e ALLOW_PUBLISHED_BATCH_WRITES=true.',
+      });
+      return;
+    }
+
+    try {
+      const store = loadStore();
+      const { state: registry } = readVersionedEditorialRegistry(store);
+      const linksStore = readArchJson<EditorialLinksStore>(ARCH_LINKS_PATH, {
+        schemaVersion: EDITORIAL_ARCHITECTURE_SCHEMA_VERSION,
+        rules: DEFAULT_EDITORIAL_LINK_RULES,
+        links: [],
+        lastAuditAt: null,
+        lastAuditSummary: null,
+      });
+
+      const execRes = executeApprovedBatchSequentially({
+        rootDir: process.cwd(),
+        batchId,
+        registry,
+        rules: linksStore.rules || DEFAULT_EDITORIAL_LINK_RULES,
+        onAfterFilesChanged: invalidateStoreCache,
+      });
+
+      res.status(execRes.statusCode).json({
+        ok: execRes.ok,
+        haltedOnError: execRes.haltedOnError,
+        appliedCount: execRes.appliedCount,
+        results: execRes.results,
+        ...(execRes.error ? { error: execRes.error } : {}),
+        ...buildPhase5BatchesPayload(loadStore()),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Erro ao executar lote editorial.',
       });
     }
   }

@@ -1264,19 +1264,35 @@ export function buildAssistedAiPromptTemplate(params: {
   books: Book[];
 }): string {
   const { report, articles, books } = params;
+  const rules = DEFAULT_EDITORIAL_LINK_RULES;
   return [
-    'ANÁLISE EDITORIAL ASSISTIDA (uso manual no Google AI Studio — sem API de produção)',
+    'ANÁLISE EDITORIAL ASSISTIDA — PROMPT MAESTRO (uso manual no Google AI Studio — sem API de produção)',
+    'Princípio: A IA propõe; o software valida e o humano aprova antes de qualquer aplicação.',
     '',
     `Tema / Título proposto: ${report.input.title || report.input.topic}`,
     `Categoria selecionada: ${report.input.categoryId}`,
     `Palavras-chave: ${report.input.keywords.join(', ') || '(não informadas)'}`,
     '',
-    'Avalie manualmente usando os critérios ponderados (0–100):',
-    '- Relação temática (30%)',
-    '- Complementaridade dos conteúdos (25%)',
-    '- Intenção de leitura (20%)',
-    '- Contexto e coerência editorial (15%)',
-    '- Equilíbrio da arquitetura (10%)',
+    'Regras e limites editoriais obrigatórios:',
+    `- Artigo → Artigo: entre ${rules.recommendedMinArticleLinks} e ${rules.maxContextualArticleLinks} links contextuais por artigo.`,
+    `- Artigo → Categoria: máximo ${rules.maxContextualCategoryLinks} links contextuais.`,
+    `- Artigo → Livro: máximo ${rules.maxContextualBookLinks} link contextual.`,
+    `- Cartões relacionados: máximo ${rules.maxRelatedCards} por artigo.`,
+    '- Proibido: auto-links, links duplicados para o mesmo destino, URLs inventadas e links para páginas legais (Privacidade / Termos).',
+    '- Só proponha relações com justificativa editorial real e âncora natural; não force links artificiais.',
+    '',
+    'Avalie usando os critérios ponderados (0–100):',
+    `- Relação temática (${rules.weights.thematicRelation}%)`,
+    `- Complementaridade dos conteúdos (${rules.weights.contentComplementarity}%)`,
+    `- Intenção de leitura (${rules.weights.readingIntent}%)`,
+    `- Contexto e coerência editorial (${rules.weights.editorialCoherence}%)`,
+    `- Equilíbrio da arquitetura (${rules.weights.architectureBalance}%)`,
+    '',
+    'Classificação obrigatória de prioridade:',
+    '- 85–100: PRIORIDADE ALTA',
+    '- 70–84: PRIORIDADE BOA',
+    '- 50–69: REVISÃO EDITORIAL',
+    '- 0–49 (ou justificativa vazia): DESCARTAR / NÃO PRIORIZAR',
     '',
     'Inventário real existente (artigos):',
     ...articles.map((a) => `- [${a.id}] ${a.title} (/artigos/${a.slug}) | Cat: ${a.category_id}`),
@@ -1284,7 +1300,9 @@ export function buildAssistedAiPromptTemplate(params: {
     'Inventário real existente (livros):',
     ...books.map((b) => `- [${b.id}] ${b.title} (/livros/${b.slug})`),
     '',
-    'Responda apenas com justificativas editoriais reais, riscos de sobreposição e sugestões de âncora e localização. Não invente URLs nem force links artificiais.',
+    'Para importar manualmente no painel (Aba Alterações), devolva JSON compatível com:',
+    'schemaVersion: 1, analysisSource: "assisted_ai", analysisType, contentId, relatedContentIds, summary, recommendations, proposals[].',
+    'Responda apenas com justificativas editoriais reais, riscos de sobreposição e sugestões de âncora e localização.',
   ].join('\n');
 }
 

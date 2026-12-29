@@ -35,6 +35,7 @@ import {
   type EditorialArchitecturePayload,
 } from '../../lib/editorialArchitectureData.ts';
 import { EditorialLinkChangesPanel } from './EditorialLinkChangesPanel.tsx';
+import { EditorialBatchesPanel } from './EditorialBatchesPanel.tsx';
 
 interface EditorialArchitectureSectionProps {
   mode: 'api' | 'static';
@@ -42,7 +43,15 @@ interface EditorialArchitectureSectionProps {
   onNotify?: (type: 'ok' | 'err', text: string) => void;
 }
 
-type ArchSubTab = 'overview' | 'map' | 'audit' | 'proposals' | 'changes' | 'pre_article' | 'rules';
+type ArchSubTab =
+  | 'overview'
+  | 'map'
+  | 'audit'
+  | 'proposals'
+  | 'batches'
+  | 'changes'
+  | 'pre_article'
+  | 'rules';
 
 const LINK_TYPE_LABELS: Record<EditorialLinkType, string> = {
   article_to_article: 'Artigo → Artigo',
@@ -341,6 +350,7 @@ export function EditorialArchitectureSection({
     { id: 'map', label: 'Mapa de relações', icon: GitBranch },
     { id: 'audit', label: 'Auditoria de links', icon: ShieldCheck },
     { id: 'proposals', label: `Propostas (${pendingCount})`, icon: ArrowRight },
+    { id: 'batches', label: 'Lotes (Fase 5)', icon: Layers },
     { id: 'changes', label: 'Alterações (Fase 3)', icon: FileDiff },
     { id: 'pre_article', label: 'Pré-artigo & IA manual', icon: Sparkles },
     { id: 'rules', label: 'Regras e histórico', icon: History },
@@ -1052,6 +1062,11 @@ export function EditorialArchitectureSection({
             )}
           </div>
         </div>
+      )}
+
+      {/* SUB-TAB 4A: LOTES CONSOLIDADOS (FASE 5) */}
+      {subTab === 'batches' && (
+        <EditorialBatchesPanel mode={mode} token={token} onNotify={onNotify} />
       )}
 
       {/* SUB-TAB 4B: IMPLEMENTAÇÃO CONTROLADA (FASE 3) */}

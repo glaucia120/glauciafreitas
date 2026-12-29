@@ -303,7 +303,7 @@ export const INITIAL_ARTICLES: Article[] = [
 </ul>
 <p>O objetivo não é eliminar responsabilidades, mas encontrar maneiras mais realistas de organizá-las.</p>
 <p>Uma estratégia é observar a própria energia ao longo do dia. Algumas tarefas exigem maior concentração e podem ser realizadas nos períodos em que existe mais disposição. Outras podem ser distribuídas em momentos de menor exigência.</p>
-<p>Também é importante diferenciar descanso de distração. Permanecer diante de uma tela durante horas pode representar uma pausa nas obrigações, mas nem sempre oferece a recuperação necessária. Caminhar, permanecer em silêncio, conversar com alguém ou simplesmente não realizar uma atividade por alguns minutos podem ser alternativas.</p>
+<p>Também é importante diferenciar <a href="/artigos/higiene-do-sono-habitos-noite-reparadora">descanso</a> de distração. Permanecer diante de uma tela durante horas pode representar uma pausa nas obrigações, mas nem sempre oferece a recuperação necessária. Caminhar, permanecer em silêncio, conversar com alguém ou simplesmente não realizar uma atividade por alguns minutos podem ser alternativas.</p>
 <p>O ritmo também precisa ser flexível. Existem períodos em que determinadas responsabilidades exigem mais tempo e energia. Nesses momentos, o equilíbrio pode depender de ajustes temporários, sem transformar uma fase intensa em um padrão permanente.</p>
 <h2>5. Ambiente: reconhecer a influência dos espaços ao redor</h2>
 <p>O ambiente em que vivemos participa da maneira como organizamos atividades, percebemos estímulos e nos relacionamos com a rotina.</p>
@@ -474,7 +474,8 @@ export const INITIAL_ARTICLES: Article[] = [
 <p>Essas reflexões ajudam a manter uma relação mais consciente com a própria trajetória.</p>
 <p>O autoconhecimento não elimina dúvidas nem garante decisões sem erros. Ele oferece referências para compreender melhor as situações, avaliar alternativas e assumir escolhas com maior clareza.</p>
 <p>Desenvolver essa capacidade é aprender a reconhecer a própria história sem ficar preso a ela, compreender o presente sem julgamentos excessivos e construir o futuro a partir de decisões que tenham significado.</p>
-<p>A mudança começa quando você deixa de viver apenas respondendo às exigências externas e passa a considerar, com mais atenção, aquilo que realmente importa na sua vida.</p>`,
+<p>A mudança começa quando você deixa de viver apenas respondendo às exigências externas e passa a considerar, com mais atenção, aquilo que realmente importa na sua vida.</p>
+<p>Reconhecer aquilo que importa para você também abre espaço para perceber como seus pontos fortes aparecem no cotidiano. Nesse caminho, vale conhecer maneiras práticas de <a href="/artigos/como-identificar-seus-talentos-e-habilidades">identificar seus talentos e desenvolver suas habilidades</a>.</p>`,
     featured_image_url: '/src/assets/images/article_autoconhecimento_escolhas_1798198376334.jpg',
     featured_image_alt:
       'Pessoa refletindo em um ambiente tranquilo sobre autoconhecimento e desenvolvimento pessoal.',
@@ -762,7 +763,7 @@ export const INITIAL_ARTICLES: Article[] = [
 <p>Os hábitos reunidos neste artigo são orientações gerais voltadas ao <strong>descanso de qualidade</strong> e funcionam muito bem para lidar com períodos de <strong>insônia ocasional</strong> ou noites mal organizadas. Eles não substituem avaliação médica nem tratamento especializado.</p>
 <p>Quando a dificuldade para dormir ou permanecer dormindo se mantém por várias semanas, quando há ronco alto com pausas respiratórias, despertares frequentes com sensação de sufocamento, sonolência excessiva durante o dia ou impacto importante no humor e no trabalho, é fundamental procurar um médico ou profissional de saúde qualificado para investigar a causa e receber orientação individualizada.</p>
 <h2>Conclusão</h2>
-<p>Cuidar da <strong>higiene do sono</strong> é uma forma prática de reconhecer que descansar faz parte da construção de uma vida equilibrada, e não é um luxo reservado para quando sobra tempo. Pequenas escolhas repetidas — manter horários mais estáveis, acolher o anoitecer com menos luz e menos telas, respeitar o ritmo das refeições e criar uma breve transição antes de deitar — sinalizam ao organismo que ele pode finalmente baixar a guarda.</p>
+<p>Cuidar da <strong>higiene do sono</strong> é uma forma prática de reconhecer que descansar faz parte da construção de uma <a href="/artigos/cinco-pilares-vida-equilibrada">vida equilibrada</a>, e não é um luxo reservado para quando sobra tempo. Pequenas escolhas repetidas — manter horários mais estáveis, acolher o anoitecer com menos luz e menos telas, respeitar o ritmo das refeições e criar uma breve transição antes de deitar — sinalizam ao organismo que ele pode finalmente baixar a guarda.</p>
 <p>Não tente mudar todos os hábitos em uma única noite. Escolha um ou dois ajustes simples que caibam na sua rotina atual, observe como seu corpo responde ao longo das semanas e adapte o caminho com leveza. Uma noite mais reparadora costuma ser consequência de um dia vivido com um pouco mais de cuidado e atenção aos próprios limites.</p>`,
     featured_image_url: '/src/assets/images/article_higiene_sono_1798460909055.jpg',
     featured_image_alt:

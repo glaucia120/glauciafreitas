@@ -17,6 +17,7 @@ import type {
   EditorialLinkChangeTargetScope,
 } from '../../shared/editorialLinkChanges.ts';
 import type { EditorialLinkChangesPayload } from './editorialLinkChangesData.ts';
+import type { EditorialBatchesPayload } from './editorialBatchesData.ts';
 import type {
   AdminUser,
   Article,
@@ -510,5 +511,51 @@ export const api = {
         changesPayload: EditorialLinkChangesPayload;
         architecturePayload: EditorialArchitecturePayload;
       }>(r)
+    ),
+
+  // Consolidated Editorial Batches (Phase 5 — Local Authenticated Only)
+  getEditorialBatches: (token: string) =>
+    fetch('/api/admin/editorial-architecture/batches', {
+      headers: authHeaders(token),
+    }).then((r) => parseResponse<EditorialBatchesPayload>(r)),
+  decideEditorialBatchItems: (
+    token: string,
+    batchId: string,
+    payload: {
+      itemIds: string[];
+      decision: 'approved' | 'rejected' | 'pending_review';
+      notes?: string;
+    }
+  ) =>
+    fetch(`/api/admin/editorial-architecture/batches/${encodeURIComponent(batchId)}/decision`, {
+      method: 'POST',
+      headers: authHeaders(token),
+      body: JSON.stringify(payload),
+    }).then((r) =>
+      parseResponse<
+        EditorialBatchesPayload & { updatedItemsCount: number; updatedBatchId: string }
+      >(r)
+    ),
+  applyEditorialBatch: (token: string, batchId: string) =>
+    fetch(`/api/admin/editorial-architecture/batches/${encodeURIComponent(batchId)}/apply`, {
+      method: 'POST',
+      headers: authHeaders(token),
+    }).then((r) =>
+      parseResponse<
+        EditorialBatchesPayload & {
+          ok: boolean;
+          haltedOnError: boolean;
+          appliedCount: number;
+          results: Array<{
+            itemId: string;
+            linkId: string;
+            changeId: string;
+            articleId: string;
+            targetUrl: string;
+            status: 'applied' | 'conflict' | 'failed';
+            reason?: string;
+          }>;
+        }
+      >(r)
     ),
 };
