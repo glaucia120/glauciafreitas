@@ -14,6 +14,7 @@ import type {
   AssistedAiImportPayload,
   EditorialLinkChange,
   EditorialLinkChangeMode,
+  EditorialLinkChangeTargetScope,
 } from '../../shared/editorialLinkChanges.ts';
 import type { EditorialLinkChangesPayload } from './editorialLinkChangesData.ts';
 import type {
@@ -455,9 +456,12 @@ export const api = {
     token: string,
     payload: {
       linkId: string;
-      fixtureArticleId: string;
+      fixtureArticleId?: string;
+      articleId?: string;
+      targetScope?: EditorialLinkChangeTargetScope;
       preferredMode?: EditorialLinkChangeMode;
       anchorOverride?: string;
+      justification?: string;
     }
   ) =>
     fetch('/api/admin/editorial-architecture/changes/prepare', {

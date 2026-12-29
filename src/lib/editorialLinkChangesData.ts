@@ -6,12 +6,14 @@ import {
   validateEditorialLinkChangesStore,
   type EditorialLinkChangesStore,
   type Phase3FixtureStore,
+  type PublishedWritePolicy,
 } from '../../shared/editorialLinkChanges.ts';
 import type { EditorialRegistryState } from '../../shared/editorialRegistry.ts';
 
 export interface EditorialLinkChangesPayload {
   changesStore: EditorialLinkChangesStore;
   fixturesStore: Phase3FixtureStore;
+  publishedPolicy: PublishedWritePolicy;
   validation: {
     valid: boolean;
     errors: string[];
@@ -20,6 +22,8 @@ export interface EditorialLinkChangesPayload {
   sourceFiles: {
     changes: string;
     fixtures: string;
+    publishedSource: string;
+    localStoreMirror: string;
   };
 }
 
@@ -28,7 +32,7 @@ const typedChanges = rawChanges as unknown as EditorialLinkChangesStore;
 const typedFixtures = rawFixtures as unknown as Phase3FixtureStore;
 
 /**
- * Strictly read-only loader for Phase 3 controlled link changes and sandbox fixtures.
+ * Strictly read-only loader for Phase 3/4 controlled link changes and sandbox fixtures.
  * Imported only inside the lazy AdminPage chunk so public bundle stays zero-overhead.
  */
 export function getStaticEditorialLinkChangesSnapshot(): EditorialLinkChangesPayload {
@@ -41,10 +45,19 @@ export function getStaticEditorialLinkChangesSnapshot(): EditorialLinkChangesPay
       history: Array.isArray(typedChanges.history) ? typedChanges.history : [],
     },
     fixturesStore: typedFixtures,
+    publishedPolicy: {
+      enabled: false,
+      mode: 'fixture_only',
+      pilotArticleId: null,
+      reason: 'Produção estática (Vercel) — modo somente leitura.',
+      sourceFileWriteReady: false,
+    },
     validation,
     sourceFiles: {
       changes: 'data/editorial-link-changes.json',
       fixtures: 'data/phase3-fixture-articles.json',
+      publishedSource: 'src/data/articles.ts',
+      localStoreMirror: 'data/store.json',
     },
   };
 }

@@ -38,9 +38,17 @@ function main(): void {
     process.exit(1);
   }
 
-  const typed = changesRaw as { changes: unknown[]; history: unknown[]; fixtureMode?: boolean };
+  const typed = changesRaw as {
+    changes: Array<{ targetScope?: string; fixtureOnly?: boolean }>;
+    history: unknown[];
+    fixtureMode?: boolean;
+  };
+  const fixtureCount = typed.changes.filter(
+    (c) => (c.targetScope ?? (c.fixtureOnly ? 'fixture' : 'published')) === 'fixture'
+  ).length;
+  const publishedCount = typed.changes.length - fixtureCount;
   console.log(
-    `[ok] Alterações controladas (Fase 3) válidas: ${typed.changes.length} alteração(ões), ${typed.history.length} evento(s) no histórico (modo fixture: ${typed.fixtureMode ? 'ativo' : 'inativo'}).`
+    `[ok] Alterações controladas (Fases 3/4) válidas: ${typed.changes.length} alteração(ões) [${fixtureCount} fixture, ${publishedCount} artigo(s) publicado(s)], ${typed.history.length} evento(s) no histórico (modo fixture: ${typed.fixtureMode ? 'ativo' : 'inativo'}).`
   );
 }
 

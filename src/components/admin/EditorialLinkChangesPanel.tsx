@@ -15,7 +15,9 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react
 import type { EditorialLink } from '../../../shared/editorialArchitecture.ts';
 import {
   computeLineDiff,
+  resolveChangeTargetScope,
   type EditorialChangeHistoryAction,
+  type EditorialLinkChange,
   type EditorialLinkChangeMode,
   type EditorialLinkChangeStatus,
 } from '../../../shared/editorialLinkChanges.ts';
@@ -38,10 +40,24 @@ const CHANGE_STATUS_LABELS: Record<EditorialLinkChangeStatus, string> = {
   prepared: 'Preparada',
   approved: 'Aprovada',
   rejected: 'Rejeitada',
-  applied: 'Aplicada (fixture)',
+  applied: 'Aplicada',
   reverted: 'Revertida',
   conflict: 'Conflito de hash',
 };
+
+function getChangeStatusLabel(change: EditorialLinkChange): string {
+  const scope = resolveChangeTargetScope(change);
+  if (change.status === 'applied') {
+    return scope === 'fixture' ? 'Aplicada (fixture)' : 'Aplicada (publicado)';
+  }
+  if (change.status === 'prepared' && scope === 'published') {
+    return 'Preparada (publicado)';
+  }
+  if (change.status === 'approved' && scope === 'published') {
+    return 'Aprovada individualmente (publicado)';
+  }
+  return CHANGE_STATUS_LABELS[change.status];
+}
 
 const CHANGE_STATUS_STYLES: Record<EditorialLinkChangeStatus, string> = {
   prepared: 'text-[#303033] bg-[#FFF9EF] border-[#E0CCE3]',
@@ -272,12 +288,16 @@ export function EditorialLinkChangesPanel({
 
   return (
     <div className="space-y-6">
-      {/* Safety & Mode Banner */}
-      <div className="bg-white border border-[#E0CCE3] rounded-[6px] p-4 space-y-2 text-xs sm:text-sm">
+      {/* Safety, Policy & Pilot Mode Banner */}
+      <div className="bg-white border border-[#E0CCE3] rounded-[6px] p-4 space-y-3 text-xs sm:text-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-medium text-[#54205F]">
             <ShieldCheck className="w-4 h-4 text-[#557A19] shrink-0" aria-hidden="true" />
-            <span>Fase 3 — Modo fixture isolado (artigos publicados preservados)</span>
+            <span>
+              {payload.publishedPolicy.enabled
+                ? `Fase 4 — Modo piloto explícito: ${payload.publishedPolicy.pilotArticleId}`
+                : 'Fases 3/4 — Modo fixture isolado (artigos publicados bloqueados por padrão)'}
+            </span>
           </div>
           <span className="text-xs text-[#5E5C63]">
             {payload.validation.valid ? 'Esquema válido' : `${payload.validation.errors.length} erro(s)`}
@@ -285,10 +305,57 @@ export function EditorialLinkChangesPanel({
             {mode === 'api' ? 'Execução local autenticada' : 'Produção estática (somente leitura)'}
           </span>
         </div>
+
+        <p className="text-xs text-[#5E5C63] leading-relaxed">
+          {payload.publishedPolicy.reason}
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-[#F0E2F1] text-xs">
+          <div className="bg-[#FFF9EF] border border-[#F0E2F1] rounded-[4px] px-3 py-2">
+            <span className="block text-[#5E5C63]">Fixtures</span>
+            <strong className="text-[#54205F]">
+              {payload.changesStore.changes.filter((c) => resolveChangeTargetScope(c) === 'fixture').length}
+            </strong>
+          </div>
+          <div className="bg-[#FFF9EF] border border-[#F0E2F1] rounded-[4px] px-3 py-2">
+            <span className="block text-[#5E5C63]">Preparadas (publicado)</span>
+            <strong className="text-[#54205F]">
+              {
+                payload.changesStore.changes.filter(
+                  (c) => resolveChangeTargetScope(c) === 'published' && c.status === 'prepared'
+                ).length
+              }
+            </strong>
+          </div>
+          <div className="bg-[#FFF9EF] border border-[#F0E2F1] rounded-[4px] px-3 py-2">
+            <span className="block text-[#5E5C63]">Aprovadas (publicado)</span>
+            <strong className="text-[#54205F]">
+              {
+                payload.changesStore.changes.filter(
+                  (c) => resolveChangeTargetScope(c) === 'published' && c.status === 'approved'
+                ).length
+              }
+            </strong>
+          </div>
+          <div className="bg-[#FFF9EF] border border-[#F0E2F1] rounded-[4px] px-3 py-2">
+            <span className="block text-[#5E5C63]">Aplicadas (publicado)</span>
+            <strong className="text-[#557A19]">
+              {
+                payload.changesStore.changes.filter(
+                  (c) => resolveChangeTargetScope(c) === 'published' && c.status === 'applied'
+                ).length
+              }
+            </strong>
+          </div>
+        </div>
+
         <p className="text-xs text-[#5E5C63] leading-relaxed">
           {payload.fixturesStore.fixtureNotice} As gravações locais usam verificação SHA-256 e
           escrita atômica em <code className="font-mono text-[#303033]">{payload.sourceFiles.changes}</code>{' '}
-          e <code className="font-mono text-[#303033]">{payload.sourceFiles.fixtures}</code>.
+          e <code className="font-mono text-[#303033]">{payload.sourceFiles.fixtures}</code>. Fonte
+          real publicada (somente leitura nesta fase):{' '}
+          <code className="font-mono text-[#303033]">{payload.sourceFiles.publishedSource}</code>{' '}
+          (espelho local: <code className="font-mono text-[#303033]">{payload.sourceFiles.localStoreMirror}</code>).
         </p>
       </div>
 
@@ -414,6 +481,7 @@ export function EditorialLinkChangesPanel({
           payload.changesStore.changes.map((chg) => {
             const isOpen = expandedDiffId === chg.id;
             const isBusy = busyId === chg.id;
+            const scope = resolveChangeTargetScope(chg);
             const diffLines = isOpen ? computeLineDiff(chg.snippetOriginal, chg.snippetProposed) : [];
 
             return (
@@ -427,19 +495,26 @@ export function EditorialLinkChangesPanel({
                       <span
                         className={`px-2 py-0.5 rounded-[4px] border font-medium ${CHANGE_STATUS_STYLES[chg.status]}`}
                       >
-                        {CHANGE_STATUS_LABELS[chg.status]}
+                        {getChangeStatusLabel(chg)}
                       </span>
-                      {chg.fixtureOnly && (
+                      {scope === 'fixture' ? (
                         <span className="text-[11px] font-medium text-[#54205F]">Fixture</span>
+                      ) : (
+                        <span className="text-[11px] font-medium text-[#6E1D45]">
+                          Artigo publicado{chg.pilotAuthorized ? ' (piloto)' : ''}
+                        </span>
                       )}
                       <span className="text-[#5E5C63]">Modo: {chg.insertionMode}</span>
                     </div>
                     <h3 className="font-serif text-lg font-medium text-[#54205F]">
-                      {fixtureTitleById.get(chg.articleId) || chg.articleId}{' '}
+                      {scope === 'fixture'
+                        ? fixtureTitleById.get(chg.articleId) || chg.articleId
+                        : resolveTitle(chg.articleId)}{' '}
                       <span className="font-sans text-[#78A928]">→</span> {chg.targetUrl}
                     </h3>
                     <p className="text-xs text-[#5E5C63] font-mono">
-                      before: {chg.beforeHash.slice(0, 12)} · after: {chg.afterHash.slice(0, 12)} · âncora: &ldquo;{chg.anchorText}&rdquo;
+                      link: {chg.linkId} · before: {chg.beforeHash.slice(0, 12)} · after:{' '}
+                      {chg.afterHash.slice(0, 12)} · âncora: &ldquo;{chg.anchorText}&rdquo;
                     </p>
                   </div>
 
@@ -457,6 +532,13 @@ export function EditorialLinkChangesPanel({
                   <p className="text-xs text-[#6E1D45] bg-[#FDF1F6] border border-[#E8BDD0] rounded-[4px] p-2.5 flex items-start gap-2">
                     <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{chg.conflictReason}</span>
+                  </p>
+                )}
+
+                {chg.justification && (
+                  <p className="text-xs text-[#303033] bg-[#FFF9EF] border border-[#F0E2F1] rounded-[4px] p-2.5">
+                    <strong className="text-[#54205F]">Justificativa editorial:</strong>{' '}
+                    {chg.justification}
                   </p>
                 )}
 
@@ -530,18 +612,25 @@ export function EditorialLinkChangesPanel({
                       {chg.status === 'approved' && (
                         <button
                           type="button"
-                          disabled={isBusy}
+                          disabled={isBusy || (scope === 'published' && !payload.publishedPolicy.sourceFileWriteReady)}
+                          title={
+                            scope === 'published' && !payload.publishedPolicy.sourceFileWriteReady
+                              ? 'Aplicação direta em artigos publicados retida nesta Fase 4 até autorização final do piloto.'
+                              : undefined
+                          }
                           onClick={() => void handleApply(chg.id)}
                           className="inline-flex items-center gap-1 rounded-[4px] bg-[#54205F] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#41174A] disabled:opacity-60"
                         >
                           <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                          Aplicar no fixture (SHA-256)
+                          {scope === 'fixture'
+                            ? 'Aplicar no fixture (SHA-256)'
+                            : 'Aplicar no piloto (bloqueado nesta fase)'}
                         </button>
                       )}
                       {chg.status === 'applied' && (
                         <button
                           type="button"
-                          disabled={isBusy}
+                          disabled={isBusy || (scope === 'published' && !payload.publishedPolicy.sourceFileWriteReady)}
                           onClick={() => void handleRevert(chg.id)}
                           className="inline-flex items-center gap-1 rounded-[4px] border border-[#54205F] bg-white px-3 py-1.5 text-xs font-medium text-[#54205F] hover:bg-[#F0E2F1] disabled:opacity-60"
                         >

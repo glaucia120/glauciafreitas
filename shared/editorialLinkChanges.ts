@@ -24,6 +24,19 @@ export type EditorialLinkChangeStatus =
 
 export type EditorialLinkChangeMode = 'anchor_wrap' | 'paragraph_append';
 
+export type EditorialLinkChangeTargetScope = 'fixture' | 'published';
+
+export type PublishedWritePolicyMode = 'fixture_only' | 'pilot_single_article';
+
+export interface PublishedWritePolicy {
+  enabled: boolean;
+  mode: PublishedWritePolicyMode;
+  pilotArticleId: string | null;
+  reason: string;
+  /** True only when automated source sync for src/data/articles.ts is activated. */
+  sourceFileWriteReady: boolean;
+}
+
 export type EditorialChangeHistoryAction =
   | 'change_prepared'
   | 'change_approved'
@@ -44,6 +57,12 @@ export interface EditorialLinkChange {
   insertionMode: EditorialLinkChangeMode;
   snippetOriginal: string;
   snippetProposed: string;
+  /** Editorial justification required for published-article changes (Phase 4). */
+  justification?: string;
+  /** Clear distinction between isolated sandbox fixture and real published article. */
+  targetScope?: EditorialLinkChangeTargetScope;
+  /** True when the change was prepared under an explicit single-article pilot authorization. */
+  pilotAuthorized?: boolean;
   beforeHash: string;
   afterHash: string;
   status: EditorialLinkChangeStatus;
@@ -168,6 +187,141 @@ const VALID_ANALYSIS_TYPES = new Set([
   'cluster_gap',
   'assisted_ai_export',
 ]);
+
+const VALID_TARGET_SCOPES: readonly EditorialLinkChangeTargetScope[] = [
+  'fixture',
+  'published',
+];
+
+const SAFE_ARTICLE_ID_REGEX = /^[a-z0-9-]+$/;
+
+/**
+ * Pure helper to determine a change's target scope with Phase 3 backward compatibility.
+ */
+export function resolveChangeTargetScope(
+  change: Pick<EditorialLinkChange, 'targetScope' | 'fixtureOnly'>
+): EditorialLinkChangeTargetScope {
+  if (change.targetScope === 'published' || change.targetScope === 'fixture') {
+    return change.targetScope;
+  }
+  return change.fixtureOnly ? 'fixture' : 'published';
+}
+
+/**
+ * Evaluates explicit opt-in configuration for published-article changes (Phase 4).
+ * Always defaults to disabled (`fixture_only`). Rejects wildcards, blanks, or unsafe IDs.
+ */
+export function evaluatePublishedWritePolicy(env: {
+  ENABLE_PUBLISHED_ARTICLE_LINK_WRITES?: string;
+  PILOT_ARTICLE_ID?: string;
+}): PublishedWritePolicy {
+  const flag = (env.ENABLE_PUBLISHED_ARTICLE_LINK_WRITES || '').trim().toLowerCase();
+  const rawPilotId = (env.PILOT_ARTICLE_ID || '').trim();
+
+  if (flag !== 'true') {
+    return {
+      enabled: false,
+      mode: 'fixture_only',
+      pilotArticleId: null,
+      reason:
+        'Aplicação em artigos publicados bloqueada por padrão (ENABLE_PUBLISHED_ARTICLE_LINK_WRITES != "true"). Apenas fixtures isolados estão ativos.',
+      sourceFileWriteReady: false,
+    };
+  }
+
+  if (!rawPilotId) {
+    return {
+      enabled: false,
+      mode: 'fixture_only',
+      pilotArticleId: null,
+      reason:
+        'PILOT_ARTICLE_ID não definido. A ativação controlada exige exatamente um único artigo piloto explícito.',
+      sourceFileWriteReady: false,
+    };
+  }
+
+  if (!SAFE_ARTICLE_ID_REGEX.test(rawPilotId)) {
+    return {
+      enabled: false,
+      mode: 'fixture_only',
+      pilotArticleId: null,
+      reason:
+        'PILOT_ARTICLE_ID inválido. Use apenas um identificador simples de artigo (letras minúsculas, números e hífen; curingas e caminhos são bloqueados).',
+      sourceFileWriteReady: false,
+    };
+  }
+
+  return {
+    enabled: true,
+    mode: 'pilot_single_article',
+    pilotArticleId: rawPilotId,
+    reason: `Modo piloto habilitado explicitamente apenas para o artigo "${rawPilotId}". A gravação direta em src/data/articles.ts segue retida até autorização final.`,
+    sourceFileWriteReady: false,
+  };
+}
+
+/**
+ * Verifies whether a published-article target is strictly permitted under the active policy.
+ */
+export function assertPublishedTargetAllowed(params: {
+  policy: PublishedWritePolicy;
+  articleId: string;
+  targetScope: EditorialLinkChangeTargetScope;
+}): { allowed: true } | { allowed: false; reason: string; statusCode: 400 | 403 } {
+  const { policy, articleId, targetScope } = params;
+
+  if (targetScope !== 'published') {
+    return {
+      allowed: false,
+      reason: 'Escopo inválido para verificação de artigo publicado.',
+      statusCode: 400,
+    };
+  }
+
+  if (!SAFE_ARTICLE_ID_REGEX.test(articleId)) {
+    return {
+      allowed: false,
+      reason: 'Identificador de artigo inválido ou inseguro (caractere não permitido ou tentativa de traversal).',
+      statusCode: 400,
+    };
+  }
+
+  if (!policy.enabled || !policy.pilotArticleId) {
+    return {
+      allowed: false,
+      reason: policy.reason,
+      statusCode: 403,
+    };
+  }
+
+  if (articleId !== policy.pilotArticleId) {
+    return {
+      allowed: false,
+      reason: `Escopo restrito ao artigo piloto "${policy.pilotArticleId}". O artigo "${articleId}" não está autorizado.`,
+      statusCode: 403,
+    };
+  }
+
+  return { allowed: true };
+}
+
+/**
+ * Confirms a target path stays strictly inside the expected base directory
+ * without relying on Node-only APIs (works uniformly in tests and server).
+ */
+export function validateTargetFilePathInsideRoot(
+  rootDir: string,
+  resolvedTargetPath: string,
+  sep = '/'
+): boolean {
+  if (!rootDir || !resolvedTargetPath) return false;
+  if (resolvedTargetPath.includes('\0')) return false;
+  const normalize = (p: string) => p.replace(/[\\/]+/g, sep).replace(new RegExp(`\\${sep}+$`), '');
+  const base = normalize(rootDir);
+  const target = normalize(resolvedTargetPath);
+  if (!base || !target) return false;
+  return target.startsWith(`${base}${sep}`);
+}
 
 // =========================================================================
 // Pure synchronous SHA-256 (works identically in browser and Node.js)
@@ -458,6 +612,9 @@ export function prepareLinkChangeFromProposal(params: {
   existingChanges: EditorialLinkChange[];
   preferredMode?: EditorialLinkChangeMode;
   anchorOverride?: string;
+  justification?: string;
+  targetScope?: EditorialLinkChangeTargetScope;
+  pilotAuthorized?: boolean;
   fixtureOnly: boolean;
   nowIso?: string;
 }): { change: EditorialLinkChange; event: EditorialChangeHistoryEvent } {
@@ -468,10 +625,28 @@ export function prepareLinkChangeFromProposal(params: {
     existingChanges,
     preferredMode,
     anchorOverride,
+    justification,
+    pilotAuthorized,
     fixtureOnly,
   } = params;
+  const targetScope: EditorialLinkChangeTargetScope =
+    params.targetScope ?? (fixtureOnly ? 'fixture' : 'published');
+  const effectiveFixtureOnly = targetScope === 'fixture';
   const rules = params.rules ?? DEFAULT_EDITORIAL_LINK_RULES;
   const nowIso = params.nowIso ?? new Date().toISOString();
+
+  if (targetScope === 'published' && fixtureOnly) {
+    throw new Error('Configuração inconsistente: targetScope "published" não pode ter fixtureOnly=true.');
+  }
+
+  const cleanJustification = stripPlainText(
+    justification || proposal.justification || ''
+  ).slice(0, 600);
+  if (targetScope === 'published' && !cleanJustification) {
+    throw new Error(
+      'Justificativa editorial obrigatória para preparar alteração em artigo publicado.'
+    );
+  }
 
   if (proposal.status !== 'approved') {
     throw new Error(
@@ -549,14 +724,17 @@ export function prepareLinkChangeFromProposal(params: {
     insertionMode,
     snippetOriginal: sanitizedOriginal,
     snippetProposed: proposedHtml,
+    justification: cleanJustification || 'Teste operacional em fixture isolado.',
+    targetScope,
+    pilotAuthorized: targetScope === 'published' ? Boolean(pilotAuthorized) : false,
     beforeHash,
     afterHash,
     status: 'prepared',
-    notes: fixtureOnly
+    notes: effectiveFixtureOnly
       ? 'Alteração preparada em ambiente de fixture (artigos publicados preservados).'
-      : 'Alteração preparada localmente para revisão individual.',
+      : 'Alteração preparada para artigo publicado (piloto) — aguardando aprovação individual.',
     analysisSource: proposal.analysisSource,
-    fixtureOnly,
+    fixtureOnly: effectiveFixtureOnly,
     createdAt: nowIso,
     updatedAt: nowIso,
   };
@@ -570,9 +748,12 @@ export function prepareLinkChangeFromProposal(params: {
     nextStatus: 'prepared',
     beforeHash,
     afterHash,
-    note: `Alteração preparada (${insertionMode}) para ${targetPath} com âncora "${chosenAnchor}".`,
+    note:
+      targetScope === 'published'
+        ? `Alteração de artigo publicado preparada (${insertionMode}) para ${targetPath} com âncora "${chosenAnchor}". Justificativa: ${cleanJustification}`
+        : `Alteração preparada (${insertionMode}) para ${targetPath} com âncora "${chosenAnchor}".`,
     actor: 'human_admin',
-    fixtureOnly,
+    fixtureOnly: effectiveFixtureOnly,
     createdAt: nowIso,
   };
 
@@ -1165,6 +1346,18 @@ export function validateEditorialLinkChangesStore(
     }
     if (typeof c.snippetOriginal !== 'string' || typeof c.snippetProposed !== 'string') {
       errors.push(`Alteração ${label} precisa conter snippetOriginal e snippetProposed.`);
+    }
+    if (c.targetScope !== undefined && !VALID_TARGET_SCOPES.includes(c.targetScope)) {
+      errors.push(`Alteração ${label} possui targetScope inválido: "${String(c.targetScope)}".`);
+    }
+    if (c.targetScope === 'published' && c.fixtureOnly === true) {
+      errors.push(`Alteração ${label} possui conflito entre targetScope "published" e fixtureOnly=true.`);
+    }
+    if (c.targetScope === 'published' && (!c.justification || !c.justification.trim())) {
+      errors.push(`Alteração publicada ${label} exige justificativa editorial não vazia.`);
+    }
+    if (c.justification !== undefined && typeof c.justification !== 'string') {
+      errors.push(`Alteração ${label} possui justification inválida.`);
     }
     if (typeof c.createdAt !== 'string' || Number.isNaN(Date.parse(c.createdAt))) {
       errors.push(`Alteração ${label} possui createdAt inválido.`);

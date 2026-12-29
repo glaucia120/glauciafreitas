@@ -59,12 +59,17 @@ import {
 import {
   EDITORIAL_LINK_CHANGES_SCHEMA_VERSION,
   applyLinkChangeWithHashCheck,
+  assertPublishedTargetAllowed,
+  evaluatePublishedWritePolicy,
   prepareLinkChangeFromProposal,
+  resolveChangeTargetScope,
   revertLinkChangeWithHashCheck,
   reviewPreparedLinkChange,
   validateAndPrepareAssistedAiImport,
   validateEditorialLinkChangesStore,
+  validateTargetFilePathInsideRoot,
   type EditorialLinkChangeMode,
+  type EditorialLinkChangeTargetScope,
   type EditorialLinkChangesStore,
   type Phase3FixtureStore,
 } from './shared/editorialLinkChanges.ts';
@@ -1222,10 +1227,14 @@ function readArchJson<T>(filePath: string, fallback: T): T {
 }
 
 function writeArchJsonAtomic(filePath: string, payload: unknown): void {
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  const tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  const resolved = path.resolve(filePath);
+  if (!validateTargetFilePathInsideRoot(ARCH_DATA_DIR, resolved, path.sep)) {
+    throw new Error('Operação bloqueada: caminho de destino fora do diretório de dados autorizado.');
+  }
+  fs.mkdirSync(path.dirname(resolved), { recursive: true });
+  const tempPath = `${resolved}.${process.pid}.${Date.now()}.tmp`;
   fs.writeFileSync(tempPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  fs.renameSync(tempPath, filePath);
+  fs.renameSync(tempPath, resolved);
 }
 
 function buildEditorialArchitecturePayload(store: ReturnType<typeof loadStore>) {
@@ -1463,6 +1472,13 @@ function readPhase3Stores() {
   return { changesStore, fixturesStore };
 }
 
+function getActivePublishedWritePolicy() {
+  return evaluatePublishedWritePolicy({
+    ENABLE_PUBLISHED_ARTICLE_LINK_WRITES: process.env.ENABLE_PUBLISHED_ARTICLE_LINK_WRITES,
+    PILOT_ARTICLE_ID: process.env.PILOT_ARTICLE_ID,
+  });
+}
+
 function buildPhase3Payload(store: ReturnType<typeof loadStore>) {
   const { state: registry } = readVersionedEditorialRegistry(store);
   const { changesStore, fixturesStore } = readPhase3Stores();
@@ -1470,10 +1486,13 @@ function buildPhase3Payload(store: ReturnType<typeof loadStore>) {
   return {
     changesStore,
     fixturesStore,
+    publishedPolicy: getActivePublishedWritePolicy(),
     validation,
     sourceFiles: {
       changes: 'data/editorial-link-changes.json',
       fixtures: 'data/phase3-fixture-articles.json',
+      publishedSource: 'src/data/articles.ts',
+      localStoreMirror: 'data/store.json',
     },
   };
 }
@@ -1501,7 +1520,11 @@ app.post(
   requireAdmin,
   (req: AuthedRequest, res: Response) => {
     const linkId = cleanText(req.body?.linkId, 180);
+    const rawTargetScope = cleanText(req.body?.targetScope, 20);
+    const targetScope: EditorialLinkChangeTargetScope =
+      rawTargetScope === 'published' ? 'published' : 'fixture';
     const fixtureArticleId = cleanText(req.body?.fixtureArticleId, 120);
+    const requestedArticleId = cleanText(req.body?.articleId, 120);
     const rawMode = cleanText(req.body?.preferredMode, 30);
     const preferredMode: EditorialLinkChangeMode | undefined =
       rawMode === 'anchor_wrap' || rawMode === 'paragraph_append' ? rawMode : undefined;
@@ -1509,9 +1532,13 @@ app.post(
       typeof req.body?.anchorOverride === 'string'
         ? cleanText(req.body.anchorOverride, 160)
         : undefined;
+    const justification =
+      typeof req.body?.justification === 'string'
+        ? cleanText(req.body.justification, 600)
+        : undefined;
 
-    if (!linkId || !fixtureArticleId) {
-      res.status(400).json({ error: 'Informe a proposta aprovada e o conteúdo fixture de destino.' });
+    if (!linkId) {
+      res.status(400).json({ error: 'Informe a proposta aprovada.' });
       return;
     }
 
@@ -1532,28 +1559,82 @@ app.post(
       }
 
       const { changesStore, fixturesStore } = readPhase3Stores();
-      const fixtureArticle = fixturesStore.articles.find((a) => a.id === fixtureArticleId);
-      if (!fixtureArticle) {
-        res.status(404).json({
-          error: 'Nesta etapa, a preparação opera exclusivamente sobre conteúdos fixture de teste.',
+
+      let preparedResult: ReturnType<typeof prepareLinkChangeFromProposal>;
+
+      if (targetScope === 'published') {
+        const policy = getActivePublishedWritePolicy();
+        const targetArticleId = requestedArticleId || proposal.sourceId;
+        const gate = assertPublishedTargetAllowed({
+          policy,
+          articleId: targetArticleId,
+          targetScope: 'published',
         });
-        return;
+        if (!gate.allowed) {
+          res.status(gate.statusCode).json({ error: gate.reason });
+          return;
+        }
+        if (targetArticleId !== proposal.sourceId) {
+          res.status(400).json({
+            error:
+              'Para artigos publicados, o artigo de origem deve corresponder exatamente ao sourceId da proposta aprovada.',
+          });
+          return;
+        }
+
+        const publishedArticle = store.articles.find(
+          (a) => a.id === targetArticleId && a.status === 'published'
+        );
+        if (!publishedArticle) {
+          res.status(404).json({ error: 'Artigo publicado não encontrado.' });
+          return;
+        }
+
+        preparedResult = prepareLinkChangeFromProposal({
+          proposal,
+          articleHtml: publishedArticle.content,
+          registry,
+          rules: linksStore.rules || DEFAULT_EDITORIAL_LINK_RULES,
+          existingChanges: changesStore.changes,
+          preferredMode,
+          anchorOverride,
+          justification,
+          targetScope: 'published',
+          pilotAuthorized: true,
+          fixtureOnly: false,
+        });
+      } else {
+        if (!fixtureArticleId) {
+          res.status(400).json({ error: 'Informe o conteúdo fixture de destino.' });
+          return;
+        }
+        const fixtureArticle = fixturesStore.articles.find((a) => a.id === fixtureArticleId);
+        if (!fixtureArticle) {
+          res.status(404).json({
+            error: 'Conteúdo fixture de teste não encontrado.',
+          });
+          return;
+        }
+
+        preparedResult = prepareLinkChangeFromProposal({
+          proposal: { ...proposal, sourceId: fixtureArticle.id },
+          articleHtml: fixtureArticle.content,
+          registry,
+          rules: linksStore.rules || DEFAULT_EDITORIAL_LINK_RULES,
+          existingChanges: changesStore.changes,
+          preferredMode,
+          anchorOverride,
+          justification,
+          targetScope: 'fixture',
+          pilotAuthorized: false,
+          fixtureOnly: true,
+        });
       }
 
-      const { change, event } = prepareLinkChangeFromProposal({
-        proposal: { ...proposal, sourceId: fixtureArticle.id },
-        articleHtml: fixtureArticle.content,
-        registry,
-        rules: linksStore.rules || DEFAULT_EDITORIAL_LINK_RULES,
-        existingChanges: changesStore.changes,
-        preferredMode,
-        anchorOverride,
-        fixtureOnly: true,
-      });
-
+      const { change, event } = preparedResult;
       const nextChangesStore: EditorialLinkChangesStore = {
         ...changesStore,
-        fixtureMode: true,
+        fixtureMode: targetScope === 'fixture' ? changesStore.fixtureMode : true,
         changes: [change, ...changesStore.changes],
         history: [event, ...changesStore.history],
       };
@@ -1639,9 +1720,25 @@ app.post(
         res.status(404).json({ error: 'Alteração editorial não encontrada.' });
         return;
       }
-      if (!targetChange.fixtureOnly) {
-        res.status(403).json({
-          error: 'Nesta etapa, a aplicação direta em artigos publicados está bloqueada. Use fixtures de teste.',
+
+      const scope = resolveChangeTargetScope(targetChange);
+      if (scope === 'published') {
+        const policy = getActivePublishedWritePolicy();
+        const gate = assertPublishedTargetAllowed({
+          policy,
+          articleId: targetChange.articleId,
+          targetScope: 'published',
+        });
+        if (!gate.allowed) {
+          res.status(gate.statusCode).json({ error: gate.reason });
+          return;
+        }
+        // Even with pilot opt-in set, Phase 4 holds back direct TS/JSON source mutation
+        // until human approval confirms the pilot article and dual-file sync (src/data/articles.ts + data/store.json).
+        res.status(409).json({
+          error:
+            'Fase 4 — Proteção ativa: a gravação direta em src/data/articles.ts e data/store.json permanece retida até autorização explícita para ativar o adaptador de sincronização do artigo piloto.',
+          ...buildPhase3Payload(store),
         });
         return;
       }
@@ -1718,6 +1815,26 @@ app.post(
       const targetChange = changesStore.changes.find((c) => c.id === changeId);
       if (!targetChange) {
         res.status(404).json({ error: 'Alteração editorial não encontrada.' });
+        return;
+      }
+
+      const scope = resolveChangeTargetScope(targetChange);
+      if (scope === 'published') {
+        const policy = getActivePublishedWritePolicy();
+        const gate = assertPublishedTargetAllowed({
+          policy,
+          articleId: targetChange.articleId,
+          targetScope: 'published',
+        });
+        if (!gate.allowed) {
+          res.status(gate.statusCode).json({ error: gate.reason });
+          return;
+        }
+        res.status(409).json({
+          error:
+            'Fase 4 — Proteção ativa: a reversão automática em artigos publicados exige o adaptador de sincronização de src/data/articles.ts e data/store.json.',
+          ...buildPhase3Payload(store),
+        });
         return;
       }
 
