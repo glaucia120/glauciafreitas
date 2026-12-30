@@ -2,6 +2,112 @@
   "schemaVersion": 1,
   "events": [
     {
+      "id": "hist-audit-final-1798652512964",
+      "action": "audit_executed",
+      "note": "Auditoria pós-revisão final: 0 erro(s), 0 alerta(s), 0 isolado(s), 29 implementado(s), 0 pendente(s).",
+      "actor": "local_script",
+      "createdAt": "2026-12-30T17:41:52.964Z"
+    },
+    {
+      "id": "hist-fin-rej-lnk-aa-art-talentos-habilidades__art-pensamentos-negativos-1798652512961-2",
+      "action": "proposal_rejected",
+      "linkId": "lnk-aa-art-talentos-habilidades__art-pensamentos-negativos",
+      "contentId": "art-talentos-habilidades",
+      "previousStatus": "pending_review",
+      "nextStatus": "rejected",
+      "note": "Descartado na revisão editorial final: baixa afinidade temática (6/30), categorias distintas e nenhuma menção a pensamentos negativos, autocrítica ou ansiedade no artigo de origem.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:41:52.961Z"
+    },
+    {
+      "id": "hist-fin-rej-lnk-ab-art-talentos-habilidades__book-ansiedade-1798652512961-1",
+      "action": "proposal_rejected",
+      "linkId": "lnk-ab-art-talentos-habilidades__book-ansiedade",
+      "contentId": "art-talentos-habilidades",
+      "previousStatus": "pending_review",
+      "nextStatus": "rejected",
+      "note": "Descartado na revisão editorial final: art-talentos-habilidades não aborda ansiedade, estresse ou preocupações (0 menções); vínculo com o livro seria forçado.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:41:52.961Z"
+    },
+    {
+      "id": "hist-fin-rej-lnk-ab-art-higiene-do-sono__book-emagreca-1798652512961-0",
+      "action": "proposal_rejected",
+      "linkId": "lnk-ab-art-higiene-do-sono__book-emagreca",
+      "contentId": "art-higiene-do-sono",
+      "previousStatus": "pending_review",
+      "nextStatus": "rejected",
+      "note": "Descartado na revisão editorial final: art-higiene-do-sono não aborda emagrecimento, dieta ou peso (0 menções); vínculo com o livro seria forçado.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:41:52.960Z"
+    },
+    {
+      "id": "hist-fin-imp-lnk-aa-art-pensamentos-negativos__art-autoconhecimento-escolhas-1798652512782-6",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-pensamentos-negativos__art-autoconhecimento-escolhas",
+      "contentId": "art-pensamentos-negativos",
+      "previousStatus": "approved",
+      "nextStatus": "implemented",
+      "note": "Aplicado de forma sincronizada via applyPublishedLinkChangeDualFile (chg-lnk-aa-art-pensamentos-negativos__art-autoconhecimento-escolhas-1798652512782-20) em Bloco #61/63 (<p>) do corpo publicado, âncora \"escolher como responder\".",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:41:52.765Z"
+    },
+    {
+      "id": "hist-fin-app-lnk-aa-art-pensamentos-negativos__art-autoconhecimento-escolhas-1798652512782-5",
+      "action": "proposal_approved",
+      "linkId": "lnk-aa-art-pensamentos-negativos__art-autoconhecimento-escolhas",
+      "contentId": "art-pensamentos-negativos",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado e aplicado: conecta o reconhecimento de pensamentos automáticos à tomada de decisões conscientes e alinhadas aos próprios valores.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:41:52.765Z"
+    },
+    {
+      "id": "hist-fin-imp-lnk-aa-art-autoconhecimento-escolhas__art-pensamentos-negativos-1798652512565-4",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-autoconhecimento-escolhas__art-pensamentos-negativos",
+      "contentId": "art-autoconhecimento-escolhas",
+      "previousStatus": "approved",
+      "nextStatus": "implemented",
+      "note": "Aplicado de forma sincronizada via applyPublishedLinkChangeDualFile (chg-lnk-aa-art-autoconhecimento-escolhas__art-pensamentos-negativos-1798652512565-19) em Bloco #43/89 (<p>) do corpo publicado, âncora \"separar a informação recebida da interpretação construída naquele momento\".",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:41:52.546Z"
+    },
+    {
+      "id": "hist-fin-app-lnk-aa-art-autoconhecimento-escolhas__art-pensamentos-negativos-1798652512565-3",
+      "action": "proposal_approved",
+      "linkId": "lnk-aa-art-autoconhecimento-escolhas__art-pensamentos-negativos",
+      "contentId": "art-autoconhecimento-escolhas",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado e aplicado: ponte natural entre autoconhecimento emocional e identificação de interpretações automáticas/pensamentos negativos.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:41:52.546Z"
+    },
+    {
+      "id": "hist-fin-imp-lnk-aa-art-higiene-do-sono__art-habitos-constantes-1798652512366-2",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-higiene-do-sono__art-habitos-constantes",
+      "contentId": "art-higiene-do-sono",
+      "previousStatus": "approved",
+      "nextStatus": "implemented",
+      "note": "Aplicado de forma sincronizada via applyPublishedLinkChangeDualFile (chg-lnk-aa-art-higiene-do-sono__art-habitos-constantes-1798652512366-18) em Bloco #64/64 (<p>) do corpo publicado, âncora \"ajustes simples que caibam na sua rotina atual\".",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:41:52.331Z"
+    },
+    {
+      "id": "hist-fin-app-lnk-aa-art-higiene-do-sono__art-habitos-constantes-1798652512366-1",
+      "action": "proposal_approved",
+      "linkId": "lnk-aa-art-higiene-do-sono__art-habitos-constantes",
+      "contentId": "art-higiene-do-sono",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovado e aplicado: conecta diretamente a conclusão sobre criar hábitos de sono de forma gradual à construção de hábitos saudáveis sem rigidez.",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:41:52.331Z"
+    },
+    {
       "id": "hist-audit-f3-1798651536572",
       "action": "audit_executed",
       "note": "Auditoria pós-execução da Terceira Fase: 0 erro(s), 0 alerta(s), 0 isolado(s), 0 sem entrada, 26 implementado(s), 6 pendente(s).",
