@@ -172,7 +172,7 @@ export const INITIAL_ARTICLES: Article[] = [
 <h3>2. Contato com o ambiente</h3>
 <p>Apoie os pés firmemente no chão e observe o espaço ao redor.</p>
 <p>Perceba a luz que entra pela janela, os sons mais próximos, a temperatura do ambiente e as texturas dos objetos. Observe também o contato do corpo com a cadeira ou com a superfície em que está apoiado.</p>
-<p>Esse exercício ajuda a direcionar a atenção para elementos concretos do presente. Pode ser especialmente útil quando os pensamentos estão muito concentrados em acontecimentos futuros ou situações que já passaram.</p>
+<p>Esse exercício ajuda a direcionar a atenção para elementos concretos do presente. Pode ser especialmente útil quando os pensamentos estão muito concentrados em <a href="/artigos/medo-do-futuro-como-lidar-com-a-incerteza">acontecimentos futuros</a> ou situações que já passaram.</p>
 <h3>3. Organização no papel</h3>
 <p>Quando muitas preocupações aparecem ao mesmo tempo, tentar organizar tudo mentalmente pode aumentar a sensação de confusão.</p>
 <p>Pegue um papel e escreva o que está ocupando seus pensamentos. Não precisa organizar as frases nem encontrar soluções imediatamente.</p>
@@ -400,7 +400,7 @@ export const INITIAL_ARTICLES: Article[] = [
 <p>O autoconhecimento ajuda a formular perguntas mais precisas. Em vez de perguntar apenas o que precisa mudar, vale investigar o que está causando insatisfação, quais necessidades não estão sendo atendidas e quais alternativas seriam coerentes com a realidade atual.</p>
 <h2>Reconheça os padrões que se repetem na sua vida</h2>
 <p>Uma das maneiras mais úteis de desenvolver o autoconhecimento é observar comportamentos recorrentes.</p>
-<p>Algumas reações parecem acontecer automaticamente. Há quem evite conversas difíceis para não provocar conflitos, quem aceite responsabilidades além da própria capacidade ou quem adie decisões por receio de cometer erros.</p>
+<p>Algumas reações parecem acontecer automaticamente. Há quem evite conversas difíceis para não provocar conflitos, quem aceite responsabilidades além da própria capacidade ou quem <a href="/artigos/medo-do-futuro-como-lidar-com-a-incerteza">adie decisões por receio de cometer erros</a>.</p>
 <p>Esses comportamentos podem ter diferentes origens. Em determinadas situações, representam estratégias aprendidas para lidar com experiências anteriores. Em outras, estão relacionados a inseguranças, expectativas externas ou hábitos que nunca foram questionados.</p>
 <p>O primeiro passo não é tentar eliminar imediatamente essas reações, mas perceber quando aparecem.</p>
 <p>Observe, por exemplo:</p>
@@ -611,7 +611,7 @@ export const INITIAL_ARTICLES: Article[] = [
     content: `<p>Basta uma conversa mal interpretada, um imprevisto no trabalho ou uma noite mal dormida para que a mente comece a construir cenários desanimadores. Em poucos instantes, uma preocupação pontual vira certeza de fracasso, um pequeno erro parece definir quem você é e tarefas simples passam a pesar mais do que deveriam. Esses <strong>pensamentos negativos</strong> costumam surgir tão depressa que, muitas vezes, são aceitos como verdades absolutas antes mesmo de serem questionados.</p>
 <p>O desafio não está apenas em sentir desconforto quando algo sai do esperado — isso faz parte da experiência humana. O impacto sobre o bem-estar aparece quando interpretações negativas repetitivas passam a orientar emoções, decisões e a forma como você enxerga a própria vida. Neste artigo, você vai entender por que esses padrões acontecem, conhecer os tipos mais comuns no cotidiano e descobrir passos realistas para identificá-los e lidar com eles com mais clareza mental.</p>
 <h2>Por que os pensamentos negativos parecem tão convincentes</h2>
-<p>A mente humana desenvolveu uma função prática ao longo da vida: antecipar riscos para nos proteger. Quando alguma situação parece incerta, é natural procurar sinais de alerta, revisar o que pode dar errado e tentar evitar surpresas desagradáveis. Em contextos concretos, esse mecanismo ajuda a planejar, se preparar e tomar cuidados necessários.</p>
+<p>A mente humana desenvolveu uma função prática ao longo da vida: antecipar riscos para nos proteger. Quando alguma <a href="/artigos/medo-do-futuro-como-lidar-com-a-incerteza">situação parece incerta</a>, é natural procurar sinais de alerta, revisar o que pode dar errado e tentar evitar surpresas desagradáveis. Em contextos concretos, esse mecanismo ajuda a planejar, se preparar e tomar cuidados necessários.</p>
 <p>O problema é que esse sistema nem sempre distingue um risco real de uma hipótese imaginada. Em dias de cansaço, estresse acumulado ou insegurança, a atenção tende a se fixar mais nos possíveis erros do que nos recursos disponíveis. É por isso que um pensamento negativo chega com tom de urgência e aparência de certeza, mesmo quando se apoia em poucas informações.</p>
 <p>Além disso, os <strong>pensamentos automáticos</strong> não pedem permissão para aparecer. Eles costumam se misturar rapidamente às emoções: primeiro vem a ideia (“não vou dar conta”), logo depois a tensão no corpo e, em seguida, o impulso de adiar, evitar ou se criticar. Quanto mais automático é esse ciclo, mais difícil fica perceber que se trata apenas de uma interpretação — e não de um fato comprovado.</p>
 <h2>A diferença entre cautela real e pensamento negativo prejudicial</h2>

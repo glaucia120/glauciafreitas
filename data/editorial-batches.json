@@ -13,7 +13,7 @@
     "articleId": "art-cinco-pilares-equilibrio",
     "targetId": "book-bem-estar",
     "targetUrl": "/livros/bem-estar-integrativo",
-    "note": "Piloto aplicado na Fase 4 e preservado intacto. Observação: data/editorial-links.json ainda exibe status \"approved\" para esta relação."
+    "note": "Piloto aplicado na Fase 4 e preservado intacto. Sincronizado com status \"implemented\" em data/editorial-links.json e data/editorial-link-history.json."
   },
   "summary": {
     "totalPendingProposals": 22,

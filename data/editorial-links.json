@@ -113,7 +113,7 @@
       "sourceId": "art-autoconhecimento-escolhas",
       "targetId": "art-talentos-habilidades",
       "type": "article_to_article",
-      "anchorText": "Como Identificar Seus Talentos e Desenvolver Suas Habilidades",
+      "anchorText": "identificar seus talentos e desenvolver suas habilidades",
       "location": "A definir na revisão humana (corpo do artigo)",
       "justification": "[Regra local] Mesma categoria (Autoconhecimento e Desenvolvimento Pessoal). Palavras-chave em comum: desenvolvimento pessoal. O artigo de destino ainda não possui links contextuais de entrada.",
       "relevanceScore": 82,
@@ -137,7 +137,7 @@
       "sourceId": "art-cinco-pilares-equilibrio",
       "targetId": "art-higiene-do-sono",
       "type": "article_to_article",
-      "anchorText": "Higiene do Sono: Hábitos que Favorecem uma Noite Mais Reparadora",
+      "anchorText": "descanso",
       "location": "A definir na revisão humana (corpo do artigo)",
       "justification": "[Regra local] Mesma categoria (Bem-Estar e Qualidade de Vida). O artigo de destino ainda não possui links contextuais de entrada.",
       "relevanceScore": 77,
@@ -161,7 +161,7 @@
       "sourceId": "art-higiene-do-sono",
       "targetId": "art-cinco-pilares-equilibrio",
       "type": "article_to_article",
-      "anchorText": "Os cinco pilares de uma vida mais equilibrada e conectada",
+      "anchorText": "vida equilibrada",
       "location": "A definir na revisão humana (corpo do artigo)",
       "justification": "[Regra local] Mesma categoria (Bem-Estar e Qualidade de Vida). O artigo de destino ainda não possui links contextuais de entrada.",
       "relevanceScore": 77,
@@ -185,7 +185,7 @@
       "sourceId": "art-cinco-pilares-equilibrio",
       "targetId": "book-bem-estar",
       "type": "article_to_book",
-      "anchorText": "Bem-Estar Integrativo (Visão Holística)",
+      "anchorText": "bem-estar",
       "location": "A definir na revisão humana (trecho de aprofundamento ou encerramento)",
       "justification": "[Regra local] Temas em comum com o livro: bem-estar integral.",
       "relevanceScore": 77,
@@ -712,7 +712,7 @@
       "targetId": "art-medo-do-futuro",
       "type": "article_to_article",
       "anchorText": "acontecimentos futuros",
-      "location": "A revisar na Arquitetura Editorial (Bloco #36 ou trecho sobre preocupações futuras)",
+      "location": "Bloco #36/84 (<p>) do corpo publicado",
       "justification": "Oportunidade de link de entrada: mesma categoria (Ansiedade e Saúde Emocional). art-pausas-mente-acelerada atualmente possui apenas 1/4 links de artigos.",
       "relevanceScore": 84,
       "scoreBreakdown": {
@@ -723,18 +723,20 @@
         "architectureBalance": 7
       },
       "analysisSource": "assisted_ai",
-      "status": "pending_review",
-      "notes": "Oportunidade registrada na publicação de art-medo-do-futuro (artigo de origem não alterado diretamente).",
+      "status": "implemented",
+      "notes": "Oportunidade registrada na publicação de art-medo-do-futuro (artigo de origem não alterado diretamente). | Aplicado na Terceira Fase (chg-lnk-aa-art-pausas-mente-acelerada__art-medo-do-futuro-1798651536011-15) em 2026-12-30T17:25:35.973Z e verificado no HTML publicado. [Anterior: \"acontecimentos futuros\" / A revisar na Arquitetura Editorial (Bloco #36 ou trecho sobre preocupações futuras)]",
       "createdAt": "2026-12-29T18:53:37.808Z",
-      "updatedAt": "2026-12-29T18:53:37.808Z"
+      "updatedAt": "2026-12-30T17:25:35.973Z",
+      "approvedAt": "2026-12-30T17:25:35.973Z",
+      "implementedAt": "2026-12-30T17:25:35.973Z"
     },
     {
       "id": "lnk-aa-art-pensamentos-negativos__art-medo-do-futuro",
       "sourceId": "art-pensamentos-negativos",
       "targetId": "art-medo-do-futuro",
       "type": "article_to_article",
-      "anchorText": "cenários futuros ou incerteza",
-      "location": "A revisar na Arquitetura Editorial (trecho sobre catastrofização ou preocupação antecipada)",
+      "anchorText": "situação parece incerta",
+      "location": "Bloco #4/63 (<p>) do corpo publicado",
       "justification": "Oportunidade de link de entrada: mesma categoria (Ansiedade e Saúde Emocional). art-pensamentos-negativos atualmente possui apenas 1/4 links de artigos.",
       "relevanceScore": 82,
       "scoreBreakdown": {
@@ -745,18 +747,20 @@
         "architectureBalance": 7
       },
       "analysisSource": "assisted_ai",
-      "status": "pending_review",
-      "notes": "Oportunidade registrada na publicação de art-medo-do-futuro (artigo de origem não alterado diretamente).",
+      "status": "implemented",
+      "notes": "Oportunidade registrada na publicação de art-medo-do-futuro (artigo de origem não alterado diretamente). | Aplicado na Terceira Fase (chg-lnk-aa-art-pensamentos-negativos__art-medo-do-futuro-1798651536215-16) em 2026-12-30T17:25:36.195Z e verificado no HTML publicado. [Anterior: \"antecipar problemas do dia seguinte\" / A revisar na Arquitetura Editorial (trecho sobre catastrofização ou preocupação antecipada)]",
       "createdAt": "2026-12-29T18:53:37.808Z",
-      "updatedAt": "2026-12-29T18:53:37.808Z"
+      "updatedAt": "2026-12-30T17:25:36.195Z",
+      "approvedAt": "2026-12-30T17:25:36.195Z",
+      "implementedAt": "2026-12-30T17:25:36.195Z"
     },
     {
       "id": "lnk-aa-art-autoconhecimento-escolhas__art-medo-do-futuro",
       "sourceId": "art-autoconhecimento-escolhas",
       "targetId": "art-medo-do-futuro",
       "type": "article_to_article",
-      "anchorText": "decisões diante da incerteza",
-      "location": "A revisar na Arquitetura Editorial (seção sobre escolhas conscientes)",
+      "anchorText": "adie decisões por receio de cometer erros",
+      "location": "Bloco #13/89 (<p>) do corpo publicado",
       "justification": "Oportunidade de link de entrada complementar: conecta escolhas pessoais ao manejo do medo de errar e da incerteza. art-autoconhecimento-escolhas possui apenas 1/4 links de artigos.",
       "relevanceScore": 76,
       "scoreBreakdown": {
@@ -767,21 +771,23 @@
         "architectureBalance": 7
       },
       "analysisSource": "assisted_ai",
-      "status": "pending_review",
-      "notes": "Oportunidade registrada na publicação de art-medo-do-futuro (artigo de origem não alterado diretamente).",
+      "status": "implemented",
+      "notes": "Oportunidade registrada na publicação de art-medo-do-futuro (artigo de origem não alterado diretamente). | Aplicado na Terceira Fase (chg-lnk-aa-art-autoconhecimento-escolhas__art-medo-do-futuro-1798651536406-17) em 2026-12-30T17:25:36.388Z e verificado no HTML publicado. [Anterior: \"receio de cometer erros\" / A revisar na Arquitetura Editorial (seção sobre escolhas conscientes)]",
       "createdAt": "2026-12-29T18:53:37.808Z",
-      "updatedAt": "2026-12-29T18:53:37.808Z"
+      "updatedAt": "2026-12-30T17:25:36.388Z",
+      "approvedAt": "2026-12-30T17:25:36.388Z",
+      "implementedAt": "2026-12-30T17:25:36.388Z"
     }
   ],
-  "lastAuditAt": "2026-12-29T18:53:37.808Z",
+  "lastAuditAt": "2026-12-30T17:25:36.572Z",
   "lastAuditSummary": {
     "errors": 0,
     "warnings": 0,
-    "opportunities": 10,
+    "opportunities": 6,
     "isolatedArticles": 0,
-    "missingIncomingLinks": 1,
+    "missingIncomingLinks": 0,
     "missingOutgoingLinks": 0,
-    "implementedLinks": 23,
-    "pendingProposals": 9
+    "implementedLinks": 26,
+    "pendingProposals": 6
   }
 }

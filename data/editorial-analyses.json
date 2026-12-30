@@ -4,26 +4,23 @@
     {
       "id": "analysis-cluster-gap-current",
       "analysisType": "cluster_gap",
-      "contentId": "art-cinco-pilares-equilibrio",
+      "contentId": "art-medo-do-futuro",
       "relatedContentIds": [
-        "art-cinco-pilares-equilibrio",
-        "art-prato-equilibrado",
-        "art-higiene-do-sono",
-        "art-talentos-habilidades",
-        "art-habitos-constantes",
+        "art-medo-do-futuro",
         "art-pausas-mente-acelerada",
+        "art-pensamentos-negativos",
         "art-autoconhecimento-escolhas"
       ],
-      "summary": "Auditoria estrutural determinística: 4 link(s) contextual(is) implementado(s), 1 artigo(s) isolado(s), 4 sem entrada e 4 sem saída.",
+      "summary": "Auditoria estrutural determinística: 9 artigos publicados, 23 links contextuais implementados (16 artigo→artigo, 1 categoria, 6 livros), 0 artigos isolados, 1 sem entrada (art-medo-do-futuro) e 0 sem saída.",
       "recommendations": [
-        "Priorizar conexão contextual dos artigos isolados: Os cinco pilares de uma vida mais equilibrada e conectada.",
-        "4 artigo(s) ainda não recebem links contextuais de entrada.",
-        "4 artigo(s) ainda não possuem links contextuais de saída.",
-        "Há 23 proposta(s) gerada(s) por regras locais aguardando revisão humana."
+        "Avaliar na revisão humana as 3 oportunidades de link de entrada para art-medo-do-futuro (a partir de art-pausas-mente-acelerada, art-pensamentos-negativos e art-autoconhecimento-escolhas).",
+        "Manter inalterados os 23 links implementados (0 erros, 0 alertas, 0 duplicados e todos dentro dos limites editoriais).",
+        "Há 9 proposta(s) em pending_review (6 sinalizadas para descarte no Lote 4 e 3 oportunidades entrantes para art-medo-do-futuro).",
+        "As 3 relações previamente rejeitadas nos Lotes 2 e 3 permanecem preservadas no histórico."
       ],
       "analysisSource": "local_rules",
       "createdAt": "2026-12-28T13:54:17.861Z",
-      "updatedAt": "2026-12-28T13:54:17.861Z"
+      "updatedAt": "2026-12-30T17:19:43.120Z"
     }
   ]
 }

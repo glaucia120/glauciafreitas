@@ -2,6 +2,79 @@
   "schemaVersion": 1,
   "events": [
     {
+      "id": "hist-audit-f3-1798651536572",
+      "action": "audit_executed",
+      "note": "Auditoria pós-execução da Terceira Fase: 0 erro(s), 0 alerta(s), 0 isolado(s), 0 sem entrada, 26 implementado(s), 6 pendente(s).",
+      "actor": "local_script",
+      "createdAt": "2026-12-30T17:25:36.572Z"
+    },
+    {
+      "id": "hist-f3-imp-lnk-aa-art-autoconhecimento-escolhas__art-medo-do-futuro-1798651536406-6",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-autoconhecimento-escolhas__art-medo-do-futuro",
+      "contentId": "art-autoconhecimento-escolhas",
+      "previousStatus": "approved",
+      "nextStatus": "implemented",
+      "note": "Link aplicado de forma sincronizada via applyPublishedLinkChangeDualFile (chg-lnk-aa-art-autoconhecimento-escolhas__art-medo-do-futuro-1798651536406-17) em Bloco #13/89 (<p>) do corpo publicado, âncora \"adie decisões por receio de cometer erros\".",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:25:36.388Z"
+    },
+    {
+      "id": "hist-f3-app-lnk-aa-art-autoconhecimento-escolhas__art-medo-do-futuro-1798651536406-5",
+      "action": "proposal_approved",
+      "linkId": "lnk-aa-art-autoconhecimento-escolhas__art-medo-do-futuro",
+      "contentId": "art-autoconhecimento-escolhas",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovação com ajuste de âncora autorizado (Fase 3): mantido Bloco #13/89 (<p>), âncora ampliada de \"receio de cometer erros\" para \"adie decisões por receio de cometer erros\".",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:25:36.388Z"
+    },
+    {
+      "id": "hist-f3-imp-lnk-aa-art-pensamentos-negativos__art-medo-do-futuro-1798651536215-4",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-pensamentos-negativos__art-medo-do-futuro",
+      "contentId": "art-pensamentos-negativos",
+      "previousStatus": "approved",
+      "nextStatus": "implemented",
+      "note": "Link aplicado de forma sincronizada via applyPublishedLinkChangeDualFile (chg-lnk-aa-art-pensamentos-negativos__art-medo-do-futuro-1798651536215-16) em Bloco #4/63 (<p>) do corpo publicado, âncora \"situação parece incerta\".",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:25:36.195Z"
+    },
+    {
+      "id": "hist-f3-app-lnk-aa-art-pensamentos-negativos__art-medo-do-futuro-1798651536215-3",
+      "action": "proposal_approved",
+      "linkId": "lnk-aa-art-pensamentos-negativos__art-medo-do-futuro",
+      "contentId": "art-pensamentos-negativos",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovação com ajuste autorizado (Fase 3): movido do Bloco #35 (<li>) para o Bloco #4/63 (<p>), âncora ajustada para \"situação parece incerta\".",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:25:36.195Z"
+    },
+    {
+      "id": "hist-f3-imp-lnk-aa-art-pausas-mente-acelerada__art-medo-do-futuro-1798651536011-2",
+      "action": "proposal_implemented",
+      "linkId": "lnk-aa-art-pausas-mente-acelerada__art-medo-do-futuro",
+      "contentId": "art-pausas-mente-acelerada",
+      "previousStatus": "approved",
+      "nextStatus": "implemented",
+      "note": "Link aplicado de forma sincronizada via applyPublishedLinkChangeDualFile (chg-lnk-aa-art-pausas-mente-acelerada__art-medo-do-futuro-1798651536011-15) em Bloco #36/84 (<p>) do corpo publicado, âncora \"acontecimentos futuros\".",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:25:35.973Z"
+    },
+    {
+      "id": "hist-f3-app-lnk-aa-art-pausas-mente-acelerada__art-medo-do-futuro-1798651536011-1",
+      "action": "proposal_approved",
+      "linkId": "lnk-aa-art-pausas-mente-acelerada__art-medo-do-futuro",
+      "contentId": "art-pausas-mente-acelerada",
+      "previousStatus": "pending_review",
+      "nextStatus": "approved",
+      "note": "Aprovação direta (Fase 3): Bloco #36/84 (<p>), âncora exata \"acontecimentos futuros\".",
+      "actor": "human_admin",
+      "createdAt": "2026-12-30T17:25:35.973Z"
+    },
+    {
       "id": "hist-audit-pub-1798570417809",
       "action": "audit_executed",
       "note": "Auditoria pós-publicação de art-medo-do-futuro: 0 erro(s), 0 alerta(s), 0 isolado(s), 23 implementado(s), 9 pendente(s).",
